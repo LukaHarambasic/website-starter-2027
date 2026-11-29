@@ -1,6 +1,10 @@
 import { theme, type Palette } from "../config/theme.ts";
 import { alpha, mix } from "./color.ts";
 
+/** System fonts used until the brand font has loaded. */
+export const fallbackStack = (category: "serif" | "sans-serif") =>
+  category === "serif" ? "ui-serif,Georgia,serif" : "ui-sans-serif,system-ui,sans-serif";
+
 const kebab = (value: string) => value.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
 
 /** Colors derived from the palette, computed here so the CSS needs no color-mix(). */
@@ -30,8 +34,8 @@ function declarations(palette: Palette): string {
 export function themeToCss(): string {
   const { light, dark } = theme.colors;
   const base = [
-    `--font-family-heading:var(${theme.fonts.heading}),ui-sans-serif,system-ui,sans-serif;`,
-    `--font-family-body:var(${theme.fonts.body}),ui-sans-serif,system-ui,sans-serif;`,
+    `--font-family-heading:var(--font-heading),${fallbackStack(theme.fonts.heading.category)};`,
+    `--font-family-body:var(--font-body),${fallbackStack(theme.fonts.body.category)};`,
     `--radius:${String(theme.radius)}rem;`,
     `--container:${String(theme.containerWidth)}rem;`,
   ].join("");

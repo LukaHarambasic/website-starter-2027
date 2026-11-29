@@ -6,7 +6,14 @@
  * - typographic apostrophe ("don’t" instead of "don't")
  * - a real ellipsis character instead of three dots
  */
-const units = "kWp|kWh|kW|MWh|km|m²|%|€|EUR|years?|months?|weeks?|days?|hours?|h|minutes?|Jahre|Wochen|Tage|Stunden";
+const units = [
+  // energy, length, area, volume, weight, temperature
+  "kWp|kWh|kW|MWh|km|m²|m³|qm|cm|mm|m|kg|t|°C|%",
+  // money
+  "€|EUR|Euro",
+  // time (English and German)
+  "years?|months?|weeks?|days?|hours?|minutes?|h|Jahren?|Monaten?|Wochen|Tagen?|Stunden|Std\\.|Minuten",
+].join("|");
 const unitPattern = new RegExp(`(\\d) (${units})(?=[^\\p{L}\\p{N}]|$)`, "gu");
 
 export function tidy(text: string): string {

@@ -1,6 +1,6 @@
 ---
 name: design-components
-description: Rules and recipes for the reusable building blocks of the site (src/components/ui and src/components/sections): when to reuse, extend or create a component, how to style it with tokens and container queries, how to make it accessible and how to use ui-sdk web components for anything interactive. Use before creating or changing any component, button, card, form field, navigation, section layout or interactive element.
+description: Rules for the reusable building blocks (src/components/ui and src/components/sections): reuse, extend or create, token styling, container queries, accessibility, ui-sdk for anything interactive, and the standard UX patterns. Use before creating or changing any component, button, card, form field, navigation, section layout or interactive element.
 ---
 
 # Design components
@@ -41,24 +41,30 @@ top of each file.
 
 ## Standard patterns only
 
-Visitors should never have to learn how this site works. Use the patterns
-they know from every good website:
+This is the one list of standard UX patterns for the whole project
+(`AGENTS.md` hard rule 0 points here). Visitors should never have to learn
+how this site works. Use the patterns they know from every good website:
 
-- Header: logo left (links home), navigation right, one primary button
-  ("Get a quote", "Book a table"). On small screens: a "Menu" button with
-  text, opening a side drawer. No hamburger-only icon, no mega menus, no
-  hidden navigation on desktop.
-- Footer: contact details, page links, legal links, social links.
-- Sections stack vertically in a clear order; content in normal reading
-  order; no horizontal scrolling sections, no scroll-jacking, no parallax,
-  no custom cursors, no carousels/sliders for important content, no
-  auto-playing anything.
+- Header: logo left (links home), up to 6 navigation items on the right, one
+  primary button ("Get a quote", "Book a table"). On small screens only: a
+  "Menu" button with text, opening a side drawer. No hamburger-only icon, no
+  mega menus, no hidden navigation on desktop, no experimental navigation.
+- Footer: contact details, opening hours, address, page links, legal links,
+  social links, the theme switch.
+- Sections stack vertically in a clear order (which sections, in which
+  order: design-pages skill); content in normal reading order; normal
+  scrolling and a normal cursor: no horizontal scrolling sections, no
+  scroll-jacking or other scroll effects, no parallax, no custom cursors, no
+  carousels/sliders for important content, no auto-playing anything.
 - Links look like links (underlined in running text); buttons look like
   buttons. Links navigate (`<a>`), buttons act (`<button>`).
-- Forms: labels above fields, one column, clear required/optional marking,
-  errors next to the field in words.
-- No breadcrumbs (1 to 10 page sites don't need them). No popups, no
-  newsletter overlays, no chat bubbles unless the owner explicitly wants one.
+- Forms: visible labels above fields, one column, few fields, clear
+  required/optional marking, errors next to the field in words, a specific
+  button label, a thank-you page.
+- No breadcrumbs (1 to 10 page sites don't need them; the header navigation
+  is enough), and no `BreadcrumbList` structured data. No popups or modals
+  on load, no newsletter overlays, no cookie walls when nothing needs
+  consent, no chat bubbles unless the owner explicitly wants one.
 
 ## Styling rules (enforced by the checks)
 
@@ -77,13 +83,15 @@ they know from every good website:
   things tied to the viewport (header). Never `@media (width < …)` range
   syntax.
 - Spacing: rhythm through contrast (tight inside a group, generous between
-  groups); more space above a heading than below.
-- Text containers never get fixed heights (`min-height` at most). Text
-  widths, wrapping and hyphenation follow the **typesetting** skill (use
-  `var(--measure*)`, pass copy through `tidy()`).
-- Motion: only on interaction (hover, open, close), 150 to 250 ms,
-  `transform`/`opacity`/colors only, never `transition: all`. The reduced
-  motion rule in `global.css` covers the rest.
+  groups), using the `--space-*` scale.
+- Text containers, text widths, wrapping, hyphenation and the space around
+  headings follow the **typesetting** skill (use `var(--measure*)`, pass copy
+  through `tidy()`).
+- Motion: only as state feedback on interaction (hover, press, focus, open,
+  close of accordion or menu), `var(--duration)` (160 ms) with
+  `var(--ease)`, on `transform`, `opacity` and colors only, never
+  `transition: all`. The reduced motion rule in `global.css` covers the rest.
+  Which motion reads as AI decoration: no-ai-slop skill (Motion).
 
 ## Accessibility recipe (WCAG 2.2 AA)
 
@@ -135,11 +143,11 @@ the existing `Button` is a native `<a>`/`<button>`.
 
 ## Third-party content
 
-Never embed scripts or iframes from other services directly. Use a
-click-to-load facade like `MapEmbed.astro` (nothing loads until the visitor
-clicks; the CSP in `astro.config.ts` allows only that frame) and add the
-service to the privacy policy (legal-documents skill). For social media,
-show self-hosted images that link out (like `InstagramGallery.astro`).
+The rule is `AGENTS.md` hard rule 4. In practice: build a click-to-load
+facade like `MapEmbed.astro` (nothing loads until the visitor clicks),
+allow only that frame in the CSP in `astro.config.ts`, and add the service
+to the privacy policy (legal-documents skill). Social media works like
+`InstagramGallery.astro`.
 
 ## Finish
 

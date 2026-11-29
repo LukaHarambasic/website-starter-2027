@@ -1,6 +1,6 @@
 ---
 name: design-theme
-description: Designs the site's visual identity as tokens (light and dark colors, fonts, type scale, radius, spacing feel) from BRAND.md, avoiding generic "AI-looking" defaults, and applies it in src/config/theme.ts, astro.config.ts and the OG renderer with contrast verified. Use when setting up a new brand, when the owner wants different colors or fonts, or says the site looks generic, boring, too dark, too playful, etc.
+description: Designs the site's visual identity as tokens (light and dark colors, fonts, type scale, radius, spacing feel) from BRAND.md, avoiding generic "AI-looking" defaults, and applies it in src/config/theme.ts with contrast verified. Use when setting up a new brand, when the owner wants different colors or fonts, or says the site looks generic, boring, too dark, too playful, etc.
 ---
 
 # Design the theme
@@ -10,18 +10,17 @@ them; nothing else defines colors or fonts. Decide all of it yourself from
 `BRAND.md`; ask the owner only about feeling and preferences, in plain words,
 with options to pick from.
 
-Grounded in 2026 guidance from Anthropic's frontend-design skill, Chrome's
-Modern Web Guidance, Vercel's Web Interface Guidelines, Paul Bakaus'
-Impeccable and the 2026 "design slop" analyses.
+Always also apply the **no-ai-slop** skill. Sources:
+[no-ai-slop/references.md](../no-ai-slop/references.md).
 
 ## Where things live
 
-| Decision                                                   | File                                                                            |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Colors (light + dark), dark mode on/off, radius, max width | `src/config/theme.ts`                                                           |
-| Fonts (files and fallbacks)                                | `astro.config.ts` (`fonts`), static copies for social images in `src/lib/og.ts` |
-| Spacing and type scales                                    | `src/styles/global.css` (`--space-*`, `--text-*`)                               |
-| Derived colors (hover, soft tints, overlays)               | Computed in `src/lib/theme-css.ts`, never in CSS                                |
+| Decision                                                   | File                                                                         |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Colors (light + dark), dark mode on/off, radius, max width | `src/config/theme.ts`                                                        |
+| Fonts (name, package, weights, serif or sans fallback)     | `src/config/theme.ts` (`fonts`); site, social images and logo script read it |
+| Spacing and type scales                                    | `src/styles/global.css` (`--space-*`, `--text-*`)                            |
+| Derived colors (hover, soft tints, overlays)               | Computed in `src/lib/theme-css.ts`, never in CSS                             |
 
 ## Process
 
@@ -48,10 +47,8 @@ business (its materials, place, trade, customers).
   colored surfaces.
 - Pick hex values thinking in OKLCH (vary lightness, reduce chroma near white
   and black) for even steps.
-- **Avoid 2026's generic palettes** unless the brand truly calls for them:
-  purple/lavender accents and purple-to-blue gradients, warm cream with
-  terracotta, near-black with acid green or vermilion, permanent dark mode
-  with gray text, gradients everywhere, colored glows.
+- **Avoid the generic AI palettes** listed in no-ai-slop (Color) unless
+  the brand truly calls for them.
 - Status is never color alone (icons or text accompany errors and success).
 
 ### 3. Dark mode (on by default)
@@ -75,10 +72,9 @@ the green a touch darker so the text on buttons is readable for everyone").
 
 - One family, or two clearly different ones (display for headings + a highly
   readable text face). Type carries the personality.
-- **Avoid default AI faces** for an own-brand site: Inter everywhere, Space
-  Grotesk, Instrument Serif, Geist, a serif-italic accent word in the hero.
-  **Never use Bricolage Grotesque** (banned by the template owner). The
-  no-ai-slop skill has the full list.
+- **Avoid default AI faces** for an own-brand site, and never use
+  Bricolage Grotesque: the banned and reflex fonts are listed in no-ai-slop
+  (Type).
 - Good starting points by feeling (all on Fontsource, verify availability):
   - sturdy, crafted, trades: Archivo, Schibsted Grotesk, Hanken Grotesk
   - calm, professional: Source Serif 4 + Source Sans 3, Literata, Public Sans
@@ -93,42 +89,44 @@ To change a font:
 npm install @fontsource-variable/<name> @fontsource/<name>
 ```
 
-1. `astro.config.ts`: update `name`, the `src` file path (check the real file
-   name in `node_modules/@fontsource-variable/<name>/files/`, use the
-   `latin-wght-normal.woff2`) and the `weight` range. Keep `cssVariable`.
-2. `src/lib/og.ts`: point the static `.woff` files (400 and 700) to
-   `@fontsource/<name>` so social images use the same font.
-3. `knip.json`: replace the old font package names in `ignoreDependencies`.
-4. `npm uninstall` the old font packages.
+1. `src/config/theme.ts` → `fonts`: set `name` (as Fontsource writes it),
+   `package` (the npm name after `@fontsource-variable/`), `weights` (the
+   variable range, e.g. `"100 900"`; see the font's Fontsource page or
+   `node_modules/@fontsource-variable/<name>/package.json`) and `category`
+   (`"serif"` or `"sans-serif"`). The site, the social images and
+   `scripts/logo-wordmark.ts` all read from there.
+2. Check the files exist: `ls node_modules/@fontsource-variable/<name>/files/*latin-wght-normal.woff2`
+   and `ls node_modules/@fontsource/<name>/files/*latin-{400,700}-normal.woff`.
+3. `npm uninstall` the old font packages.
+4. Polish, Czech, Turkish, Vietnamese and similar languages need letters
+   outside the `latin` subset: then also load the `latin-ext` file (add a
+   second `src` entry in `astro.config.ts`).
 
 ### 6. Shape and space
 
 - `radius` in theme.ts: 0.25 to 0.5 for precise/professional, 0.75 to 1 for
   friendly, larger for playful. Nested corners must be concentric (a child's
   radius never larger than its parent's).
-- Shadows: few and soft; elevation by surface color first. No colored glows,
-  no hard neobrutalist offsets unless the brand is neobrutalist.
-- Rhythm comes from contrast between tight and generous spacing, using the
-  existing `--space-*` scale. More space above a heading than below it.
-- Avoid the "same radius, same shadow, same padding on everything" card kit.
+- Shadows: few and soft; elevation by surface color first (glows are out,
+  see no-ai-slop). No hard neobrutalist offsets unless the brand is
+  neobrutalist.
+- Spacing rhythm: design-components skill (styling rules); space around
+  headings: typesetting skill.
+- Avoid the "same radius, same shadow, same padding on everything" card kit
+  (no-ai-slop, Layout).
 
 ### 7. Type scale checks
 
-Detailed rules for line length, breaks, hyphenation and text CSS are in
-the **typesetting** skill.
-
-The fluid scale in `global.css` already respects: body 1rem minimum, line
-height ~1.5 for text and ~1.15 for headings, prose 45 to 75 characters wide,
-max size no more than 2.5× min (zoom-safe), display tracking no tighter than
--0.04em. Only adjust if the chosen fonts need it (e.g. a wide display face
-gets smaller `--text-4xl`).
+The fluid scale in `global.css` already follows the **typesetting** skill
+(sizes, line height, line length, letter spacing). Only adjust if the
+chosen fonts need it (e.g. a wide display face gets smaller `--text-4xl`),
+and keep within the typesetting rules.
 
 ## Finish
 
 1. `npm run check:contrast`, `npm run build`, then look at the site in light
    and dark (`npm run dev`) and at `dist/og/home.png`.
-2. Squint test: blur your eyes at the home page; the headline, the primary
-   button and the section groups should still read in that order.
+2. Run the squint test (no-ai-slop final review) on the home page.
 3. Update "Visual direction" in BRAND.md with the decisions and the reason
    for each in one line.
 4. Show the owner the result and ask about the **feeling**, not the hex codes:

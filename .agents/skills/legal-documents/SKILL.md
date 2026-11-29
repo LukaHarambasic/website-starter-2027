@@ -1,6 +1,6 @@
 ---
 name: legal-documents
-description: Drafts and maintains the legal pages a small business website needs (imprint/Impressum, privacy policy, optional terms), adapted to the owner's country and to exactly what the site does (hosting, forms, maps, fonts, embeds, analytics), and keeps them in sync when features change. Use when setting up a site, when the owner asks about imprint, privacy, GDPR, DSGVO, cookies, terms, AGB, or whenever you add a third-party service, form, map, video, analytics or newsletter.
+description: Drafts and maintains the imprint/Impressum, privacy policy and optional terms, adapted to the owner's country and to what the site does, and keeps them in sync when features change. Use when setting up a site, when the owner asks about imprint, privacy, GDPR, DSGVO, cookies, terms, AGB, or whenever you add a third-party service, form, map, video, analytics or newsletter.
 ---
 
 # Legal documents
@@ -20,7 +20,9 @@ going live."
 | Draft banner   | `src/components/legal/LegalPage.astro` | `site.legal.approved`        |
 
 Both are written for a German company (§ 5 DDG imprint, GDPR + TDDDG
-privacy). They describe exactly this setup: static hosting on Netlify,
+privacy), in English. A German-language site needs them translated (see
+step 2); the draft banner and "last updated" line already follow
+`site.locale` via `src/config/ui-text.ts`. They describe exactly this setup: static hosting on Netlify,
 Netlify Forms, self-hosted fonts, no cookies, no tracking, optional
 click-to-load Google Maps, self-hosted Instagram images.
 
@@ -45,7 +47,7 @@ click-to-load Google Maps, self-hosted Instagram images.
      Translate the legal pages into the website's language. For German sites,
      use the German titles "Impressum" and "Datenschutzerklärung" and change
      the paths only if the owner wants (`/impressum/`, `/datenschutz/`; update
-     `pages.ts` and links).
+     `pages.ts` and `paths` in the same file).
 3. **Match reality.** Read the site (`astro.config.ts`, `src/components`,
    `src/pages`) and list every service that processes visitor data. The
    privacy policy must mention each one, with purpose, legal basis,

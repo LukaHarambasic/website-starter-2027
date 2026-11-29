@@ -4,7 +4,9 @@
  * visitor clicks "Show map". Before that it shows the address and a link to
  * Google Maps. Turn it on with `maps.embed` in src/config/site.ts.
  */
+import { paths } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
@@ -13,7 +15,7 @@ const query = `${contact.address.street}, ${contact.address.postalCode} ${contac
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 ---
 
-<div class="map" data-map-src={embedUrl}>
+<div class="map" data-map-src={embedUrl} data-map-title={ui.mapTitle}>
   <div class="map-placeholder">
     <Icon name="map-trifold" weight="duotone" size="2.5rem" />
     <p class="map-address">
@@ -23,15 +25,14 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
     </p>
     <div class="map-actions">
       <Button type="button" variant="primary" class="map-load">
-        Show map
+        {ui.showMap}
       </Button>
       <Button href={maps.url} variant="secondary" target="_blank" rel="noopener">
-        Open in Google Maps
+        {ui.openInMaps}
       </Button>
     </div>
     <p class="map-note">
-      Showing the map loads it from Google, which receives your IP address. See our
-      <a href="/legal/privacy/">privacy policy</a>.
+      {ui.mapNote} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
     </p>
   </div>
 </div>
@@ -41,7 +42,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
     map.querySelector(".map-load")?.addEventListener("click", () => {
       const frame = document.createElement("iframe");
       frame.src = map.dataset.mapSrc ?? "";
-      frame.title = "Map showing our location";
+      frame.title = map.dataset.mapTitle ?? "";
       frame.loading = "lazy";
       frame.referrerPolicy = "no-referrer-when-downgrade";
       frame.className = "map-frame";

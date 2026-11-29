@@ -14,6 +14,7 @@ import Seo from "../components/seo/Seo.astro";
 import { getPage, type PagePath } from "../config/pages.ts";
 import { site } from "../config/site.ts";
 import { theme } from "../config/theme.ts";
+import { ui } from "../config/ui-text.ts";
 import { colorScheme } from "../lib/color-scheme.ts";
 import type { SchemaNode } from "../lib/schema.ts";
 import { themeToCss } from "../lib/theme-css.ts";
@@ -69,7 +70,7 @@ if (schemeScript) Astro.csp?.insertScriptHash(sha256(schemeScript));
   </head>
   <body>
     <a class="skip-link" href="#main">
-      Skip to content
+      {ui.skipToContent}
     </a>
     <Header currentPath={page.path} />
     <main id="main" tabindex="-1">

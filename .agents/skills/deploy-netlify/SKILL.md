@@ -1,6 +1,6 @@
 ---
 name: deploy-netlify
-description: Puts the website online on Netlify and keeps it there: connecting the project, first deploy, custom domain and HTTPS, contact form email notifications, environment settings and automatic redeploys. Explains each step in plain words for non-technical owners and does every technical step itself. Use when the owner wants to publish, go live, connect a domain, receive contact form emails, or when a deploy fails.
+description: Puts the website online on Netlify and keeps it there (first deploy, domain and HTTPS, contact form emails, settings, redeploys), explained in plain words, every technical step done for the owner. Use when the owner wants to publish, go live, connect a domain, receive contact form emails, or when a deploy fails.
 ---
 
 # Deploy to Netlify

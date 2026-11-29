@@ -9,6 +9,7 @@
  */
 import mark from "../../assets/brand/logo-mark.svg?raw";
 import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 
 interface Props {
   /** Link to the home page (header) or not (footer, print). */
@@ -26,7 +27,7 @@ const Tag = linked ? "a" : "span";
   <span class="logo-text" translate="no">
     {site.name}
   </span>
-  {linked && <span class="visually-hidden">, home</span>}
+  {linked && <span class="visually-hidden">, {ui.home}</span>}
 </Tag>
 
 <style>

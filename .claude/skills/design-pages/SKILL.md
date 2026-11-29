@@ -1,6 +1,6 @@
 ---
 name: design-pages
-description: Plans the site structure (1 to 10 pages), assembles each page from existing sections in a proven order with clear visual hierarchy and one primary call to action, and writes the copy in the brand's voice (specific, plain, benefit-led, readable for search engines and AI assistants). Use when creating, restructuring or rewriting any page, a one-page site, headlines, calls to action, FAQ, About story or any website text.
+description: Plans the site structure (1 to 10 pages), assembles each page from existing sections with one primary call to action, and writes the copy in the brand's voice. Use when creating, restructuring or rewriting any page, a one-page site, headlines, calls to action, FAQ, About story or any website text.
 ---
 
 # Design pages and write the copy
@@ -10,21 +10,25 @@ quote) and leads to it in a familiar order. You plan the pages, pick the
 sections, and write every word in the owner's voice from `BRAND.md`. The
 owner approves; they shouldn't have to write.
 
-Always also apply the **no-ai-slop** skill. Sources for the rules below:
-NN/g homepage and contact page guidelines, Evil Martians' landing page study,
-Web Anatomy's 2026 hero analysis, Vercel's writing guidelines (2026), Unbounce
-conversion benchmarks, Google's and Bing's 2026 guidance on AI search.
+Always also apply the **no-ai-slop** skill. Sources:
+[no-ai-slop/references.md](../no-ai-slop/references.md).
 
 ## 1. Plan the pages
 
 Propose a structure and let the owner adjust. Typical sets:
 
-| Business                       | Pages                                                                            |
-| ------------------------------ | -------------------------------------------------------------------------------- |
-| Very small / single offer      | One page: Home (with services, about, FAQ, contact sections) + Imprint + Privacy |
-| Local service, trade, practice | Home, Services, About, Contact (+ Pricing if prices are public)                  |
-| Studio, agency, freelancer     | Home, Work, Services, About, Contact                                             |
-| Restaurant, café, shop         | Home, Menu/Products, About, Visit (hours, map, contact)                          |
+| Business                     | Pages                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| Very small / single offer    | One page: Home (with services, about, FAQ, contact sections) + Imprint + Privacy |
+| Local service, practice      | Home, Services, About, Contact (+ Pricing if prices are public)                  |
+| Trade, builder, craftsperson | Home, Services, Projects (`ProjectGrid` with real photos), About, Contact        |
+| Studio, agency, freelancer   | Home, Work, Services, About, Contact                                             |
+| Restaurant, café, shop       | Home, Menu/Products, About, Visit (hours, map, contact)                          |
+
+Renaming or moving the contact, thank-you or legal pages? Also update
+`paths` at the bottom of `src/config/pages.ts`: the contact form, map
+notice, 404 page and robots.txt link there. The header button comes from
+`site.primaryCta` in `src/config/site.ts`.
 
 Rules: max 10 content pages (`npm run check:pages`). One topic per page and
 one page per main service only if each has enough real content; otherwise
@@ -34,7 +38,8 @@ visitor would look for it.
 To add a page:
 
 1. Create `src/pages/<slug>.astro` (or `<slug>/index.astro`), wrapping
-   sections in `<BaseLayout path="/<slug>/">`.
+   sections in `<BaseLayout path="/<slug>/">`. Use slugs in the website's
+   language (`/leistungen/`, not `/services/`, on a German site).
 2. Register it in `src/config/pages.ts`: `title` (30 to 60 characters,
    describes the page, no business name: the layout adds it), `description`
    (70 to 160 characters, a factual summary with the place and the offer),
@@ -74,25 +79,24 @@ sections, then `CtaBand`.
 
 **Hierarchy:** alternate section `tone` (default / muted) for rhythm; one
 inverse band at most (the closing CTA). Every section starts with a heading
-that says what it contains, followed by one summary sentence. Squint test:
-headline, primary button and section groups must still read in order.
+that says what it contains, followed by one summary sentence. The page
+must pass the squint test (no-ai-slop final review).
 
 **Calls to action:** one primary action per section, the same primary
-action across the page (repeated in hero, mid-page and final band). Label =
+action across the page (repeated in hero, mid-page and final band), with
+a risk reducer next to the main button (like the Hero `reassurance`). Label =
 verb + object in the customer's words: "Get a free quote", "Book a table",
-"Call 040 123 45 67". Never "Submit", "Learn more", "Click here", "Get
-started" alone.
+"See prices", "Send message", "Call 040 123 45 67". Never a generic label
+alone (the list is in no-ai-slop, Copy).
 
 ## 3. Write the copy
 
 **Authentic first.** The goal is a personal, human connection, not a hard
-sell (AGENTS.md section 0). Never exaggerate or push: no superlatives, no
-fake urgency, no "limited offer", no claims without a fact behind them, no
-pressure in calls to action ("Book now before it's too late"). A calm
-invitation ("Call us, we're happy to advise") fits small businesses better
-than a sales funnel. Let the owner's personality, story and real customers
-carry the page. Test every sentence: would the owner say this to a customer
-face to face?
+sell: follow `AGENTS.md` section 0 for every sentence. In copy that also
+means no "limited offer" and no pressure in calls to action ("Book now
+before it's too late"). A calm invitation ("Call us, we're happy to
+advise") fits small businesses better than a sales funnel. Let the owner's
+personality, story and real customers carry the page.
 
 Write in the website language from BRAND.md, in the voice described there.
 Draft everything yourself, then show the owner the key texts (hero, About
@@ -104,8 +108,7 @@ story, CTA labels) and ask "Does this sound like you?"
   "Make your own electricity from your roof", "Sourdough baked overnight in
   Leipzig-Plagwitz". Not: "Welcome to …", "Excellence in …", "Your partner
   for …".
-- Section headings: descriptive, so a reader can predict the content;
-  sentence case.
+- Section headings: descriptive, so a reader can predict the content.
 
 **Body text**
 
@@ -114,18 +117,17 @@ story, CTA labels) and ask "Does this sound like you?"
 - Specific beats general: numbers, places, names, timeframes, prices. "We
   reply within one working day" instead of "fast response".
 - Lead with the customer's problem and its resolution, then the feature.
-- No filler (easy, simple, just, very, really, seamless, unlock, empower,
-  cutting-edge, world-class, passionate), no hedges, no rhetorical
-  questions, no "Whether you're X or Y", no invented superlatives.
-- Never invent facts, reviews, numbers or certifications. Missing facts:
-  ask the owner, or mark `TODO:` and tell them.
+- No buzzwords, filler, hedges, rhetorical questions or template phrases:
+  the lists are in no-ai-slop (Copy).
+- Never invent anything (`AGENTS.md` hard rule 10).
 
 **Proof and trust**
 
-- Testimonials: real name (or initial), place or role, a specific outcome,
-  ideally recent. One detailed quote beats five vague ones. Link to the
-  review platform if they have one.
-- Show the risk reducer next to the main button.
+- Testimonials: real and verbatim, with name (or initial, as permitted),
+  place or role, date and platform, a specific outcome, ideally recent. One
+  detailed quote beats five vague ones. Link to the review platform if they
+  have one; show a rating with its count and date. Keep different lengths
+  and small imperfections.
 - About page: real people with names and roles, the owner's story with one
   concrete anecdote (see brand-onboarding/story-prompts.md).
 
@@ -142,6 +144,8 @@ story, CTA labels) and ask "Does this sound like you?"
 
 **Microcopy**
 
+- Contact details are clickable (phone, email); opening hours and the reply
+  time are stated.
 - Form labels are plain nouns ("Name", "Email", "Message"); optional fields
   say "(optional)"; helper text explains why you ask ("If you prefer a call
   back.").

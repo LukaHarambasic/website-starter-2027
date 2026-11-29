@@ -4,6 +4,7 @@
  * scripts, no tracking). Edit the posts in src/data/instagram.ts.
  */
 import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 import { instagramPosts } from "../../data/instagram.ts";
 import Button from "../ui/Button.astro";
 import Media from "../ui/Media.astro";
@@ -16,32 +17,32 @@ interface Props {
   tone?: "default" | "muted";
 }
 
-const handle = new URL(site.social.instagram).pathname.replaceAll("/", "");
-const {
-  title = "Recent work",
-  lede = `Follow @${handle} on Instagram for new projects.`,
-  tone = "default",
-} = Astro.props;
+// Renders nothing when there is no Instagram profile in src/config/site.ts.
+const profile = site.social.instagram;
+const handle = profile ? new URL(profile).pathname.replaceAll("/", "") : "";
+const { title = ui.recentWork, lede = ui.followHandle(handle), tone = "default" } = Astro.props;
 ---
 
-<Section tone={tone} labelledby="instagram-title">
-  <div class="head">
-    <SectionHeading id="instagram-title" title={title} lede={lede} />
-    <Button href={site.social.instagram} variant="secondary" iconStart="instagram-logo" target="_blank" rel="noopener">
-      Follow on Instagram
-    </Button>
-  </div>
-  <ul class="posts">
-    {instagramPosts.map((post) => (
-      <li>
-        <a href={post.url} target="_blank" rel="noopener" class="post">
-          <Media src={post.image} alt={post.alt} ratio="1/1" sizes="(min-width: 64rem) 18rem, 50vw" />
-          <span class="visually-hidden">(opens Instagram in a new tab)</span>
-        </a>
-      </li>
-    ))}
-  </ul>
-</Section>
+{profile && (
+  <Section tone={tone} labelledby="instagram-title">
+    <div class="head">
+      <SectionHeading id="instagram-title" title={title} lede={lede} />
+      <Button href={profile} variant="secondary" iconStart="instagram-logo" target="_blank" rel="noopener">
+        {ui.followInstagram}
+      </Button>
+    </div>
+    <ul class="posts">
+      {instagramPosts.map((post) => (
+        <li>
+          <a href={post.url} target="_blank" rel="noopener" class="post">
+            <Media src={post.image} alt={post.alt} ratio="1/1" sizes="(min-width: 64rem) 18rem, 50vw" />
+            <span class="visually-hidden">{ui.opensInstagram}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
 
 <style>
   .head {

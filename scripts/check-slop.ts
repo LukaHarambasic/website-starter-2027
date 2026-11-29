@@ -1,7 +1,7 @@
 /**
  * Automated part of the no-ai-slop skill. Reads the rules from
  * .agents/skills/no-ai-slop/banned-patterns.json and checks:
- *   - fonts configured in astro.config.ts
+ *   - fonts and colors configured in src/config/theme.ts
  *   - CSS in src/ (.css and <style> in .astro)
  *   - built HTML in dist/ (markup rules and visible copy)
  * Errors fail the check; warnings are listed for a human look.
@@ -9,6 +9,8 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+
+import { theme } from "../src/config/theme.ts";
 
 interface Rule {
   pattern?: string;
@@ -59,17 +61,27 @@ const scan = (text: string, where: string, list: Rule[] | undefined) => {
   }
 };
 
-// Fonts: names in astro.config.ts `fonts` entries.
-const config = readFileSync("astro.config.ts", "utf8");
-const fontNames = [...config.matchAll(/name:\s*"([^"]+)"/g)].map((match) => match[1] ?? "");
+// Fonts: the two fonts set in src/config/theme.ts.
+const fontNames = Object.values(theme.fonts).map((font) => font.name);
 for (const rule of rules.fonts ?? []) {
   const banned = (rule.name ?? rule.pattern ?? "").toLowerCase();
   for (const font of fontNames) {
     if (banned && font.toLowerCase() === banned) {
-      findings.push({ severity: rule.severity, where: "astro.config.ts", message: rule.message, match: font });
+      findings.push({ severity: rule.severity, where: "src/config/theme.ts", message: rule.message, match: font });
     }
   }
 }
+
+// Theme colors: the hex rules (e.g. default "AI purple") run on src/config/theme.ts,
+// the only place colors are allowed.
+const palette = Object.entries(theme.colors).flatMap(([mode, colors]) =>
+  Object.entries(colors).map(([token, value]) => `${mode}.${token}: ${value};`),
+);
+scan(
+  palette.join("\n"),
+  "src/config/theme.ts",
+  (rules.css ?? []).filter((rule) => rule.pattern?.startsWith("#")),
+);
 
 // CSS: global stylesheets and <style> blocks in components.
 for (const file of walk("src", [".css", ".astro"])) {
@@ -98,8 +110,25 @@ for (const file of walk("dist", [".html"])) {
   scan(text, where, rules.copy);
 }
 
+/*
+ * Accepted words: a warning that is literally true for this business (a
+ * locksmith "unlocks" doors) can be accepted in slop-allow.json, with the
+ * reason, e.g. {"allow": [{"match": "unlock", "reason": "we are locksmiths"}]}.
+ * Errors cannot be accepted.
+ */
+const allowFile = "slop-allow.json";
+const allowed = new Set(
+  existsSync(allowFile)
+    ? (JSON.parse(readFileSync(allowFile, "utf8")) as { allow: { match: string }[] }).allow.map((entry) =>
+        entry.match.toLowerCase(),
+      )
+    : [],
+);
+const isAllowed = (finding: Finding) =>
+  finding.severity === "warning" && allowed.has(finding.match.trim().toLowerCase());
+
 const errors = findings.filter((finding) => finding.severity === "error");
-const warnings = findings.filter((finding) => finding.severity === "warning");
+const warnings = findings.filter((finding) => finding.severity === "warning" && !isAllowed(finding));
 const print = (list: Finding[], symbol: string) => {
   const grouped = new Map<string, Finding[]>();
   for (const finding of list) grouped.set(finding.message, [...(grouped.get(finding.message) ?? []), finding]);

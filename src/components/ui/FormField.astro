@@ -6,6 +6,8 @@
  */
 import type { HTMLAttributes } from "astro/types";
 
+import { ui } from "../../config/ui-text.ts";
+
 interface Props {
   label: string;
   name: string;
@@ -33,8 +35,8 @@ const {
   description,
   placeholder,
   options = [],
-  missingMessage = `Please fill in ${label.toLowerCase()}.`,
-  invalidMessage = `Please check the format of ${label.toLowerCase()}.`,
+  missingMessage = ui.fieldMissing(label),
+  invalidMessage = ui.fieldInvalid(label),
   rows = 5,
 } = Astro.props;
 ---
@@ -43,7 +45,7 @@ const {
   <fieldset class="field field-choices">
     <legend class="field-label">
       {label}
-      {!required && <span class="field-optional"> (optional)</span>}
+      {!required && <span class="field-optional"> {ui.optional}</span>}
     </legend>
     {description && <p class="field-description">{description}</p>}
     {options.map((option) => (
@@ -57,7 +59,7 @@ const {
   <ui-field name={name} class="field">
     <ui-field-label class="field-label">
       {label}
-      {!required && <span class="field-optional"> (optional)</span>}
+      {!required && <span class="field-optional"> {ui.optional}</span>}
     </ui-field-label>
     {type === "textarea" ? (
       <ui-textarea>

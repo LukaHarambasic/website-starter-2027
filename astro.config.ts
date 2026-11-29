@@ -5,6 +5,11 @@ import { browserslistToTargets } from "lightningcss";
 
 import { pages } from "./src/config/pages.ts";
 import { site } from "./src/config/site.ts";
+import { theme } from "./src/config/theme.ts";
+import { fallbackStack } from "./src/lib/theme-css.ts";
+
+const { heading, body } = theme.fonts;
+const variableFontFile = (pkg: string) => `@fontsource-variable/${pkg}/files/${pkg}-latin-wght-normal.woff2`;
 
 const noindexPaths = new Set<string>(
   pages.filter((page) => "noindex" in page && page.noindex).map((page) => page.path),
@@ -18,41 +23,22 @@ export default defineConfig({
   /*
    * Fonts are bundled from npm packages (Fontsource) and served from this
    * site. Nothing is ever loaded from fonts.googleapis.com or any other CDN.
-   * To change a font: `npm install @fontsource-variable/<name>`, then update
-   * `name` and `src` below. Keep `cssVariable` as it is.
+   * To change a font, edit `fonts` in src/config/theme.ts (not here).
    */
   fonts: [
     {
       provider: fontProviders.local(),
-      name: "Archivo",
+      name: heading.name,
       cssVariable: "--font-heading",
-      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-      options: {
-        variants: [
-          {
-            src: ["@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2"],
-            weight: "100 900",
-            style: "normal",
-          },
-        ],
-      },
+      fallbacks: fallbackStack(heading.category).split(","),
+      options: { variants: [{ src: [variableFontFile(heading.package)], weight: heading.weights, style: "normal" }] },
     },
     {
       provider: fontProviders.local(),
-      name: "Atkinson Hyperlegible Next",
+      name: body.name,
       cssVariable: "--font-body",
-      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-      options: {
-        variants: [
-          {
-            src: [
-              "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
-            ],
-            weight: "200 800",
-            style: "normal",
-          },
-        ],
-      },
+      fallbacks: fallbackStack(body.category).split(","),
+      options: { variants: [{ src: [variableFontFile(body.package)], weight: body.weights, style: "normal" }] },
     },
   ],
 

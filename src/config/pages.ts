@@ -103,6 +103,19 @@ export const pages = [
 
 export type PagePath = (typeof pages)[number]["path"];
 
+/**
+ * Pages that components link to on their own (the contact form, the map
+ * notice, the 404 page, robots.txt). Rename a page above? Update it here
+ * too; the type check makes sure every path exists.
+ */
+export const paths = {
+  home: "/",
+  contact: "/contact/",
+  thanks: "/contact/thanks/",
+  privacy: "/legal/privacy/",
+  imprint: "/legal/imprint/",
+} as const satisfies Record<string, PagePath>;
+
 export const MAX_CONTENT_PAGES = 10;
 
 export function getPage(path: PagePath): PageEntry {

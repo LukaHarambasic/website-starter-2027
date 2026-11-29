@@ -1,6 +1,6 @@
 ---
 name: seo-geo
-description: Makes the site easy to find and to quote in Google, Bing and AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews): page titles and descriptions, structured data, sitemap, robots, social images, local SEO and Google Business Profile, and content that answer engines can cite. Use when the owner asks about Google, ranking, being found, AI search, ChatGPT recommendations, or when adding or rewriting pages.
+description: Makes the site easy to find and to quote in Google, Bing and AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews): titles, descriptions, structured data, sitemap, local SEO, citable content. Use when the owner asks about Google, ranking, being found, AI search, ChatGPT recommendations, or when adding a page (its title, description and structured data).
 ---
 
 # SEO and GEO (generative engine optimization)

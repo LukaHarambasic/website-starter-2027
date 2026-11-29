@@ -1,6 +1,6 @@
 ---
 name: brand-onboarding
-description: Start here for a fresh copy of this website template. Interviews the business owner (in their language, without jargon) about their business, audience, positioning, tone of voice, colors, logo and pages, writes BRAND.md and src/config/site.ts, helps them phrase what they want, then replaces the demo company with their real site. Use when BRAND.md still describes Brightfield Solar, when the user says "let's start", "set up my website", "make this mine", or when brand facts are missing.
+description: Start here for a fresh copy of this website template. Interviews the owner (their language, no jargon) about business, audience, positioning, voice, colors, logo and pages, writes BRAND.md and src/config/site.ts, then replaces the demo company with their real site. Use when BRAND.md says "Onboarding: demo", when the user says "let's start", "set up my website", "make this mine", or when brand facts are missing.
 ---
 
 # Brand onboarding
@@ -76,9 +76,11 @@ Use a multiple-choice tool when available. Always offer a default.
    their business and written in their language, from
    [photo-guide.md](photo-guide.md). Offer to start with what they have and
    swap in better photos later. Never fill the site with generic stock or
-   AI people; realistic AI images of people, places or events would also
-   need an "AI-generated" label for EU visitors (from August 2026). Until
-   real photos arrive, keep neutral placeholders and list "photos" under
+   AI people (why, and the EU label for AI images: no-ai-slop skill, "Icons
+   and imagery"). Until
+   real photos arrive, make honest placeholders with
+   `node scripts/placeholder-image.ts "Photo coming: the team on site" --icon=hard-hat`
+   (brand colors, a label saying which photo goes there) and list "photos" under
    open questions in BRAND.md; remind them once the site is otherwise
    ready. When photos arrive, pick the best, crop to the needed ratio,
    write descriptive alt text from their description, and put the
@@ -94,10 +96,10 @@ Use a multiple-choice tool when available. Always offer a default.
     see deploy-netlify skill.)
 
 Throughout the interview, listen for how the owner naturally talks about
-their work and customers, and keep their words. The site should sound like
-them on a good day, honest and personal, never like an advertisement.
-Gently push back if they want to exaggerate ("best in town"): specific,
-true facts and real customer voices convince more and keep trust.
+their work and customers, and keep their words: the site should sound like
+them on a good day (`AGENTS.md` section 0). Gently push back if they want
+to exaggerate ("best in town"): specific, true facts and real customer
+voices convince more and keep trust.
 
 ## 3. Write it down (you do this, silently)
 
@@ -108,10 +110,16 @@ true facts and real customer voices convince more and keep trust.
 2. Update `src/config/site.ts`: name, tagline, description (one factual
    sentence: who, what, where), url (keep the netlify.app placeholder until
    the domain is known), locale and ogLocale, contact, opening hours, legal,
-   social (remove unused networks), `schemaType` (the most specific
-   schema.org type, e.g. `Bakery`, `Dentist`, `LegalService`,
+   `primaryCta` (the header button: the one main action, in the site's
+   language), social (remove unused networks), `schemaType` (the most
+   specific schema.org type, e.g. `Bakery`, `Dentist`, `LegalService`,
+   `GeneralContractor`, `RoofingContractor`, `Plumber`, `HousePainter`,
    `HomeAndConstructionBusiness`, `ProfessionalService`), areaServed,
-   foundingYear.
+   foundingYear. `legal.profession` describes the demo's master
+   electrician: rewrite it for a regulated trade or delete it.
+   Interface texts (menu, form labels, map notice) follow `locale`
+   automatically for English and German; for any other language add a
+   translated block to `src/config/ui-text.ts`.
 3. Hand over to the skills in this order, without asking the owner for
    technical permission:
    - **logo-design** if they need a logo, else put their logo mark into
@@ -121,9 +129,11 @@ true facts and real customer voices convince more and keep trust.
    - **design-pages** to replace every demo page and write the copy.
    - **legal-documents** for imprint and privacy policy.
    - **quality-check**, then show them the result.
-4. Remove the demo: no "Brightfield" anywhere (`grep -ri brightfield src`),
-   replace or delete demo images in `src/assets/images`, delete pages they
-   don't need (and their `pages.ts` entries).
+4. Remove the demo: delete pages they don't need (and their `pages.ts`
+   entries), replace or delete the demo images in `src/assets/images`, and
+   run `npm run check:launch`: it lists every file that still mentions the
+   demo, every demo image and every open `TODO:`. The tests and Lighthouse
+   find pages and components on their own, so they need no edits.
 
 ## 4. Show and iterate
 

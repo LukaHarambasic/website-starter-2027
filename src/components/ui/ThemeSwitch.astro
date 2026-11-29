@@ -3,17 +3,18 @@
  * System / Light / Dark switch (ui-sdk Preferences and Segmented Control).
  * Rendered only when `darkMode` is on in src/config/theme.ts.
  */
+import { ui } from "../../config/ui-text.ts";
 import Icon, { type IconName } from "./Icon.astro";
 
 const options: { value: "system" | "light" | "dark"; label: string; icon: IconName }[] = [
-  { value: "system", label: "System", icon: "desktop" },
-  { value: "light", label: "Light", icon: "sun" },
-  { value: "dark", label: "Dark", icon: "moon" },
+  { value: "system", label: ui.themeSystem, icon: "desktop" },
+  { value: "light", label: ui.themeLight, icon: "sun" },
+  { value: "dark", label: ui.themeDark, icon: "moon" },
 ];
 ---
 
 <ui-preferences class="theme-switch">
-  <ui-segmented-control class="theme-control" aria-label="Color theme" default-value="system">
+  <ui-segmented-control class="theme-control" aria-label={ui.colorTheme} default-value="system">
     <ui-segmented-control-indicator class="theme-indicator"></ui-segmented-control-indicator>
     {options.map((option) => (
       <ui-segmented-control-item value={option.value} class="theme-item" title={option.label}>
@@ -86,8 +87,8 @@ const options: { value: "system" | "light" | "dark"; label: string; icon: IconNa
   .theme-item {
     display: inline-grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: var(--radius-full);
     color: var(--color-text);
     cursor: pointer;

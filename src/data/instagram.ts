@@ -15,9 +15,11 @@ import morning from "../assets/images/solar-morning.jpg";
 import roof from "../assets/images/solar-roof.jpg";
 import { site } from "../config/site.ts";
 
+const profile = site.social.instagram ?? "";
+
 export const instagramPosts = [
-  { image: roof, alt: "Finished 9.6 kWp system on a tiled roof in Volksdorf", url: site.social.instagram },
-  { image: dusk, alt: "Solar modules at sunset after a long installation day", url: site.social.instagram },
-  { image: morning, alt: "Morning light on a new system in Norderstedt", url: site.social.instagram },
-  { image: grid, alt: "Close-up of modules on a bakery roof in Altona", url: site.social.instagram },
+  { image: roof, alt: "Finished 9.6 kWp system on a tiled roof in Volksdorf", url: profile },
+  { image: dusk, alt: "Solar modules at sunset after a long installation day", url: profile },
+  { image: morning, alt: "Morning light on a new system in Norderstedt", url: profile },
+  { image: grid, alt: "Close-up of modules on a bakery roof in Altona", url: profile },
 ] as const;

@@ -1,6 +1,7 @@
 ---
 /** Frame for legal pages: header, draft notice and long-form typography. */
 import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 import PageHeader from "../sections/PageHeader.astro";
 import Icon from "../ui/Icon.astro";
 import Prose from "../ui/Prose.astro";
@@ -20,14 +21,16 @@ const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.local
     <p class="draft" role="note">
       <Icon name="warning" weight="fill" size="1.25rem" />
       <span>
-        <strong>Draft.</strong> This text is a template and has not been checked by a lawyer yet.
+        <strong>{ui.legalDraft}</strong> {ui.legalDraftText}
       </span>
     </p>
   )}
   <Prose>
     <slot />
     <p>
-      <small>Last updated: {reviewed}</small>
+      <small>
+        {ui.lastUpdated} {reviewed}
+      </small>
     </p>
   </Prose>
 </Section>

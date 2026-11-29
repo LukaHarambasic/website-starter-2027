@@ -85,7 +85,7 @@ checklist before you show work to the owner.
 
 | Situation                                                                | Do this                                                                            |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| Fresh copy of the template, `BRAND.md` still describes Brightfield Solar | Run the **brand-onboarding** skill. It interviews the owner and replaces the demo. |
+| Fresh copy of the template, `BRAND.md` says "Onboarding: demo"           | Run the **brand-onboarding** skill. It interviews the owner and replaces the demo. |
 | They want a logo                                                         | **logo-design** skill                                                              |
 | Colors, fonts, overall look                                              | **design-theme** skill                                                             |
 | Text styles, line length, line breaks, readability                       | **typesetting** skill                                                              |
@@ -110,12 +110,13 @@ Netlify. No React, no Tailwind, no client framework.
 
 ```
 BRAND.md                    Brand brief: audience, positioning, voice, visual direction
-src/config/site.ts          Business facts: name, contact, address, legal entity, social links
-src/config/theme.ts         Colors (light + dark), fonts, radius: the only place colors live
-src/config/pages.ts         Page registry: titles, descriptions, navigation, footer
+src/config/site.ts          Business facts: name, contact, address, legal entity, social links, header button
+src/config/theme.ts         Colors (light + dark), fonts, radius: the only place colors and fonts live
+src/config/pages.ts         Page registry: titles, descriptions, navigation, footer; `paths` for linked pages
+src/config/ui-text.ts       Interface texts (menu, form labels, map notice) in English and German, by site.locale
 src/styles/global.css       Spacing scale, type scale, base element styles
 src/components/ui/          Small building blocks (Button, Card, Icon, FormField, Tabs, MapEmbed...)
-src/components/sections/    Page sections built from ui/ (Hero, FeatureGrid, Faq, InstagramGallery, CtaBand...)
+src/components/sections/    Page sections built from ui/ (Hero, FeatureGrid, ProjectGrid, Faq, CtaBand...)
 src/data/                   Content lists (e.g. hand-picked Instagram posts)
 src/components/layout/      Header and footer
 src/layouts/BaseLayout.astro  The one layout: SEO tags, fonts, theme, header, footer
@@ -124,18 +125,18 @@ src/pages/og/[slug].png.ts  Social share images, generated per page
 src/lib/                    Helpers: schema.org data, theme CSS, icons, OG rendering
 src/assets/brand/           Logo mark (SVG). Favicons and app icons are generated from it.
 src/assets/images/          Photos (optimized to AVIF/WebP automatically)
-scripts/                    Project checks (contrast, pages, built output, launch readiness)
+scripts/                    Project checks (contrast, pages, built output, slop, launch) and helpers
+                            (logo wordmark and preview, placeholder photos)
 tests/                      Playwright end-to-end and accessibility tests
 ```
 
 ### Hard rules (the checks enforce most of them)
 
-0. **Standard UX and UI patterns only, nothing exotic.** Familiar header,
-   navigation, footer, section layouts and form patterns that every visitor
-   already knows. No breadcrumbs, no carousels for key content, no scroll
-   effects, parallax, custom cursors, popups or experimental navigation. The
-   site becomes unique through the owner's story, real photos, specific copy
-   and deliberate brand colors and type, never through unusual layouts.
+0. **Standard UX and UI patterns only, nothing exotic:** only what every
+   visitor already knows. The list of patterns to keep and to avoid is in the
+   design-components skill ("Standard patterns only"). The site becomes
+   unique through content and brand, never through unusual layouts
+   (no-ai-slop skill).
 1. **Reuse, don't reinvent.** Pages are made only of sections from
    `src/components/sections`, and sections only of blocks from
    `src/components/ui`. Need something new? Extend an existing component with
@@ -144,7 +145,8 @@ tests/                      Playwright end-to-end and accessibility tests
 2. **No raw values in CSS.** Colors only via `var(--color-*)` from
    `theme.ts`; spacing via `var(--space-*)`; font sizes via `var(--text-*)`;
    fonts via `var(--font-family-*)`. No inline `style=""`. Stylelint and
-   ESLint fail otherwise.
+   ESLint fail on raw colors, raw fonts and inline styles; spacing and font
+   sizes are on you (review them).
 3. **Every page is registered** in `src/config/pages.ts` and uses
    `BaseLayout` with its `path`. Max 10 content pages. Exactly one `<h1>` per
    page.
@@ -170,9 +172,15 @@ tests/                      Playwright end-to-end and accessibility tests
    on its own.
 9. **Images** go in `src/assets/images` and are rendered with `<Media>`
    (responsive AVIF/WebP). The first big image of a page gets `priority`.
-10. **Copy is real.** No lorem ipsum, no invented facts, reviews or numbers.
-    If you don't know a fact, ask, or leave a clearly marked `TODO:` and tell
-    the owner.
+10. **Copy is real.** No lorem ipsum, no invented facts, reviews, numbers or
+    certifications.
+    If you don't know a fact, ask, or leave a clearly marked `TODO:` in a
+    code comment and tell the owner (`npm run check:launch` lists them; a
+    `TODO:` visible on a page fails `check:slop`).
+11. **Write in the website's language everywhere:** page slugs
+    (`/leistungen/`), `pages.ts` titles and nav labels, `site.primaryCta`,
+    alt text. Interface texts come from `src/config/ui-text.ts`; never
+    hard-code a visible English string in a component.
 
 ### Commands
 
@@ -181,6 +189,7 @@ tests/                      Playwright end-to-end and accessibility tests
 | `npm run setup`        | Install everything (first time only)                                                                                                                                  |
 | `npm run dev`          | Live preview at http://localhost:4321                                                                                                                                 |
 | `npm run check`        | Fast checks: skills sync, pages, contrast, types, lint, unused code                                                                                                   |
+| `npm run check:slop`   | AI-slop check of fonts, colors, CSS and the built pages (after `npm run build`; also part of `verify`)                                                                |
 | `npm run build`        | Build the static site into `dist/`                                                                                                                                    |
 | `npm run verify`       | Everything: checks, build, built-output checks, HTML validation, end-to-end + accessibility tests, Lighthouse (95+ performance, 100 accessibility/best practices/SEO) |
 | `npm run check:launch` | Pre-launch checklist (placeholders gone, legal approved)                                                                                                              |

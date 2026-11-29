@@ -3,7 +3,9 @@
  * Site header. Links come from src/config/pages.ts (entries with `nav`).
  * On small screens the links move into a slide-in menu (ui-sdk Drawer).
  */
-import { navPages, type PagePath } from "../../config/pages.ts";
+import { navPages } from "../../config/pages.ts";
+import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
@@ -13,7 +15,7 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const cta: { label: string; href: PagePath } = { label: "Get a free quote", href: "/contact/" };
+const cta = site.primaryCta;
 const isCurrent = (path: string) => currentPath === path || (path !== "/" && currentPath.startsWith(path));
 ---
 
@@ -21,7 +23,7 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
   <div class="header-inner">
     <Logo />
 
-    <nav aria-label="Main" class="nav-desktop">
+    <nav aria-label={ui.mainNav} class="nav-desktop">
       <ul>
         {navPages.map((page) => (
           <li>
@@ -43,21 +45,21 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
       <ui-drawer-trigger>
         <button type="button" class="menu-button">
           <Icon name="list" weight="bold" size="1.5rem" />
-          <span>Menu</span>
+          <span>{ui.menu}</span>
         </button>
       </ui-drawer-trigger>
       <ui-drawer-backdrop class="drawer-backdrop" hidden></ui-drawer-backdrop>
       <ui-drawer-content class="drawer-content" hidden>
         <div class="drawer-head">
-          <ui-drawer-title class="visually-hidden">Menu</ui-drawer-title>
+          <ui-drawer-title class="visually-hidden">{ui.menu}</ui-drawer-title>
           <Logo />
           <ui-drawer-close>
-            <button type="button" class="menu-button" aria-label="Close menu">
+            <button type="button" class="menu-button" aria-label={ui.closeMenu}>
               <Icon name="x" weight="bold" size="1.5rem" />
             </button>
           </ui-drawer-close>
         </div>
-        <nav aria-label="Main (mobile)">
+        <nav aria-label={ui.mainNavMobile}>
           <ul class="drawer-links">
             {navPages.map((page) => (
               <li>

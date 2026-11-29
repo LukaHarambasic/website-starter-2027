@@ -1,6 +1,6 @@
 ---
 name: save-and-publish
-description: Handles everything git and GitHub for owners who have never used them. Explains it in plain words with everyday comparisons, sets up GitHub once, and runs the simple publishing loop of preview locally, owner confirms, save to main, live on the website. Keeps the local copy and GitHub in sync, undoes changes safely and brings in template updates. Use at the start of every session (sync check), whenever the owner wants to publish, save, undo or go back to an earlier version, mentions GitHub, git, commits, branches, pull requests or "it's not online", and before ending a session with unpublished changes.
+description: Everything git and GitHub for owners who have never used them, in plain words: one-time GitHub setup, then preview locally, owner confirms, save to main, live on the website; sync, safe undo, template updates. Use at the start of every session (sync check), whenever the owner wants to publish, save, undo or go back to an earlier version, mentions GitHub, git, commits, branches, pull requests or "it's not online", and before ending a session with unpublished changes.
 ---
 
 # Save and publish (git and GitHub without the jargon)
@@ -49,8 +49,8 @@ yes.** Netlify deploys `main` automatically.
 1. **Sync first** (see "Stay in sync"): get the latest version before
    editing.
 2. **Make the change.**
-3. **Run the checks** (`npm run verify`, or at least `npm run check` and
-   `npm run build` for text-only edits). Fix anything that fails. Never show
+3. **Run the checks** (`npm run verify`, or at least `npm run check`,
+   `npm run build` and `npm run check:slop` for text-only edits). Fix anything that fails. Never show
    the owner something broken.
 4. **Show it in the preview.** Start `npm run dev`. Tell them exactly where
    to look ("Open the Prices page and scroll to the packages"). If you can,
@@ -91,7 +91,8 @@ You're responsible for keeping this computer and GitHub identical. Changes
 can also arrive from elsewhere: another computer, another agent session, or
 someone editing on github.com.
 
-At the start of every session, before any edit:
+At the start of every session, before any edit (if `git remote -v` shows
+no `origin`, the site is not on GitHub yet: skip to "One-time setup"):
 
 ```bash
 git status --short

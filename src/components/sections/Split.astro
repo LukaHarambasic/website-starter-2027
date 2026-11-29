@@ -29,7 +29,7 @@ const { id, eyebrow, title, text, bullets = [], image, imageAlt, cta, reverse = 
   <div class:list={["split", reverse && "split--reverse"]}>
     <div class="split-copy">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2 id={`${id}-title`}>{title}</h2>
+      <h2 id={`${id}-title`}>{tidy(title)}</h2>
       {text.map((paragraph) => (
         <p>{tidy(paragraph)}</p>
       ))}

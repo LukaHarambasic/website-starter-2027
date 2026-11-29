@@ -3,6 +3,7 @@
 import { footerPages } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
 import { theme } from "../../config/theme.ts";
+import { ui } from "../../config/ui-text.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import Icon, { type IconName } from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
@@ -17,7 +18,15 @@ const socialIcons: Record<string, IconName> = {
   tiktok: "tiktok-logo",
   github: "github-logo",
 };
-const socialLabels: Record<string, string> = { linkedin: "LinkedIn", instagram: "Instagram", x: "X" };
+const socialLabels: Record<string, string> = {
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  x: "X",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+  github: "GitHub",
+};
 const { contact } = site;
 const year = new Date().getFullYear();
 const mainPages = footerPages.filter((page) => page.kind === "content");
@@ -29,14 +38,14 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
     <div class="footer-brand">
       <Logo linked={false} />
       <p>{site.tagline}</p>
-      <ul class="social" aria-label="Social media">
+      <ul class="social" aria-label={ui.socialMedia}>
         {Object.entries(site.social).map(([network, url]) => (
           <li>
             <a href={url} rel="me noopener" target="_blank">
               <Icon
                 name={socialIcons[network] ?? "link"}
                 size="1.25rem"
-                label={`${site.name} on ${socialLabels[network] ?? network} (opens in a new tab)`}
+                label={ui.onNetwork(site.name, socialLabels[network] ?? network)}
               />
             </a>
           </li>
@@ -44,8 +53,8 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
       </ul>
     </div>
 
-    <nav aria-label="Footer" class="footer-nav">
-      <h2 class="footer-title">Pages</h2>
+    <nav aria-label={ui.footerNav} class="footer-nav">
+      <h2 class="footer-title">{ui.footerPages}</h2>
       <ul>
         {mainPages.map((page) => (
           <li>
@@ -56,7 +65,7 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
     </nav>
 
     <div>
-      <h2 class="footer-title">Contact</h2>
+      <h2 class="footer-title">{ui.footerContact}</h2>
       <address>
         {site.legal.companyName}
         <br />

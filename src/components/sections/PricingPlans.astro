@@ -3,6 +3,7 @@
  * Pricing cards, optionally grouped in tabs (e.g. "Homes" and "Businesses").
  * Every price is in the HTML, so search engines and AI assistants can read it.
  */
+import { ui } from "../../config/ui-text.ts";
 import Badge from "../ui/Badge.astro";
 import Button from "../ui/Button.astro";
 import Card from "../ui/Card.astro";
@@ -37,21 +38,23 @@ interface Props {
   title: string;
   lede?: string;
   groups: readonly Group[];
+  /** Accessible name of the tab list when there are several groups, e.g. "Customer type". */
+  groupsLabel?: string;
   note?: string;
 }
 
-const { id, eyebrow, title, lede, groups, note } = Astro.props;
+const { id, eyebrow, title, lede, groups, groupsLabel = title, note } = Astro.props;
 ---
 
 <Section labelledby={`${id}-title`}>
   <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} align="center" />
-  <Tabs label="Customer type" tabs={groups.map(({ value, label }) => ({ value, label }))}>
+  <Tabs label={groupsLabel} tabs={groups.map(({ value, label }) => ({ value, label }))}>
     {groups.map((group) => (
       <div slot={group.value}>
         <Grid cols={3} as="ul">
           {group.plans.map((plan) => (
             <Card as="li" title={plan.name} emphasis={plan.featured}>
-              {plan.featured && <Badge tone="primary">Most chosen</Badge>}
+              {plan.featured && <Badge tone="primary">{ui.featured}</Badge>}
               <p class="price">
                 <span class="amount">{plan.price}</span>
                 <span class="unit">{plan.unit}</span>

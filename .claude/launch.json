@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
       "port": 4321
+    },
+    {
+      "name": "construction-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../website-demo-construction", "run", "dev", "--", "--port", "4402"],
+      "port": 4402
     }
   ]
 }

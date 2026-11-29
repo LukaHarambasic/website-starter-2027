@@ -80,10 +80,23 @@ export const theme = {
    */
   darkMode: true as boolean,
 
+  /**
+   * The two fonts, from Fontsource (fontsource.org). This is the only place
+   * to change them: the site (astro.config.ts), the social images and the
+   * logo wordmark script all read from here. To switch a font:
+   *   npm install @fontsource-variable/<package> @fontsource/<package>
+   * then set `name`, `package`, `weights` (the range of the variable font, see
+   * its Fontsource page) and `category` ("serif" or "sans-serif", for the
+   * fallback while the font loads), and uninstall the old packages.
+   */
   fonts: {
-    /** Matches the `cssVariable` of the font in astro.config.ts. */
-    heading: "--font-heading",
-    body: "--font-body",
+    heading: { name: "Archivo", package: "archivo", weights: "100 900", category: "sans-serif" },
+    body: {
+      name: "Atkinson Hyperlegible Next",
+      package: "atkinson-hyperlegible-next",
+      weights: "200 800",
+      category: "sans-serif",
+    },
   },
 
   /** Corner radius in rem: 0 for sharp, 0.5 for soft, 1.5 for very round. */

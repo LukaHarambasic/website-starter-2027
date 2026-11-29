@@ -6,6 +6,8 @@
  */
 import type { ImageMetadata } from "astro";
 
+import { ui } from "../../config/ui-text.ts";
+import { tidy } from "../../lib/typography.ts";
 import Grid from "../ui/Grid.astro";
 import Media from "../ui/Media.astro";
 import Section from "../ui/Section.astro";
@@ -35,10 +37,10 @@ const { id, eyebrow, title, lede, members, tone = "default" } = Astro.props;
   <Grid cols={4} as="ul">
     {members.map((member) => (
       <li class="member">
-        {member.image && <Media src={member.image} alt={`Portrait of ${member.name}`} ratio="1/1" sizes="16rem" />}
+        {member.image && <Media src={member.image} alt={ui.portraitOf(member.name)} ratio="1/1" sizes="16rem" />}
         <h3>{member.name}</h3>
         <p class="role">{member.role}</p>
-        <p>{member.bio}</p>
+        <p>{tidy(member.bio)}</p>
       </li>
     ))}
   </Grid>

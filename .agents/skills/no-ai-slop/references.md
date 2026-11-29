@@ -1,4 +1,4 @@
-# References for the no-ai-slop skill
+# References for the no-ai-slop and design skills
 
 Researched on 2026-11-29. Dates are publication dates as shown by the
 source. Community lists and agency blogs are opinion, not studies; they are
@@ -148,6 +148,23 @@ included because they show what designers currently read as "AI-made".
   only gave providers of systems already on the market until 2 December
   2026 for machine-readable marking. Not legal advice; the legal-documents
   skill owns legal wording.
+
+## Sources for the design-theme, design-pages and typesetting skills
+
+These skills link here instead of citing sources inline.
+
+- **design-theme:** grounded in 2026 guidance from Anthropic's
+  frontend-design skill, Chrome's Modern Web Guidance, Vercel's Web
+  Interface Guidelines, Paul Bakaus' Impeccable and the 2026 "design slop"
+  analyses (all listed above).
+- **design-pages:** NN/g homepage and contact page guidelines, Evil
+  Martians' landing page study, Web Anatomy's 2026 hero analysis, Vercel's
+  writing guidelines (2026), Unbounce conversion benchmarks, Google's and
+  Bing's 2026 guidance on AI search.
+- **typesetting:** Chrome Modern Web Guidance (typography, text layout,
+  2026), web.dev "Responsive typography" (2025), Vercel Web Interface
+  Guidelines (2026), Bringhurst's "Elements of Typographic Style", WCAG 2.2
+  (1.4.4, 1.4.8, 1.4.10, 1.4.12).
 
 ## Disagreements and how this skill resolves them
 

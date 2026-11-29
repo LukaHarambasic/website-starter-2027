@@ -5,6 +5,10 @@
  *
  * Agents: the `brand-onboarding` skill fills this file in with the owner.
  */
+import type { PagePath } from "./pages.ts";
+
+export type SocialNetwork = "linkedin" | "instagram" | "facebook" | "x" | "youtube" | "tiktok" | "github";
+
 export const site = {
   /** Public name of the business, as customers know it. */
   name: "Brightfield Solar",
@@ -87,11 +91,17 @@ export const site = {
     embed: true as boolean,
   },
 
+  /**
+   * The one main action, shown as the button in the header on every page.
+   * Use the same wording for the main button in the hero and closing band.
+   */
+  primaryCta: { label: "Get a free quote", href: "/contact/" } satisfies { label: string; href: PagePath },
+
   /** Full profile URLs. Remove what you don't use. */
   social: {
     linkedin: "https://www.linkedin.com/company/brightfield-solar-example",
     instagram: "https://www.instagram.com/brightfield.solar.example",
-  },
+  } as Partial<Record<SocialNetwork, string>>,
 
   /**
    * schema.org type for structured data. Use "LocalBusiness" (or a subtype

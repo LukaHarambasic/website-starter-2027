@@ -49,7 +49,7 @@ const { title, lede, primary, secondary, reassurance, proof = [], image, imageAl
             </Button>
           )}
         </div>
-        {reassurance && <p class="reassurance">{reassurance}</p>}
+        {reassurance && <p class="reassurance">{tidy(reassurance)}</p>}
         {proof.length > 0 && (
           <ul class="proof">
             {proof.map((point) => (

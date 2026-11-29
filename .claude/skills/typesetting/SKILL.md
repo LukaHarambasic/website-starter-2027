@@ -1,6 +1,6 @@
 ---
 name: typesetting
-description: Rules for setting text on the web so it reads beautifully and calmly: line length (measure), line breaks and hyphenation, line height, letter spacing, sizes, numbers, quotes and apostrophes, non-breaking spaces, and the modern CSS for each (text-wrap balance/pretty, hyphens, overflow-wrap, ch-based max widths, font-variant-numeric, text-decoration offsets), including fallbacks for older browsers. Use whenever you add or change text styles, headings, paragraphs, buttons, prices, long words, other languages, or the owner says text looks cramped, too wide, ragged or hard to read.
+description: Rules and modern CSS (with fallbacks) for text that reads calmly: line length, line breaks, hyphenation, line height, letter spacing, sizes, numbers, quotes and non-breaking spaces. Use whenever you add or change text styles, headings, paragraphs, buttons, prices, long words, other languages, or the owner says text looks cramped, too wide, ragged or hard to read.
 ---
 
 # Typesetting
@@ -10,10 +10,7 @@ into this template; your job is to keep it that way when you add components
 or content. Never explain this to the owner in typographic terms; say "I made
 the lines shorter so the text is easier to read".
 
-Sources: Chrome Modern Web Guidance (typography, text layout, 2026), web.dev
-"Responsive typography" (2025), Vercel Web Interface Guidelines (2026),
-Bringhurst's "Elements of Typographic Style", WCAG 2.2 (1.4.4, 1.4.8, 1.4.10,
-1.4.12).
+Sources: [no-ai-slop/references.md](../no-ai-slop/references.md).
 
 ## What's already set (don't duplicate it)
 
@@ -58,7 +55,8 @@ Bringhurst's "Elements of Typographic Style", WCAG 2.2 (1.4.4, 1.4.8, 1.4.10,
 - **Keep together** what belongs together, with a no-break space (U+00A0):
   numbers and units ("30 kWp", "8 weeks", "€ 89" in German), dates ("12
   March"), titles and names ("Dr. Weber"), phone numbers. `tidy()` handles
-  the common units; `phoneLabel` handles the phone number. For a short label
+  common units (energy, m/m²/m³, cm, kg, t, °C, €, time in English and
+  German; add your trade's units to `src/lib/typography.ts`); `phoneLabel` handles the phone number. For a short label
   that must not wrap (a price, a button), `white-space: nowrap` on that
   element only.
 - **Never** insert `<br>` to fix a line break for one screen size; it breaks
@@ -104,8 +102,8 @@ Bringhurst's "Elements of Typographic Style", WCAG 2.2 (1.4.4, 1.4.8, 1.4.10,
 
 - Tighten only large text (`--tracking-display`, -0.01 to -0.03em). Never
   tighter than -0.04em. Body text: 0.
-- All caps: avoid. If a short label must be uppercase, add positive
-  tracking (0.04 to 0.08em) and keep it under ~3 words.
+- All caps: avoid (the slop check warns on `text-transform: uppercase`).
+  Use weight or color for labels instead.
 - Sentence case for headings and buttons.
 - Don't fake bold or italic: only use weights and styles the font provides
   (the variable fonts cover all weights; italic isn't loaded by default, so
@@ -181,4 +179,6 @@ Avoid: `text-rendering: optimizeLegibility` (slow on long pages),
 3. Long German or English words and the email address in the footer don't
    overflow on a 320 px screen.
 4. Prices, times, phone numbers and "number + unit" never split across lines.
-5. `npm run lint` (Stylelint keeps font sizes and colors on tokens).
+5. `npm run lint` (Stylelint keeps colors and font families on tokens;
+   font sizes and spacing on `var(--text-*)`/`var(--space-*)` are yours
+   to keep).

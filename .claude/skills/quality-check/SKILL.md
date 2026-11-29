@@ -11,21 +11,22 @@ readable for everyone, and found by search engines").
 
 ## Commands, fastest first
 
-| Command                  | Catches                                                                                                                                               | Typical fix                                                          |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `npm run skills:check`   | `.claude/skills` differs from `.agents/skills`                                                                                                        | `npm run skills:sync` (edit skills only in `.agents/skills`)         |
-| `npm run check:pages`    | Page file not in `pages.ts` (or vice versa), >10 content pages, title/description length                                                              | Register or remove the page; rewrite the text                        |
-| `npm run check:contrast` | Text or control colors below WCAG AA in light or dark mode                                                                                            | Adjust the token in `theme.ts` (darker/lighter), never one component |
-| `npm run typecheck`      | TypeScript and Astro errors, wrong icon names, wrong page paths                                                                                       | Fix the types; don't cast to `any`                                   |
-| `npm run lint`           | ESLint (incl. accessibility rules, no inline styles), Stylelint (no raw colors, tokens only, prefix media queries), Prettier formatting               | `npm run lint:fix`, then fix the rest by hand                        |
-| `npm run knip`           | Unused files, exports, dependencies                                                                                                                   | Delete what's unused                                                 |
-| `npm run build`          | Build errors, missing images, bad imports                                                                                                             | Read the first error                                                 |
-| `npm run check:dist`     | One h1, title, description, canonical, og:image, alt attributes, broken internal links, third-party CDNs, JS (10 KB) and CSS (25 KB) budgets per page | Fix the page; lazy-load JS (`loadWhenNear`)                          |
-| `npm run check:html`     | Invalid HTML, accessibility markup errors                                                                                                             | Fix the markup in the component                                      |
-| `npm run test:e2e`       | Axe accessibility scan of every page in light and dark mode on desktop and mobile, console/CSP errors, menu, FAQ, tabs, form validation, theme switch | Read the violation id and target; fix the component                  |
-| `npm run lighthouse`     | Performance ≥95, accessibility/best practices/SEO = 100, LCP ≤2 s, CLS ≤0.02, TBT ≤100 ms                                                             | See below                                                            |
-| `npm run verify`         | All of the above                                                                                                                                      |                                                                      |
-| `npm run check:launch`   | Placeholder data, demo content, legal pages not approved                                                                                              | Ask the owner for the missing facts                                  |
+| Command                  | Catches                                                                                                                                               | Typical fix                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm run skills:check`   | `.claude/skills` differs from `.agents/skills`                                                                                                        | `npm run skills:sync` (edit skills only in `.agents/skills`)                                                |
+| `npm run check:pages`    | Page file not in `pages.ts` (or vice versa), >10 content pages, title/description length                                                              | Register or remove the page; rewrite the text                                                               |
+| `npm run check:contrast` | Text or control colors below WCAG AA in light or dark mode                                                                                            | Adjust the token in `theme.ts` (darker/lighter), never one component                                        |
+| `npm run typecheck`      | TypeScript and Astro errors, wrong icon names, wrong page paths                                                                                       | Fix the types; don't cast to `any`                                                                          |
+| `npm run lint`           | ESLint (incl. accessibility rules, no inline styles), Stylelint (no raw colors, tokens only, prefix media queries), Prettier formatting               | `npm run lint:fix`, then fix the rest by hand                                                               |
+| `npm run knip`           | Unused files, exports, dependencies                                                                                                                   | Delete what's unused                                                                                        |
+| `npm run build`          | Build errors, missing images, bad imports                                                                                                             | Read the first error                                                                                        |
+| `npm run check:dist`     | One h1, title, description, canonical, og:image, alt attributes, broken internal links, third-party CDNs, JS (10 KB) and CSS (25 KB) budgets per page | Fix the page; lazy-load JS (`loadWhenNear`)                                                                 |
+| `npm run check:slop`     | Banned fonts, AI-typical CSS and markup, stock phrases and visible `TODO:` notes in the built pages (`no-ai-slop/banned-patterns.json`)               | Rewrite the copy or CSS (no-ai-slop skill); accept a literally true word in `slop-allow.json` with a reason |
+| `npm run check:html`     | Invalid HTML, accessibility markup errors                                                                                                             | Fix the markup in the component                                                                             |
+| `npm run test:e2e`       | Axe accessibility scan of every page in light and dark mode on desktop and mobile, console/CSP errors, menu, FAQ, tabs, form validation, theme switch | Read the violation id and target; fix the component                                                         |
+| `npm run lighthouse`     | Performance ≥95, accessibility/best practices/SEO = 100, LCP ≤2 s, CLS ≤0.02, TBT ≤100 ms                                                             | See below                                                                                                   |
+| `npm run verify`         | All of the above                                                                                                                                      |                                                                                                             |
+| `npm run check:launch`   | Placeholder data, demo content and images, open `TODO:` notes, legal pages not approved                                                               | Ask the owner for the missing facts                                                                         |
 
 First run on a new machine: `npm run setup` (installs the test browser).
 
@@ -58,4 +59,9 @@ First run on a new machine: `npm run setup` (installs the test browser).
   is truly wrong for a case, explain why in a one-line comment next to a
   narrowly scoped exception and mention it in your summary.
 - Fix root causes in shared components or tokens, not symptoms in pages.
+- The tests in `tests/site.spec.ts` find components wherever they are used,
+  so they survive new content. If you remove a component from every page,
+  its test skips itself; that is expected. Updating a test that asserts
+  replaced demo content is not weakening a check; deleting a test that
+  fails on real content is.
 - After fixing, re-run the failing command, then `npm run verify`.

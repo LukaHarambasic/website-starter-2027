@@ -4,6 +4,7 @@
  * page's `schema` so search engines and AI assistants can quote the answers.
  */
 import Accordion, { type AccordionItem } from "../ui/Accordion.astro";
+import { ui } from "../../config/ui-text.ts";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 
@@ -16,7 +17,7 @@ interface Props {
   tone?: "default" | "muted";
 }
 
-const { id = "faq", eyebrow, title = "Frequently asked questions", lede, items, tone = "default" } = Astro.props;
+const { id = "faq", eyebrow, title = ui.faqTitle, lede, items, tone = "default" } = Astro.props;
 ---
 
 <Section tone={tone} width="narrow" labelledby={`${id}-title`} id={id}>

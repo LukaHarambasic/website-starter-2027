@@ -15,26 +15,15 @@ import { theme } from "../config/theme.ts";
 const fontFile = (pkg: string, file: string) => readFileSync(join(process.cwd(), "node_modules", pkg, "files", file));
 
 /*
- * Satori needs static (non-variable) .woff or .ttf files. These packages are
- * the static versions of the site fonts; change them together with the fonts
- * in astro.config.ts.
+ * Satori needs static (non-variable) .woff files: the @fontsource/<package>
+ * versions of the fonts set in src/config/theme.ts.
  */
+const staticFont = (pkg: string, weight: 400 | 700) =>
+  fontFile(`@fontsource/${pkg}`, `${pkg}-latin-${String(weight)}-normal.woff`);
 const fonts = [
-  {
-    name: "Heading",
-    data: fontFile("@fontsource/archivo", "archivo-latin-700-normal.woff"),
-    weight: 700 as const,
-  },
-  {
-    name: "Body",
-    data: fontFile("@fontsource/atkinson-hyperlegible-next", "atkinson-hyperlegible-next-latin-400-normal.woff"),
-    weight: 400 as const,
-  },
-  {
-    name: "Body",
-    data: fontFile("@fontsource/atkinson-hyperlegible-next", "atkinson-hyperlegible-next-latin-700-normal.woff"),
-    weight: 700 as const,
-  },
+  { name: "Heading", data: staticFont(theme.fonts.heading.package, 700), weight: 700 as const },
+  { name: "Body", data: staticFont(theme.fonts.body.package, 400), weight: 400 as const },
+  { name: "Body", data: staticFont(theme.fonts.body.package, 700), weight: 700 as const },
 ];
 
 const mark = readFileSync(join(process.cwd(), "src/assets/brand/logo-mark.svg"), "utf8");

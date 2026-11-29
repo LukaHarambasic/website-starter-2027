@@ -1,5 +1,6 @@
 ---
 /** Customer quotes. Real names, places and specific results are the most convincing. */
+import { ui } from "../../config/ui-text.ts";
 import Button from "../ui/Button.astro";
 import { tidy } from "../../lib/typography.ts";
 import Grid from "../ui/Grid.astro";
@@ -33,6 +34,7 @@ const { id, eyebrow, title, lede, items, reviewsUrl, tone = "default" } = Astro.
           <figcaption>
             <span class="name">{item.name}</span>
             <span class="detail">{item.detail}</span>
+            {item.source && <span class="detail">{item.source}</span>}
           </figcaption>
         </figure>
       </li>
@@ -41,7 +43,7 @@ const { id, eyebrow, title, lede, items, reviewsUrl, tone = "default" } = Astro.
   {reviewsUrl && (
     <div class="more">
       <Button href={reviewsUrl} variant="secondary" target="_blank" rel="noopener">
-        Read all reviews
+        {ui.allReviews}
       </Button>
     </div>
   )}

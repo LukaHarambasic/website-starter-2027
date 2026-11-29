@@ -1,28 +1,57 @@
 /**
  * Pre-launch checklist. Not part of `npm run verify` (the template itself is
  * never "ready"); run it before going live: npm run check:launch
+ *
+ * Looks for everything that marks a site as not finished yet: demo content,
+ * placeholder values and images, open TODO notes, unapproved legal pages.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 import { site } from "../src/config/site.ts";
 
+/** Words that only appear in the template's demo company. */
+const DEMO_MARKERS = ["Brightfield", "solar-roof.jpg", "solar-dusk.jpg", "solar-grid.jpg", "solar-morning.jpg"];
+
 const problems: string[] = [];
-const raw = readFileSync("src/config/site.ts", "utf8");
+const walk = (dir: string): string[] =>
+  existsSync(dir)
+    ? readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? walk(path) : [path];
+      })
+    : [];
+const sources = walk("src").filter((file) => /\.(astro|ts|md|mdx|css)$/.test(file));
 
 if (site.url.endsWith(".netlify.app"))
   problems.push("site.url still points to a netlify.app address. Set your own domain in src/config/site.ts.");
-if (/example|000000/.test(raw))
-  problems.push('src/config/site.ts still contains placeholder values ("example", "000000").');
 if (!site.legal.approved)
   problems.push(
     "The legal pages are not approved yet (site.legal.approved is false). Have them checked, then set it to true.",
   );
-if (raw.includes("Brightfield")) problems.push('The demo company "Brightfield" is still in src/config/site.ts.');
 
-const pagesWithDemo = ["src/pages/index.astro", "src/pages/about.astro"].filter((file) =>
-  readFileSync(file, "utf8").includes("Brightfield"),
-);
-for (const file of pagesWithDemo) problems.push(`${file} still contains demo content.`);
+const config = readFileSync("src/config/site.ts", "utf8");
+if (/\.example\b|000000/.test(config))
+  problems.push('src/config/site.ts still contains placeholder values (".example" addresses or "000000").');
+
+for (const file of sources) {
+  const text = readFileSync(file, "utf8");
+  const demo = DEMO_MARKERS.find((marker) => text.includes(marker));
+  if (demo) problems.push(`${file} still contains demo content ("${demo}").`);
+  const todos = text.split("\n").filter((line) => /\bTODO:/.test(line)).length;
+  if (todos > 0) problems.push(`${file} has ${String(todos)} open TODO note(s). Resolve them with the owner.`);
+}
+
+for (const image of DEMO_MARKERS.filter((marker) => marker.endsWith(".jpg"))) {
+  if (existsSync(join("src/assets/images", image)))
+    problems.push(`src/assets/images/${image} is a demo placeholder. Delete it once nothing uses it.`);
+}
+for (const file of walk("src/assets/images").filter((path) => /\/placeholder-[^/]+$/.test(path))) {
+  problems.push(`${file} is a placeholder photo. Replace it with the owner's real photo.`);
+}
+
+if (existsSync("BRAND.md") && /Onboarding:\s*demo/i.test(readFileSync("BRAND.md", "utf8")))
+  problems.push("BRAND.md still describes the demo company. Run the brand-onboarding skill.");
 
 if (problems.length > 0) {
   console.error(`Not ready to launch yet:\n${problems.map((problem) => `  ✗ ${problem}`).join("\n")}`);

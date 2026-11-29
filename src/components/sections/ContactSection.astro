@@ -4,7 +4,9 @@
  * no server code, spam filtering included, submissions show up in the Netlify
  * dashboard and can be emailed to you (see the `deploy-netlify` skill).
  */
+import { paths } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import Button from "../ui/Button.astro";
 import FormField from "../ui/FormField.astro";
@@ -14,11 +16,11 @@ import Section from "../ui/Section.astro";
 
 interface Props {
   title?: string;
-  /** Options for "What can we help with?". Remove to hide the field. */
+  /** Options for the "What can we help with?" question. Leave out to hide it. */
   topics?: readonly { value: string; label: string }[];
 }
 
-const { title = "Send us a message", topics = [] } = Astro.props;
+const { title = ui.formTitle, topics = [] } = Astro.props;
 const { contact } = site;
 ---
 
@@ -29,7 +31,7 @@ const { contact } = site;
       <form
         name="contact"
         method="POST"
-        action="/contact/thanks/"
+        action={paths.thanks}
         data-netlify="true"
         netlify-honeypot="company-website"
         class="form"
@@ -37,36 +39,36 @@ const { contact } = site;
         <input type="hidden" name="form-name" value="contact" />
         <p class="visually-hidden" aria-hidden="true">
           <label>
-            Leave this empty: <input type="text" name="company-website" tabindex="-1" autocomplete="off" />
+            {ui.honeypot} <input type="text" name="company-website" tabindex="-1" autocomplete="off" />
           </label>
         </p>
         <div class="form-row">
-          <FormField label="Name" name="name" required autocomplete="name" />
+          <FormField label={ui.formName} name="name" required autocomplete="name" />
           <FormField
-            label="Email"
+            label={ui.formEmail}
             name="email"
             type="email"
             required
             autocomplete="email"
-            invalidMessage="Please enter an email address like name@example.com."
+            invalidMessage={ui.formEmailInvalid}
           />
         </div>
-        <FormField label="Phone" name="phone" type="tel" autocomplete="tel" description="If you prefer a call back." />
-        {topics.length > 0 && <FormField label="What can we help with?" name="topic" type="radio" options={topics} />}
-        <FormField label="Message" name="message" type="textarea" required />
+        <FormField label={ui.formPhone} name="phone" type="tel" autocomplete="tel" description={ui.formPhoneHelp} />
+        {topics.length > 0 && <FormField label={ui.formTopic} name="topic" type="radio" options={topics} />}
+        <FormField label={ui.formMessage} name="message" type="textarea" required />
         <p class="privacy-note">
-          We only use your details to answer your request. Read our <a href="/legal/privacy/">privacy policy</a>.
+          {ui.formPrivacyBefore} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
         </p>
         <div>
           <Button type="submit" size="lg" iconEnd="paper-plane-right">
-            Send message
+            {ui.formSend}
           </Button>
         </div>
       </form>
     </div>
 
     <aside class="details" aria-labelledby="details-title">
-      <h2 id="details-title">Other ways to reach us</h2>
+      <h2 id="details-title">{ui.otherWays}</h2>
       <ul>
         <li>
           <Icon name="phone" weight="duotone" size="1.5rem" />
@@ -90,7 +92,7 @@ const { contact } = site;
             {`${contact.address.postalCode} ${contact.address.city}`}
             <br />
             <a href={site.maps.url} rel="noopener" target="_blank">
-              Open in Google Maps (new tab)
+              {ui.openInMaps} {ui.newTab}
             </a>
           </address>
         </li>
