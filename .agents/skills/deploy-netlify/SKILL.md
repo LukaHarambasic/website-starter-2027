@@ -20,18 +20,21 @@ the rest. Explain steps in their language without jargon ("put it online",
 
 ## Option A (recommended): GitHub + Netlify, automatic updates
 
-Every saved change goes online automatically.
+Every change published to `main` goes online automatically. Day-to-day
+publishing (preview, owner's yes, push to `main`) follows the
+**save-and-publish** skill.
 
-1. Put the project in a GitHub repository (if it isn't already). If the
-   owner has no GitHub account, guide them to create one (free); then
-   `git init`, commit, create the repo with `gh repo create <name> --private
---source . --push` (or guide them through the GitHub website).
+1. Put the project on GitHub (save-and-publish skill, "One-time setup").
 2. Owner logs in at app.netlify.com → "Add new project" → "Import an
    existing project" → GitHub → picks the repo. Netlify reads `netlify.toml`;
    nothing to change. Click deploy.
 3. Netlify gives a `*.netlify.app` address. Open it with the owner.
 
 ## Option B: deploy from this computer with the Netlify CLI
+
+Only for a first look before GitHub is set up, or if the owner doesn't want
+GitHub. Option A is better: it keeps every version and publishes
+automatically.
 
 ```bash
 npx netlify-cli login

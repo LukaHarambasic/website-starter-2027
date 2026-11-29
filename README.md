@@ -51,8 +51,14 @@ opening hours and contact details, and a few customer reviews.
 ## When you're happy
 
 Ask your assistant: **"Put my website online."** It guides you through a free
-Netlify account and connecting your web address, and turns on email
-notifications for the contact form.
+GitHub account (a safe online copy of your site) and a free Netlify account
+(the hosting), connects your web address, and turns on email notifications
+for the contact form.
+
+After that, changes work like this: you ask for a change, look at it in the
+preview, say "publish", and it's online a minute later. Every version is
+kept, so you can always say "undo that" or "go back to last week's version".
+You won't need to open GitHub for everyday changes.
 
 ---
 

@@ -73,6 +73,12 @@ the site yet; real customer quotes build a lot of trust"), and offer to do it.
 
 ## 3. Where to start
 
+**Start every session with a sync check, and publish only after the owner
+has seen the change in the local preview and said yes** (save-and-publish
+skill). Changes go straight to `main`; Netlify publishes `main`
+automatically. No branches or pull requests for the owner, never a force
+push.
+
 **Always apply the no-ai-slop skill** to any change that touches design,
 layout, components, colors, fonts, images, icons or text, and run its final
 checklist before you show work to the owner.
@@ -88,6 +94,7 @@ checklist before you show work to the owner.
 | Imprint, privacy policy, terms                                           | **legal-documents** skill                                                          |
 | Search engines, Google, ChatGPT/AI answers                               | **seo-geo** skill                                                                  |
 | Putting the site online, domain, contact form emails                     | **deploy-netlify** skill                                                           |
+| Start of every session, publishing changes, undo, anything git or GitHub | **save-and-publish** skill                                                         |
 | Any visual or copy change, and before showing anything                   | **no-ai-slop** skill (always)                                                      |
 | Before saying "done", or when a check fails                              | **quality-check** skill                                                            |
 
