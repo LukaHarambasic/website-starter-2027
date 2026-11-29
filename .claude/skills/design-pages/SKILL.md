@@ -50,10 +50,12 @@ To add a page:
 
 **Home page order** (small business version; drop what doesn't apply):
 
-1. `Hero`: what you do, for whom, where; one primary CTA + at most one
-   lighter secondary; a `reassurance` line under the button ("Free visit, no
-   obligation. Reply within one working day."); 2 to 3 short proof points;
-   a real photo of the work, place or people.
+1. `Hero`: what you do, for whom, where; a lede of at most about 30 words
+   (4 lines at 1440 px); one primary CTA + at most one lighter secondary; a
+   `reassurance` line under the button ("Free visit, no obligation. Reply
+   within one working day."); 2 to 3 short proof points that don't repeat
+   the lede (a rating with its count, a count of jobs, a guarantee); a real
+   photo of the work, place or people.
 2. `Stats` (only with real numbers that matter to customers) or a short
    proof strip.
 3. `FeatureGrid`: services/products, each card linking to its detail.
@@ -81,6 +83,15 @@ sections, then `CtaBand`.
 inverse band at most (the closing CTA). Every section starts with a heading
 that says what it contains, followed by one summary sentence. The page
 must pass the squint test (no-ai-slop final review).
+
+**Images:** each image shows what its section is about: the battery in the
+battery section, the people in the "who you deal with" section. Never the
+same image twice on a page (`npm run check:dist` fails on it), and avoid
+repeating the home page's images on inner pages. Without the right photo,
+use a labelled placeholder (`node scripts/placeholder-image.ts "Photo: …"`)
+and tell the owner. A pretty but unrelated picture is filler, and filler
+makes zigzag layouts slower to scan (NN/g). Use at most three `Split` rows
+in a row. Yardstick: `docs/design-standards.md` C4.
 
 **Calls to action:** one primary action per section, the same primary
 action across the page (repeated in hero, mid-page and final band), with
@@ -130,6 +141,17 @@ story, CTA labels) and ask "Does this sound like you?"
   and small imperfections.
 - About page: real people with names and roles, the owner's story with one
   concrete anecdote (see brand-onboarding/story-prompts.md).
+- Each fact appears where it does its job, once per page. A `Stats` row
+  never repeats the lede above it, and a founding year is not a stat. Use
+  figures the visitor can't see elsewhere on the page.
+- The contact page names who replies ("Aylin Demir or one of our energy
+  consultants replies within one working day").
+- The same fact uses the same wording on every page and in `BRAND.md`
+  (titles, prices, lead times and the reason for them). A lede that
+  promises something ("every project says what went wrong") must be true
+  for every item below it. Prices for consumers include VAT (German PAngV).
+  "Plus VAT" is only for business prices. Before finishing, list every
+  number and job title and compare (design standard C6).
 
 **Search engines and AI assistants (GEO)** (details in the seo-geo skill)
 

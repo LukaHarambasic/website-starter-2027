@@ -3,6 +3,10 @@
  * Google Map that respects privacy: nothing is loaded from Google until the
  * visitor clicks "Show map". Before that it shows the address and a link to
  * Google Maps. Turn it on with `maps.embed` in src/config/site.ts.
+ *
+ * Pass `details={false}` where the address and a Google Maps link are
+ * already shown right next to the map (the contact section does this), so
+ * visitors don't read the same address twice.
  */
 import { paths } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
@@ -10,6 +14,11 @@ import { ui } from "../../config/ui-text.ts";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
+interface Props {
+  details?: boolean;
+}
+
+const { details = true } = Astro.props;
 const { contact, maps } = site;
 const query = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
@@ -18,18 +27,22 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
 <div class="map" data-map-src={embedUrl} data-map-title={ui.mapTitle}>
   <div class="map-placeholder">
     <Icon name="map-trifold" weight="duotone" size="2.5rem" />
-    <p class="map-address">
-      {site.name}
-      <br />
-      {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}
-    </p>
+    {details && (
+      <p class="map-address">
+        {site.name}
+        <br />
+        {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}
+      </p>
+    )}
     <div class="map-actions">
       <Button type="button" variant="primary" class="map-load">
         {ui.showMap}
       </Button>
-      <Button href={maps.url} variant="secondary" target="_blank" rel="noopener">
-        {ui.openInMaps}
-      </Button>
+      {details && (
+        <Button href={maps.url} variant="secondary" target="_blank" rel="noopener">
+          {ui.openInMaps}
+        </Button>
+      )}
     </div>
     <p class="map-note">
       {ui.mapNote} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
@@ -46,6 +59,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
       frame.loading = "lazy";
       frame.referrerPolicy = "no-referrer-when-downgrade";
       frame.className = "map-frame";
+      map.classList.add("map--loaded");
       map.replaceChildren(frame);
       frame.focus();
     });
@@ -53,9 +67,12 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
 </script>
 
 <style>
+  /*
+   * The placeholder grows with its text (a fixed ratio clipped it and let the
+   * icon overlap the address in narrow columns); the loaded map gets the ratio.
+   */
   .map {
     overflow: hidden;
-    aspect-ratio: 4 / 3;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-muted);
@@ -66,8 +83,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
     gap: var(--space-4);
     place-content: center;
     justify-items: center;
-    height: 100%;
-    padding: var(--space-6);
+    padding: var(--space-6) var(--space-5);
     text-align: center;
   }
 
@@ -90,6 +106,10 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
     max-width: var(--measure-narrow);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+  }
+
+  .map--loaded {
+    aspect-ratio: 4 / 3;
   }
 
   .map :global(.map-frame) {

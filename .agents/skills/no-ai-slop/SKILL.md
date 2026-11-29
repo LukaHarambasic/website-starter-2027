@@ -193,6 +193,11 @@ Run this before you show the owner anything. Each "yes" is one point.
    - [ ] A sentence that passes the swap test (true for any competitor)?
    - [ ] A section without one specific fact, photo or quote from this
          business?
+   - [ ] An image that doesn't show what its section is about, or the
+         same image twice on a page?
+   - [ ] Boxes around items that are neither clickable nor compared, or
+         an uneven gap between sections?
+   - [ ] A fact that differs between pages or from `BRAND.md`?
    - [ ] Anything bold besides the one signature element?
 3. **Squint test:** blur your eyes. Headline, primary button and section
    groups still read in that order.
@@ -217,4 +222,5 @@ Run this before you show the owner anything. Each "yes" is one point.
   accessibility, honesty or `AGENTS.md`, and note the decision in `BRAND.md`.
 
 Sources and disagreements: [references.md](references.md). Machine rules:
-[banned-patterns.json](banned-patterns.json).
+[banned-patterns.json](banned-patterns.json). The full review rubric (12
+criteria with tests) is `docs/design-standards.md`.

@@ -1,11 +1,13 @@
 ---
 /**
  * Site header. Links come from src/config/pages.ts (entries with `nav`).
- * On small screens the links move into a slide-in menu (ui-sdk Drawer).
+ * On small screens the links move into a slide-in menu (ui-sdk Drawer), and
+ * a phone button stays visible: local customers call from their phones.
  */
 import { navPages } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
 import { ui } from "../../config/ui-text.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
@@ -40,6 +42,10 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
         {cta.label}
       </Button>
     </div>
+
+    <a href={phoneHref} class="header-call">
+      <Icon name="phone" weight="bold" size="1.5rem" label={ui.callUs(phoneLabel)} />
+    </a>
 
     <ui-drawer side="right" class="nav-mobile">
       <ui-drawer-trigger>
@@ -167,8 +173,25 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
     cursor: pointer;
   }
 
-  .nav-mobile {
+  .header-call {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     margin-inline-start: auto;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  .header-call:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .header-call:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
   }
 
   .drawer-backdrop {
@@ -207,6 +230,10 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
   }
 
   @media (max-width: 55.99rem) {
+    .header-inner {
+      gap: var(--space-2);
+    }
+
     .nav-desktop,
     .header-cta {
       display: none;
@@ -214,7 +241,22 @@ const isCurrent = (path: string) => currentPath === path || (path !== "/" && cur
   }
 
   @media (min-width: 56rem) {
-    .nav-mobile {
+    .nav-mobile,
+    .header-call {
+      display: none;
+    }
+  }
+
+  /* Small phones (iPhone SE and narrower): logo, phone and Menu still fit on one line. */
+  @media (max-width: 24rem) {
+    .header-inner :global(.logo) {
+      font-size: var(--text-base);
+    }
+  }
+
+  /* Below 336 px only the logo and Menu fit; the number is still in the closing band and the footer. */
+  @media (max-width: 20.99rem) {
+    .header-call {
       display: none;
     }
   }

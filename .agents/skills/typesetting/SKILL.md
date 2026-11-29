@@ -14,19 +14,19 @@ Sources: [no-ai-slop/references.md](../no-ai-slop/references.md).
 
 ## What's already set (don't duplicate it)
 
-| Thing                         | Where                                                                                            | Value                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| Type scale (fluid, zoom-safe) | `global.css` `--text-*`                                                                          | `clamp(rem, rem + vw, rem)`, max ≤ 2.5× min                     |
-| Line height                   | `--leading-normal` (1.6, 1.65 in dark mode), `--leading-tight` (1.15)                            |                                                                 |
-| Measure                       | `--measure` 65ch, `--measure-lede` 55ch, `--measure-narrow` 40ch, `--measure-display` 18ch       |                                                                 |
-| Letter spacing                | `--tracking-display` (h1, h2), `--tracking-heading` (h3, h4)                                     |                                                                 |
-| Wrapping                      | `text-wrap: balance` on headings, `pretty` on paragraphs, list items, `dd`, captions, quotes     |                                                                 |
-| Hyphenation                   | `hyphens: auto` + `hyphenate-limit-chars: 10 4 4` on running text; `hyphens: manual` on headings | needs `lang` on `<html>` (set from `site.locale`)               |
-| Long words and URLs           | `overflow-wrap: break-word` on `html`                                                            |                                                                 |
-| Copy fixes                    | `tidy()` in `src/lib/typography.ts`, applied by the sections                                     | number–unit no-break spaces, ratings, ’ apostrophes, … ellipsis |
-| Quotes in testimonials        | `content: open-quote / close-quote`                                                              | follows the page language                                       |
-| Numbers in prices and stats   | `font-variant-numeric: tabular-nums`                                                             |                                                                 |
-| Links                         | `text-underline-offset: 0.2em`, thickness scales with the font                                   |                                                                 |
+| Thing                         | Where                                                                                                                       | Value                                                           |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Type scale (fluid, zoom-safe) | `global.css` `--text-*`                                                                                                     | `clamp(rem, rem + vw, rem)`, max ≤ 2.5× min                     |
+| Line height                   | `--leading-normal` (1.6, 1.65 in dark mode), `--leading-tight` (1.15)                                                       |                                                                 |
+| Measure                       | `--measure` 65ch, `--measure-lede` 55ch, `--measure-narrow` 40ch, `--measure-display` 18ch                                  |                                                                 |
+| Letter spacing                | `--tracking-display` (h1, h2), `--tracking-heading` (h3, h4)                                                                |                                                                 |
+| Wrapping                      | `text-wrap: balance` on headings, `pretty` on paragraphs, list items, `dd`, captions, quotes                                |                                                                 |
+| Hyphenation                   | `hyphens: auto` + `hyphenate-limit-chars: 10 4 4` on running text, off for English; `hyphens: manual` on headings and ledes | needs `lang` on `<html>` (set from `site.locale`)               |
+| Long words and URLs           | `overflow-wrap: break-word` on `html`                                                                                       |                                                                 |
+| Copy fixes                    | `tidy()` in `src/lib/typography.ts`, applied by the sections                                                                | number–unit no-break spaces, ratings, ’ apostrophes, … ellipsis |
+| Quotes in testimonials        | `content: open-quote / close-quote`                                                                                         | follows the page language                                       |
+| Numbers in prices and stats   | `font-variant-numeric: tabular-nums`                                                                                        |                                                                 |
+| Links                         | `text-underline-offset: 0.2em`, thickness scales with the font                                                              |                                                                 |
 
 ## Line length (measure)
 
@@ -70,9 +70,14 @@ Sources: [no-ai-slop/references.md](../no-ai-slop/references.md).
   any element in another language: `<span lang="de">`). It is off for
   headings, buttons and navigation (a hyphenated button looks broken).
   `hyphenate-limit-chars: 10 4 4` hyphenates only words of 10+ letters,
-  keeping 4+ letters on each side, so English text rarely hyphenates while
-  German compounds break gracefully. Safari ignores the limit (it still
-  hyphenates, a bit more often).
+  keeping 4+ letters on each side, so German compounds break gracefully.
+  Safari ignores the limit (it still hyphenates, a bit more often).
+- **No hyphenation in English, and never in ledes.** In practice browsers
+  still split ordinary English words ("busi-nesses", "elec-tricians"), so
+  `global.css` turns hyphenation off for `:lang(en)` running text. Ledes
+  and other large intro text use `hyphens: manual` in every language (see
+  `Hero`, `PageHeader`): a broken word in the first paragraph looks sloppy.
+  German body text keeps `hyphens: auto`. Check the hero lede at 390 px.
 
 ## Line height and spacing
 
@@ -97,6 +102,10 @@ Sources: [no-ai-slop/references.md](../no-ai-slop/references.md).
 - Form controls at least 1rem (`max(1rem, 1em)`) so iPhones don't zoom in.
 - Adjacent sizes must differ clearly; if two sizes look almost the same,
   use the same one.
+- Facts are never smaller or paler than the prose around them. Prices,
+  sizes and times in bullet lists use the paragraph size, and the hero
+  proof points use body size in the full text color, not
+  `--text-sm` muted. Small muted text is for secondary notes only.
 
 ## Letter spacing and case
 

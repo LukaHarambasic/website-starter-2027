@@ -6,7 +6,10 @@ assistant (Claude Code or Codex) about your business, and it builds the site
 in your colors, your words and with your photos.
 
 The demo inside is a made-up solar installer, "Brightfield Solar". Your
-assistant replaces it with your business.
+assistant replaces it with your business. A second demo, a German building
+company called "Holtkamp Bau", lives on the
+[`demo/construction`](https://github.com/LukaHarambasic/website-starter-2027/tree/demo/construction) branch: the same
+template, set up for a different trade and language.
 
 ## What you get
 
@@ -73,7 +76,22 @@ and resvg, Netlify Forms, CSP with hashes.
 Agent instructions live in [AGENTS.md](AGENTS.md) (also loaded by Claude Code
 through [CLAUDE.md](CLAUDE.md)), the brand memory in [BRAND.md](BRAND.md), and
 the skills in [.agents/skills](.agents/skills) (mirrored to `.claude/skills`
-by `npm run skills:sync`).
+by `npm run skills:sync`). The design rubric both demos are reviewed against
+is [docs/design-standards.md](docs/design-standards.md).
+
+**Two demos.** `main` holds Brightfield Solar (English). The
+`demo/construction` branch holds Holtkamp Bau (German, `/leistungen/`,
+Impressum, Datenschutz). It differs from `main` only in content: config,
+pages, `BRAND.md`, images, fonts and legal texts. Shared code (components,
+scripts, tests, skills) is changed on `main` and merged into the branch:
+
+```bash
+git worktree add ../website-demo-construction demo/construction
+cd ../website-demo-construction && git merge main && npm install && npm run verify
+```
+
+The `construction-demo` entry in `.claude/launch.json` previews that
+worktree on port 4402.
 
 | Command                | Purpose                                                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |

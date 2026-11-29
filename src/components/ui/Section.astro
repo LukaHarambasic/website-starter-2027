@@ -38,6 +38,16 @@ const { tone = "default", width = "default", compact = false, id, labelledby } =
     padding-block: var(--space-7);
   }
 
+  /*
+   * Two neighbours on the same background would add their paddings up to a
+   * double gap that reads as a break in the page. Keep one gap between them.
+   */
+  :global(.hero) + .section--default,
+  .section--default + .section--default,
+  .section--muted + .section--muted {
+    padding-block-start: 0;
+  }
+
   .section--muted {
     background: var(--color-surface-muted);
   }

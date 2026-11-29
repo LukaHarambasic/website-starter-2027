@@ -99,6 +99,16 @@ blockquote {
   hyphenate-limit-chars: 10 4 4;
 }
 
+/*
+ * English words are short enough to wrap without hyphens, and browsers
+ * hyphenate English far more often than the limit above suggests
+ * ("busi-nesses", "elec-tricians"). Only languages with long compounds
+ * (German, Dutch, Finnish...) keep automatic hyphenation.
+ */
+:lang(en) :is(p, li, dd, figcaption, blockquote) {
+  hyphens: manual;
+}
+
 html {
   accent-color: var(--color-primary);
   overflow-wrap: break-word;

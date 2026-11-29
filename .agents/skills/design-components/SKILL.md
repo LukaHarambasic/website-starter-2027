@@ -47,8 +47,10 @@ how this site works. Use the patterns they know from every good website:
 
 - Header: logo left (links home), up to 6 navigation items on the right, one
   primary button ("Get a quote", "Book a table"). On small screens only: a
-  "Menu" button with text, opening a side drawer. No hamburger-only icon, no
-  mega menus, no hidden navigation on desktop, no experimental navigation.
+  "Menu" button with text, opening a side drawer, plus a phone button
+  (`tel:` link) next to it, because local customers call from their phones.
+  No hamburger-only icon, no mega menus, no hidden navigation on desktop, no
+  experimental navigation.
 - Footer: contact details, opening hours, address, page links, legal links,
   social links, the theme switch.
 - Sections stack vertically in a clear order (which sections, in which
@@ -83,7 +85,18 @@ how this site works. Use the patterns they know from every good website:
   things tied to the viewport (header). Never `@media (width < …)` range
   syntax.
 - Spacing: rhythm through contrast (tight inside a group, generous between
-  groups), using the `--space-*` scale.
+  groups), using the `--space-*` scale. Gaps between sections stay even:
+  `Section` drops its top padding after the hero or a same-tone neighbour.
+  Don't add margins around sections to "make room", because a double gap
+  reads as the end of the page.
+- Boxes only for things that are clickable or compared side by side (a
+  linked service, a price plan, a quote). Everything else is a plain item
+  (`Card plain`, which `FeatureGrid` uses automatically when no item has
+  `href`), not a grid of identical tiles (design standard C8).
+- Never give a box that holds text a fixed `aspect-ratio` or `height` with
+  `overflow: hidden`. Text grows with zoom, translation and narrow columns,
+  and gets clipped (this broke `MapEmbed` once). Use `min-height` or apply
+  the ratio only to media.
 - Text containers, text widths, wrapping, hyphenation and the space around
   headings follow the **typesetting** skill (use `var(--measure*)`, pass copy
   through `tidy()`).

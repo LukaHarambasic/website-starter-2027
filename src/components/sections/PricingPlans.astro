@@ -54,7 +54,11 @@ const { id, eyebrow, title, lede, groups, groupsLabel = title, note } = Astro.pr
         <Grid cols={3} as="ul">
           {group.plans.map((plan) => (
             <Card as="li" title={plan.name} emphasis={plan.featured}>
-              {plan.featured && <Badge tone="primary">{ui.featured}</Badge>}
+              {plan.featured && (
+                <Badge tone="primary" slot="tag">
+                  {ui.featured}
+                </Badge>
+              )}
               <p class="price">
                 <span class="amount">{plan.price}</span>
                 <span class="unit">{plan.unit}</span>

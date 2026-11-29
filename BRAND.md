@@ -86,6 +86,11 @@ work with them, all employed and based in Hamburg.
 
 See `src/config/site.ts` for name, address, phone, hours and legal details.
 
+- Care plan: €89 per year plus VAT, shown to homeowners as €105.91 including
+  VAT (consumer prices always include VAT).
+- Installation: four teams, led by Lukas Brandt, all employed.
+- Who answers enquiries: Aylin Demir and the other energy consultants.
+
 ## Open questions for the owner
 
 - Real photos: team on a roof, portrait of Jana and Tom, finished systems

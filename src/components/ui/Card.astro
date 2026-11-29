@@ -11,25 +11,35 @@ interface Props {
   as?: "div" | "li" | "article";
   /** Raised cards stand out, e.g. the recommended pricing plan. */
   emphasis?: boolean;
+  /**
+   * No box: a hairline above, then the content. For items that are neither
+   * clickable nor compared side by side (a box around everything turns a
+   * page into a grid of identical tiles).
+   */
+  plain?: boolean;
   href?: string;
 }
+/* Slots: default (body), "tag" (a Badge next to the title), "footer" (actions). */
 
-const { title, icon, level = 3, as: Tag = "div", emphasis = false, href } = Astro.props;
+const { title, icon, level = 3, as: Tag = "div", emphasis = false, plain = false, href } = Astro.props;
 const Heading = `h${String(level)}` as "h2" | "h3" | "h4";
 ---
 
-<Tag class:list={["card", emphasis && "card--emphasis"]}>
+<Tag class:list={["card", emphasis && "card--emphasis", plain && "card--plain"]}>
   {title && (
-    <Heading class="card-title">
-      {icon && <Icon name={icon} weight="duotone" size="1.5rem" class="card-icon" />}
-      {href ? (
-        <a href={href} class="card-link">
-          {tidy(title)}
-        </a>
-      ) : (
-        tidy(title)
-      )}
-    </Heading>
+    <div class="card-head">
+      <Heading class="card-title">
+        {icon && <Icon name={icon} weight="duotone" size="1.5rem" class="card-icon" />}
+        {href ? (
+          <a href={href} class="card-link">
+            {tidy(title)}
+          </a>
+        ) : (
+          tidy(title)
+        )}
+      </Heading>
+      {Astro.slots.has("tag") && <slot name="tag" />}
+    </div>
   )}
   <div class="card-body">
     <slot />
@@ -47,16 +57,39 @@ const Heading = `h${String(level)}` as "h2" | "h3" | "h4";
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding: var(--space-6);
+    padding: var(--space-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     color: var(--color-text);
   }
 
+  @container (min-width: 40rem) {
+    .card {
+      padding: var(--space-6);
+    }
+  }
+
+  .card.card--plain {
+    padding: var(--space-5) 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--color-border-strong);
+    border-radius: 0;
+    background: none;
+  }
+
   .card--emphasis {
     border: 2px solid var(--color-primary);
     box-shadow: var(--shadow-md);
+  }
+
+  /* Title and an optional tag (e.g. "Most chosen") share one line, so the content below lines up across cards. */
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
   }
 
   .card-title {

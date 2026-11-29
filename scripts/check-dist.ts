@@ -1,6 +1,7 @@
 /**
  * Checks the built site in dist/ the way a strict reviewer would:
- * broken internal links, SEO basics on every page, no third-party requests
+ * broken internal links, SEO basics on every page, no photo shown twice on
+ * one page, no third-party requests
  * (fonts, scripts, styles), and a JavaScript budget. Run after a build:
  * npm run check:dist
  */
@@ -51,6 +52,14 @@ for (const file of htmlFiles) {
     errors.push(`${page}: loads something from a third-party CDN. Bundle it instead.`);
   }
 
+  // The same photo twice on one page reads as filler and tells visitors there is little real work to show.
+  const photos = [...html.matchAll(/<img\b[^>]*\ssrc="\/_astro\/([^./"]+)\./g)].map((match) => match[1] ?? "");
+  for (const photo of new Set(photos.filter((name, index) => photos.indexOf(name) !== index))) {
+    errors.push(
+      `${page}: the image "${photo}" is shown more than once. Use a different photo (or a labelled placeholder).`,
+    );
+  }
+
   for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     if (href && !href.startsWith("//") && !exists(href)) errors.push(`${page}: broken link ${href}`);
   }
@@ -90,4 +99,6 @@ if (errors.length > 0) {
   console.error(errors.map((error) => `✗ ${error}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ ${String(htmlFiles.length)} pages checked: links, SEO tags, no CDNs, JS and CSS budgets.`);
+console.log(
+  `✓ ${String(htmlFiles.length)} pages checked: links, SEO tags, repeated images, no CDNs, JS and CSS budgets.`,
+);

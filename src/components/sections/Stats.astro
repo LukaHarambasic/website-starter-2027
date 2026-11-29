@@ -26,10 +26,11 @@ const { label, items, tone = "muted" } = Astro.props;
 </Section>
 
 <style>
+  /* Two per row on phones: four short figures should not fill a whole screen. */
   .stats {
     display: grid;
     gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   }
 
   .stat {

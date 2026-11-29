@@ -81,7 +81,8 @@ push.
 
 **Always apply the no-ai-slop skill** to any change that touches design,
 layout, components, colors, fonts, images, icons or text, and run its final
-checklist before you show work to the owner.
+checklist before you show work to the owner. The yardstick for a design
+review is `docs/design-standards.md` (12 criteria, each with a test).
 
 | Situation                                                                | Do this                                                                            |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
@@ -172,6 +173,9 @@ tests/                      Playwright end-to-end and accessibility tests
    on its own.
 9. **Images** go in `src/assets/images` and are rendered with `<Media>`
    (responsive AVIF/WebP). The first big image of a page gets `priority`.
+   Each image shows what its section is about, and no image appears twice
+   on a page (`check:dist` fails). No fitting photo yet? Use a labelled
+   placeholder (`scripts/placeholder-image.ts`), not an unrelated picture.
 10. **Copy is real.** No lorem ipsum, no invented facts, reviews, numbers or
     certifications.
     If you don't know a fact, ask, or leave a clearly marked `TODO:` in a

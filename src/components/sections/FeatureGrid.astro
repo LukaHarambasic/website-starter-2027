@@ -1,5 +1,9 @@
 ---
-/** Heading plus a grid of cards: services, benefits, reasons to choose you. */
+/**
+ * Heading plus a grid of items: services, benefits, reasons to choose you.
+ * Items with `href` become clickable cards; without links they are plain
+ * items (no box), so a page doesn't turn into rows of identical tiles.
+ */
 import Card from "../ui/Card.astro";
 import Grid from "../ui/Grid.astro";
 import type { IconName } from "../ui/Icon.astro";
@@ -28,13 +32,15 @@ interface Props {
 }
 
 const { id, eyebrow, title, lede, items, cols = 3, tone = "default", align = "start" } = Astro.props;
+// Boxes only when the items link somewhere; otherwise plain items under a hairline.
+const plain = items.every((item) => !item.href);
 ---
 
 <Section tone={tone} labelledby={`${id}-title`}>
   <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} align={align} />
   <Grid cols={cols} as="ul">
     {items.map((item) => (
-      <Card as="li" title={item.title} icon={item.icon} href={item.href}>
+      <Card as="li" title={item.title} icon={item.icon} href={item.href} plain={plain}>
         <p>{tidy(item.text)}</p>
         {item.price && <p class="price">{tidy(item.price)}</p>}
       </Card>

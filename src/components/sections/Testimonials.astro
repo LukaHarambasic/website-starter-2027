@@ -59,10 +59,16 @@ const { id, eyebrow, title, lede, items, reviewsUrl, tone = "default" } = Astro.
     flex-direction: column;
     gap: var(--space-4);
     height: 100%;
-    padding: var(--space-6);
+    padding: var(--space-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
+  }
+
+  @container (min-width: 40rem) {
+    .quote {
+      padding: var(--space-6);
+    }
   }
 
   blockquote {
