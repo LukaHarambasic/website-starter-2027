@@ -1,0 +1,70 @@
+---
+/**
+ * Impressum (§ 5 DDG, § 18 MStV). Filled from src/config/site.ts.
+ * The `legal-documents` skill adapts it to other countries.
+ */
+import LegalPage from "../components/legal/LegalPage.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { phoneHref } from "../lib/phone.ts";
+
+const { legal, contact } = site;
+// Optional in site.ts: only regulated professions need it.
+const profession = (legal as { profession?: typeof legal.profession }).profession;
+---
+
+<BaseLayout path="/impressum/">
+  <LegalPage title="Impressum">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <address>
+      {legal.companyName}
+      <br />
+      {contact.address.street}
+      <br />
+      {`${contact.address.postalCode} ${contact.address.city}`}
+      <br />
+      Deutschland
+    </address>
+
+    <h2>Vertreten durch</h2>
+    <p>{legal.representative}</p>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <a href={phoneHref}>{contact.phone.replaceAll(" ", " ")}</a>
+      <br />
+      E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+
+    <h2>Handelsregister</h2>
+    <p>
+      Registergericht: {legal.registerCourt}
+      <br />
+      Registernummer: {legal.registerNumber}
+    </p>
+
+    <h2>Umsatzsteuer-Identifikationsnummer</h2>
+    <p>Umsatzsteuer-ID gemäß § 27a Umsatzsteuergesetz: {legal.vatId}</p>
+
+    {profession && (
+      <>
+        <h2>Berufsrechtliche Angaben</h2>
+        <p>
+          Berufsbezeichnung: {profession.title}
+          <br />
+          Zuständige Kammer: {profession.chamber}
+          <br />
+          {profession.register}
+          <br />
+          Berufsrechtliche Regelungen: {profession.rules}
+        </p>
+      </>
+    )}
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>{legal.contentResponsible}</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>{legal.consumerDisputeResolution}</p>
+  </LegalPage>
+</BaseLayout>

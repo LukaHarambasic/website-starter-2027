@@ -1,0 +1,77 @@
+---
+// Demo illustrations; replace with real photos (before/after where possible).
+import extensionImage from "../assets/images/bau-anbau.jpg";
+import storeyImage from "../assets/images/bau-aufstockung.jpg";
+import gardenImage from "../assets/images/bau-garten.jpg";
+import basementImage from "../assets/images/bau-keller.jpg";
+import shellImage from "../assets/images/bau-rohbau.jpg";
+import openingImage from "../assets/images/bau-umbau.jpg";
+import CtaBand from "../components/sections/CtaBand.astro";
+import PageHeader from "../components/sections/PageHeader.astro";
+import ProjectGrid from "../components/sections/ProjectGrid.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/projekte/" pageType="CollectionPage">
+  <PageHeader
+    title="Projekte aus Lüneburg und Umgebung"
+    lede="Eine Auswahl aus 2025 und 2026. Bei jedem Projekt steht, wie groß es war und wie lange es gedauert hat, und wenn etwas nicht nach Plan lief, auch das."
+  />
+
+  <ProjectGrid
+    id="liste"
+    title="Fertige Baustellen"
+    cols={2}
+    items={[
+      {
+        title: "Anbau für die Eltern im Erdgeschoss",
+        meta: "Lüneburg-Oedeme, 2026, 28 m², 8 Wochen Rohbau",
+        text: "Barrierefreies Zimmer mit Bad an einem Haus von 1983. Das Fundament musste tiefer, weil der Boden an der Stelle aufgefüllt war; das haben wir vor dem Angebot mit einer Schürfgrube geprüft.",
+        image: extensionImage,
+        imageAlt: "Illustration: Einfamilienhaus mit neuem Klinker-Anbau hinter einem Gerüst",
+      },
+      {
+        title: "Obergeschoss auf einen Bungalow",
+        meta: "Adendorf, 2026, 74 m², 11 Wochen Rohbau",
+        text: "Neue Betondecke und Mauerwerk auf einem Bungalow von 1972. Zwei Wochen Verzug durch Frost im Februar; die Familie wusste es eine Woche vorher.",
+        image: storeyImage,
+        imageAlt: "Illustration: Bungalow mit aufgesetztem Obergeschoss aus rotem Klinker",
+      },
+      {
+        title: "Küche mit Durchbruch zum Wohnzimmer",
+        meta: "Lüneburg-Rotes Feld, 2026, 3,2 m Öffnung, 4 Arbeitstage",
+        text: "Tragende Wand geöffnet, Stahlträger eingesetzt, Laibungen beigemauert. Die Familie hat in der Zeit im Haus gewohnt.",
+        image: openingImage,
+        imageAlt: "Illustration: Raum mit neuer Wandöffnung, darüber ein Stahlträger, darunter gelbe Baustützen",
+      },
+      {
+        title: "Rohbau eines Einfamilienhauses",
+        meta: "Reppenstedt, 2025, 142 m² Wohnfläche, 14 Wochen",
+        text: "Kalksandstein mit Betondecken nach Plänen eines Lüneburger Architekturbüros. Übergabe an die Zimmerei einen Tag vor dem vereinbarten Termin.",
+        image: shellImage,
+        imageAlt: "Illustration: zweigeschossiger Rohbau aus Kalksandstein mit Gerüst und Baukran",
+      },
+      {
+        title: "Kellerabdichtung von außen",
+        meta: "Bardowick, 2025, 31 laufende Meter, 3 Wochen",
+        text: "Haus von 1958 mit feuchtem Keller. Wand freigelegt, Bitumendickbeschichtung und Noppenbahn, neue Drainage. Den Garten haben wir so zurückgelassen, wie wir ihn vorgefunden haben.",
+        image: basementImage,
+        imageAlt: "Illustration: Schnitt durch eine Kellerwand mit schwarzer Abdichtung und Drainagerohr",
+      },
+      {
+        title: "Garage und Gartenmauer",
+        meta: "Reppenstedt, 2026, 6 Wochen",
+        text: "Klinkergarage mit Satteldach und eine Gartenmauer mit Tor, im selben Stein wie das Wohnhaus von 1994. Den Stein haben wir über einen Händler in Ostfriesland nachbestellt.",
+        image: gardenImage,
+        imageAlt: "Illustration: Klinkergarage mit rotem Dach und eine niedrige Gartenmauer mit Eisentor",
+      },
+    ]}
+  />
+
+  <CtaBand
+    title="Ihr Projekt könnte das nächste sein"
+    text="Schicken Sie uns ein paar Fotos und eine Skizze. Wir melden uns innerhalb von zwei Werktagen."
+    primary={site.primaryCta}
+  />
+</BaseLayout>

@@ -1,0 +1,117 @@
+---
+/**
+ * Datenschutzerklärung (DSGVO, TDDDG). Beschreibt genau, was diese Website
+ * tut: statisches Hosting bei Netlify, Netlify Forms, selbst gehostete
+ * Schriften, keine Cookies, kein Tracking, Google Maps nur nach Klick.
+ * Bei jedem neuen Dienst, der Besucherdaten verarbeitet, hier ergänzen
+ * (legal-documents skill).
+ */
+import LegalPage from "../components/legal/LegalPage.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { legal, contact } = site;
+---
+
+<BaseLayout path="/datenschutz/">
+  <LegalPage title="Datenschutzerklärung">
+    <p>
+      Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder
+      uns kontaktieren, warum wir das tun und welche Rechte Sie haben. Kurz gesagt: Wir verwenden keine Cookies, kein
+      Tracking und keine Werbung, und wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten.
+    </p>
+
+    <h2>1. Verantwortlich</h2>
+    <address>
+      {legal.companyName}
+      <br />
+      {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}, Deutschland
+      <br />
+      E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <br />
+      Telefon: {contact.phone}
+    </address>
+
+    <h2>2. Hosting und Server-Logdateien</h2>
+    <p>
+      Diese Website wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, gehostet. Beim Aufruf einer
+      Seite übermittelt Ihr Browser automatisch technische Daten an die Server von Netlify: IP-Adresse, Datum und
+      Uhrzeit, die aufgerufene Seite, die zuvor besuchte Seite, Browsertyp und Betriebssystem. Das ist nötig, um die
+      Website auszuliefern und sicher zu betreiben.
+    </p>
+    <p>
+      Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an einer sicheren, funktionierenden
+      Website). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung. Daten können in den USA verarbeitet werden;
+      die Übermittlung stützt sich auf das EU-U.S. Data Privacy Framework und die EU-Standardvertragsklauseln.
+    </p>
+
+    <h2>3. Kontaktformular, E-Mail und Telefon</h2>
+    <p>
+      Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, optional Telefonnummer und Ihre
+      Nachricht), um Ihre Anfrage zu beantworten. Anfragen über das Kontaktformular verarbeitet Netlify Forms in unserem
+      Auftrag.
+    </p>
+    <p>
+      Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage einen Vertrag oder ein Angebot betrifft, sonst
+      Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse, Anfragen zu beantworten). Wir löschen Ihre Angaben, wenn
+      Ihre Anfrage erledigt ist, es sei denn, gesetzliche Aufbewahrungsfristen (etwa aus Handels- oder Steuerrecht)
+      verlangen, dass wir sie aufbewahren.
+    </p>
+    <p>
+      Sie müssen uns keine Daten geben, aber ohne eine Möglichkeit, Sie zu erreichen, können wir nicht antworten. Wir
+      nutzen keine automatisierte Entscheidungsfindung und kein Profiling.
+    </p>
+
+    <h2>4. Keine Cookies, kein Tracking</h2>
+    <p>
+      Diese Website setzt keine Cookies und verwendet keine Analyse-, Werbe- oder Social-Media-Tracking-Dienste. Wenn
+      Sie ein helles oder dunkles Farbschema wählen, wird diese Wahl nur in Ihrem Browser gespeichert (Local Storage)
+      und nie an uns gesendet. Das ist unbedingt erforderlich, um die von Ihnen gewünschte Funktion bereitzustellen (§
+      25 Abs. 2 Nr. 2 TDDDG).
+    </p>
+
+    <h2>5. Schriften und externe Inhalte</h2>
+    <p>
+      Alle Schriften liegen auf unserem eigenen Server. Es wird keine Verbindung zu Google Fonts oder anderen
+      Schriftdiensten aufgebaut. Die Website bindet keine Videos oder Social-Media-Beiträge ein; Bilder von unserem
+      Instagram-Profil liegen auf unserem eigenen Server. Links zu anderen Websites (etwa zu unserem Instagram-Profil
+      oder zu einer Karte) übertragen erst dann Daten an diese Anbieter, wenn Sie sie anklicken.
+    </p>
+
+    {site.maps.embed && (
+      <>
+        <h2>5a. Google Maps (nur nach Klick)</h2>
+        <p>
+          Auf unserer Kontaktseite können Sie eine Karte von Google Maps anzeigen lassen (Google Ireland Limited, Gordon
+          House, Barrow Street, Dublin 4, Irland). Die Karte wird erst geladen, wenn Sie auf „Karte anzeigen“ klicken.
+          Dann verbindet sich Ihr Browser mit Google; Google erhält Ihre IP-Adresse und kann Cookies setzen. Daten
+          können an Google LLC in den USA übermittelt werden (EU-U.S. Data Privacy Framework). Rechtsgrundlage ist Ihre
+          Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Klick werden keine Daten an
+          Google gesendet. Datenschutzerklärung von Google:
+          <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
+        </p>
+      </>
+    )}
+
+    <h2>6. Ihre Rechte</h2>
+    <p>Sie haben das Recht,</p>
+    <ul>
+      <li>Auskunft über die bei uns gespeicherten Daten zu erhalten (Art. 15 DSGVO),</li>
+      <li>unrichtige Daten berichtigen zu lassen (Art. 16 DSGVO),</li>
+      <li>Ihre Daten löschen (Art. 17 DSGVO) oder ihre Verarbeitung einschränken zu lassen (Art. 18 DSGVO),</li>
+      <li>Ihre Daten in einem übertragbaren Format zu erhalten (Art. 20 DSGVO),</li>
+      <li>
+        einer Verarbeitung auf Grundlage unserer berechtigten Interessen zu widersprechen (Art. 21 DSGVO) und eine
+        Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen (Art. 7 Abs. 3 DSGVO).
+      </li>
+    </ul>
+    <p>
+      Schreiben Sie uns dazu an <a href={`mailto:${contact.email}`}>{contact.email}</a>. Außerdem können Sie sich bei
+      einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen:
+      <a href={legal.supervisoryAuthority.url}>{legal.supervisoryAuthority.name}</a>.
+    </p>
+
+    <h2>7. Verschlüsselung</h2>
+    <p>Diese Website wird nur über eine verschlüsselte Verbindung (HTTPS/TLS) ausgeliefert.</p>
+  </LegalPage>
+</BaseLayout>

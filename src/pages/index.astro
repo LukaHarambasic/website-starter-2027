@@ -1,54 +1,58 @@
 ---
-// TODO: replace these placeholder images with real photos of Brightfield roofs and the team.
-import heroImage from "../assets/images/solar-roof.jpg";
-import installersImage from "../assets/images/solar-dusk.jpg";
+// Demo illustrations; replace with real photos of Holtkamp sites and the team.
+import heroImage from "../assets/images/bau-anbau.jpg";
+import contactImage from "../assets/images/placeholder-ansprechpartner.jpg";
+import storeyImage from "../assets/images/bau-aufstockung.jpg";
+import gardenImage from "../assets/images/bau-garten.jpg";
+import openingImage from "../assets/images/bau-umbau.jpg";
 import CtaBand from "../components/sections/CtaBand.astro";
 import Faq from "../components/sections/Faq.astro";
 import FeatureGrid from "../components/sections/FeatureGrid.astro";
 import Hero from "../components/sections/Hero.astro";
+import ProjectGrid from "../components/sections/ProjectGrid.astro";
 import Split from "../components/sections/Split.astro";
 import Steps from "../components/sections/Steps.astro";
 import Testimonials from "../components/sections/Testimonials.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { phoneHref, phoneLabel } from "../lib/phone.ts";
 import { faqPage } from "../lib/schema.ts";
 
 const faq = [
   {
-    value: "cost",
-    title: "How much does a solar system cost in Hamburg?",
+    value: "kosten",
+    title: "Was kostet ein Anbau ungefähr?",
     content: [
-      "A typical 8 kWp system for a family home costs between €11,000 and €15,000 including installation, scaffolding and grid registration. Since 2023 there is no VAT on residential solar systems in Germany.",
-      "You get a fixed, itemised quote after a free on-site visit. The price on the quote is the price you pay.",
+      "Den Rohbau eines Anbaus mit 20 m² bauen wir meist für 32.000 bis 48.000 € (Stand 2026): Fundament, Bodenplatte, Mauerwerk, Ringanker und Decke. Dach, Fenster, Estrich und Innenausbau kommen dazu; dafür nennen wir Ihnen Betriebe, mit denen wir seit Jahren bauen.",
+      "Nach dem Termin vor Ort bekommen Sie für unseren Teil einen Festpreis mit allen Positionen einzeln aufgeführt.",
     ],
   },
   {
-    value: "payback",
-    title: "How long until solar pays for itself?",
+    value: "genehmigung",
+    title: "Brauche ich eine Baugenehmigung?",
     content: [
-      "Most of our customers in Hamburg break even after 9 to 12 years. Systems with a battery and an electric car or heat pump often pay back faster because you use more of your own power.",
+      "Für die meisten Anbauten und für jede Aufstockung ja. Den Bauantrag stellt ein Architekt oder Bauingenieur. Haben Sie noch niemanden, empfehlen wir Ihnen Büros aus der Region, mit denen wir regelmäßig bauen.",
     ],
   },
   {
-    value: "roof",
-    title: "Is my roof suitable for solar?",
+    value: "wand",
+    title: "Kann diese Wand raus?",
     content: [
-      "South, east and west facing roofs all work well in northern Germany. We check the orientation, shading, roof condition and structure during the free on-site visit and tell you honestly if solar is not worth it.",
+      "Das klären wir beim Termin vor Ort. Ob eine Wand trägt, sieht man oft schon an der Richtung der Decke. Für jeden Durchbruch in einer tragenden Wand lassen wir eine Statik rechnen; sie kostet meist 400 bis 900 €.",
     ],
   },
   {
-    value: "area",
-    title: "Which areas do you cover?",
+    value: "gebiet",
+    title: "Wie weit fahren Sie?",
     content: [
-      "All of Hamburg and the surrounding area in Schleswig-Holstein, for example Norderstedt, Pinneberg, Ahrensburg and Reinbek. Our team drives out from our base in Hamburg-Neustadt, so we can be on site quickly for service calls.",
+      "Rund 35 km um Lüneburg, zum Beispiel bis Winsen (Luhe), Bleckede, Bad Bevensen und Salzhausen. Weiter weg wären wir nicht schnell genug da, wenn auf der Baustelle etwas ist.",
     ],
   },
   {
-    value: "duration",
-    title: "How long does installation take?",
+    value: "start",
+    title: "Wann könnten Sie anfangen?",
     content: [
-      "Installation on a family home takes one to two days. From signed quote to a running system it is usually six to ten weeks, including grid registration with Stromnetz Hamburg.",
+      "Kleinere Arbeiten schaffen wir oft in vier bis acht Wochen. Für Anbauten und Rohbauten planen wir zurzeit (Herbst 2026) vier bis sechs Monate Vorlauf, weil wir höchstens vier Baustellen gleichzeitig betreuen.",
     ],
   },
 ] as const;
@@ -56,115 +60,155 @@ const faq = [
 
 <BaseLayout path="/" schema={[faqPage(faq)]}>
   <Hero
-    title="Your own solar power, installed by electricians from Hamburg"
-    lede="Brightfield Solar plans, installs and looks after rooftop solar and home batteries for homes and small businesses in Hamburg. One fixed price, our own electricians, running in about eight weeks."
-    primary={{ label: "Get a free quote", href: "/contact/" }}
-    secondary={{ label: "See prices", href: "/pricing/" }}
-    reassurance="Free on-site visit, no obligation. We reply within one working day."
+    title="Mehr Platz im eigenen Haus, gemauert von Leuten aus Lüneburg"
+    lede="Holtkamp Bau baut Anbauten und Aufstockungen, öffnet Wände und mauert Rohbauten im Umkreis von 35 km um Lüneburg. Mit fester Ansprechpartnerin, eigenen Maurern und einem Termin, mit dem Sie planen können."
+    primary={site.primaryCta}
+    secondary={{ label: "Projekte ansehen", href: "/projekte/" }}
+    reassurance="Der erste Termin vor Ort ist kostenlos. Wir melden uns innerhalb von zwei Werktagen."
     proof={[
-      { icon: "star", text: "4.9 / 5 from 310 reviews" },
-      { icon: "solar-panel", text: "1,812 systems since 2016" },
-      { icon: "shield-check", text: "25-year performance guarantee" },
+      { icon: "star", text: "4,8 / 5 aus 87 Google-Bewertungen" },
+      { icon: "calendar-check", text: "Familienbetrieb seit 1987" },
+      { icon: "users-three", text: "Eigene Maurer, keine Subunternehmer" },
     ]}
     image={heroImage}
-    imageAlt="Rows of dark solar modules on a red tiled roof in bright afternoon sun"
+    imageAlt="Illustration: weißes Einfamilienhaus, daneben ein neuer Anbau aus rotem Klinker hinter einem Gerüst"
   />
 
   <FeatureGrid
-    id="services"
-    title="Solar, batteries and EV charging from one team"
-    lede="No call centres and no subcontractors. The people who plan your system are the people who install it."
+    id="leistungen"
+    title="Was wir für Sie bauen"
+    lede="Wir sind Maurer und Betonbauer. Alles, was mit Fundament, Mauerwerk und Decken zu tun hat, machen wir selbst."
+    cols={2}
     items={[
       {
-        icon: "solar-panel",
-        title: "Rooftop solar",
-        text: "Systems from 4 to 30 kWp for family homes, terraced houses and commercial roofs.",
-        price: "From €9,900 including installation",
-        href: "/solutions/#solar",
+        icon: "house-line",
+        title: "Anbau und Aufstockung",
+        text: "15 bis 60 m² mehr Wohnraum an oder auf Ihrem Haus, vom Fundament bis zum Ringanker.",
+        price: "Rohbau für 20 m² meist 32.000 bis 48.000 €",
+        href: "/leistungen/#anbau",
       },
       {
-        icon: "battery-charging",
-        title: "Home batteries",
-        text: "Store your daytime power for the evening and use up to 80% of the electricity you produce yourself.",
-        price: "With solar from €16,900",
-        href: "/solutions/#battery",
+        icon: "wall",
+        title: "Umbau im Bestand",
+        text: "Wände öffnen, Durchbrüche mit Stahlträger, neue Fenster- und Türöffnungen, immer mit Statik.",
+        price: "Durchbruch mit Träger meist 3.500 bis 7.000 €",
+        href: "/leistungen/#umbau",
       },
       {
-        icon: "charging-station",
-        title: "EV charging",
-        text: "Wallboxes that charge your car with your own solar power first, and with grid power only when needed.",
-        price: "With solar and battery from €21,900",
-        href: "/solutions/#charging",
+        icon: "crane",
+        title: "Rohbau für Einfamilienhäuser",
+        text: "Keller oder Bodenplatte, Mauerwerk und Decken nach den Plänen Ihres Architekten.",
+        price: "Angebot nach Plan innerhalb von 10 Werktagen",
+        href: "/leistungen/#rohbau",
+      },
+      {
+        icon: "hammer",
+        title: "Kleinere Maurerarbeiten",
+        text: "Kellerabdichtung von außen, Garagen, Gartenmauern, Treppen und Fundamente.",
+        price: "Kellerabdichtung außen ab 450 € pro Meter",
+        href: "/leistungen/#maurerarbeiten",
       },
     ]}
   />
 
   <Split
-    id="why"
-    title="Fixed prices and electricians you can call by name"
+    id="ansprechpartner"
+    title="Sie wissen, wer auf Ihrer Baustelle steht"
     text={[
-      "Every quote is itemised and fixed: modules, inverter, scaffolding, permits and grid registration are all included. If we find a surprise on your roof, that's our cost, not yours.",
-      "After installation, your system is monitored around the clock. If output drops, we usually know before you do.",
+      "Vom ersten Besuch bis zur Übergabe haben Sie eine feste Ansprechpartnerin: Mareike Holtkamp oder unseren Polier Jonas Weber. Sie bekommen deren Handynummer, nicht die einer Zentrale.",
+      "Starttermin und Bauzeit stehen im Vertrag. Verschiebt sich etwas, weil bei Frost kein Beton gegossen werden kann oder ein Lieferant hängt, rufen wir Sie an, bevor Sie fragen müssen.",
     ]}
     bullets={[
-      "Certified electricians employed by us, not subcontracted",
-      "All paperwork with Stromnetz Hamburg and the Marktstammdatenregister done for you",
-      "Free remote monitoring for the life of the system",
+      "14 Mitarbeitende und 2 Azubis, alle bei uns angestellt",
+      "Festpreis für unseren Teil, jede Position einzeln aufgeführt",
+      "Höchstens vier Baustellen gleichzeitig, damit auf Ihrer jeden Tag jemand ist",
     ]}
-    image={installersImage}
-    imageAlt="Solar modules on a pitched roof against an orange evening sky"
-    cta={{ label: "Meet the team", href: "/about/" }}
+    image={contactImage}
+    imageAlt="Platzhalter für ein Foto von Mareike Holtkamp und Jonas Weber auf einer Baustelle"
+    cta={{ label: "Wer wir sind", href: "/ueber-uns/" }}
     tone="muted"
   />
 
+  <ProjectGrid
+    id="projekte"
+    title="Zuletzt fertig geworden"
+    lede="Drei Baustellen aus diesem Jahr. Mehr Projekte, mit Bauzeit und dem, was schwierig war, finden Sie auf der Projektseite."
+    items={[
+      {
+        title: "Küche mit Durchbruch zum Wohnzimmer",
+        meta: "Lüneburg-Rotes Feld, 2026, 3,2 m Öffnung",
+        text: "Tragende Wand aus den 1960ern geöffnet, Stahlträger eingesetzt. Die Familie hat in der Zeit im Haus gewohnt.",
+        image: openingImage,
+        imageAlt: "Illustration: Raum mit neuer Wandöffnung, darüber ein Stahlträger, darunter gelbe Baustützen",
+      },
+      {
+        title: "Obergeschoss auf einen Bungalow",
+        meta: "Adendorf, 2026, 74 m², 11 Wochen Rohbau",
+        text: "Neue Betondecke und Mauerwerk auf einem Bungalow von 1972. Zuerst haben wir die alten Wände prüfen lassen.",
+        image: storeyImage,
+        imageAlt: "Illustration: Bungalow mit aufgesetztem Obergeschoss aus rotem Klinker",
+      },
+      {
+        title: "Garage und Gartenmauer",
+        meta: "Reppenstedt, 2026, 6 Wochen",
+        text: "Klinkergarage mit Satteldach und eine Gartenmauer mit Tor, im selben Stein wie das Wohnhaus von 1994.",
+        image: gardenImage,
+        imageAlt: "Illustration: Klinkergarage mit rotem Dach und eine niedrige Gartenmauer mit Eisentor",
+      },
+    ]}
+  />
+
   <Steps
-    id="process"
-    title="From first call to your own power in four steps"
-    lede="For a family home this usually takes six to ten weeks, most of it waiting for the grid operator."
+    id="ablauf"
+    title="So läuft es ab"
+    lede="Bei einem Anbau vergehen von der ersten Nachricht bis zum Baustart meist vier bis sechs Monate: für die Baugenehmigung und weil wir höchstens vier Baustellen gleichzeitig betreuen."
+    tone="muted"
     steps={[
       {
-        title: "Free consultation",
-        text: "Tell us about your home and your energy use. We answer your questions by phone or video call.",
+        title: "Nachricht oder Anruf",
+        text: "Sie beschreiben kurz, was Sie vorhaben. Fotos und vorhandene Pläne helfen uns sehr.",
       },
       {
-        title: "On-site visit and quote",
-        text: "We check your roof and fuse box and send a fixed, itemised quote within five working days.",
+        title: "Termin vor Ort",
+        text: "Wir schauen uns Haus und Grundstück an und sagen Ihnen ehrlich, was geht und was nicht. Kostenlos.",
       },
       {
-        title: "Installation",
-        text: "Our team installs your system in one to two days and handles every form with the grid operator.",
+        title: "Angebot mit Festpreis",
+        text: "Innerhalb von zwei Wochen bekommen Sie alle Positionen, die Bauzeit und einen möglichen Starttermin.",
       },
-      { title: "Your own power", text: "Your system goes live, and we monitor it for as long as it runs." },
+      {
+        title: "Bauen und Übergabe",
+        text: "Wir räumen jeden Abend auf und übergeben mit einem gemeinsamen Rundgang durch den Bau.",
+      },
     ]}
   />
 
   <Testimonials
-    id="reviews"
-    title="Reviews from homes and businesses around Hamburg"
-    lede="4.9 out of 5 from 310 reviews on Google and ProvenExpert (as of November 2026)."
+    id="bewertungen"
+    title="Was Bauherren über uns schreiben"
+    lede="4,8 von 5 Sternen aus 87 Bewertungen bei Google (Stand November 2026)."
     reviewsUrl={site.maps.url}
-    tone="muted"
     items={[
       {
         quote:
-          "The quote was clear, the price stayed the same, and the team cleaned up better than we would have. Our bill dropped by two thirds.",
-        name: "Miriam K.",
-        detail: "Family home, Hamburg-Volksdorf",
-        source: "Google review, October 2026",
+          "Wir haben während des Anbaus im Haus gewohnt. Das Team hat jeden Abend die Folie wieder dicht gemacht und den Weg gefegt. Fertig waren sie zwei Tage vor dem Termin.",
+        name: "Kerstin und Ole M.",
+        detail: "Anbau, Lüneburg-Oedeme",
+        source: "Google-Bewertung, September 2026",
       },
       {
         quote:
-          "We run our bakery ovens on our own power now. Brightfield planned the system around our early-morning load.",
-        name: "Ole B.",
-        detail: "Bakery, Hamburg-Altona",
-        source: "ProvenExpert, September 2026",
+          "Frau Holtkamp hat uns beim ersten Termin von der Aufstockung abgeraten, weil die alte Decke das nicht trägt. Wir haben dann seitlich angebaut und sind sehr froh darüber.",
+        name: "Thomas R.",
+        detail: "Anbau statt Aufstockung, Adendorf",
+        source: "Google-Bewertung, Juni 2026",
       },
       {
         quote:
-          "When an inverter failed after a storm, they called us before we had even noticed. Fixed the next morning.",
-        name: "Daniel and Sophie R.",
-        detail: "Terraced house, Norderstedt",
-        source: "Google review, August 2026",
+          "Wir planen seit acht Jahren Häuser, die Holtkamp mauert. Wenn Jonas Weber sagt, die Decke wird Freitag gegossen, dann wird sie Freitag gegossen.",
+        name: "Svenja K.",
+        detail: "Architektin, Reppenstedt",
+        source: "Google-Bewertung, März 2026",
       },
     ]}
   />
@@ -172,9 +216,9 @@ const faq = [
   <Faq items={faq} />
 
   <CtaBand
-    title="Find out if solar pays off on your roof"
-    text="Book a free consultation. You get an honest assessment and a fixed quote, with no obligation."
-    primary={{ label: "Get a free quote", href: "/contact/" }}
-    secondary={{ label: `Call ${phoneLabel}`, href: phoneHref }}
+    title="Erzählen Sie uns, was Sie vorhaben"
+    text="Wir kommen für eine erste Einschätzung kostenlos vorbei und sagen Ihnen, was geht und was es ungefähr kostet."
+    primary={site.primaryCta}
+    secondary={{ label: `Anrufen: ${phoneLabel}`, href: phoneHref }}
   />
 </BaseLayout>

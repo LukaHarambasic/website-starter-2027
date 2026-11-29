@@ -2,98 +2,114 @@
 
 > The brand's memory. Agents read this before any design or copy work and
 > update it whenever the owner shares something new. The `brand-onboarding`
-> skill fills it in. **This copy describes the demo company, Brightfield
-> Solar; replace it for a real business.**
+> skill fills it in. **This copy describes the second demo company, Holtkamp
+> Bau (fictional); replace it for a real business.**
 
 ## Status
 
-- Onboarding: demo (replace with the real business)
-- Website language: English
-- Owner's language for conversations: (detected from their messages)
+- Onboarding: done (demo company, all facts invented for the demo)
+- Website language: German (`de`), formal "Sie"
+- Owner's language for conversations: German
 
 ## The business in one sentence
 
-Brightfield Solar plans, installs and maintains rooftop solar systems and home
-batteries for homeowners and small businesses in Hamburg.
+Holtkamp Bau is a family-run masonry and concrete business in Lüneburg that
+builds extensions, adds storeys, renovates existing houses and builds shells
+for new family homes within about 35 km.
 
 ## Story
 
-Jana Petersen and Tom Albers, both master electricians, met while wiring
-solar systems for a company that sold from a call centre and subcontracted
-the work; customers rarely knew who was on their roof. In 2016 they started
-Brightfield with one rule: the people who plan a system install it and stay
-reachable for as long as it runs. Jana: "I wanted customers to know who is on
-their roof, and to be able to call that person a year later." Today 24 people
-work with them, all employed and based in Hamburg.
+Heinrich Holtkamp, a master bricklayer, started the business in 1987 with
+one van and one apprentice. His daughter Mareike trained as a bricklayer in
+his yard, studied civil engineering in Buxtehude and came back in 2014. She
+has run the company since 2019; Heinrich still comes by most mornings "to
+look at the walls". Mareike: "Most of our customers build once in their
+life. They should know who is standing on their site, and they should get a
+date they can plan with." Today 14 people and 2 apprentices work with them,
+all employed, no subcontracted bricklayers.
 
 ## Audience
 
-- **Primary:** homeowners in Hamburg and nearby Schleswig-Holstein, 35 to 65,
-  who own a detached or terraced house and want lower, more predictable
-  electricity bills.
-- **Secondary:** owners of small businesses with large roofs and daytime
-  power use (bakeries, workshops, practices).
-- **Their worries:** hidden costs, pushy sales, cowboy installers, paperwork
-  with the grid operator, whether solar pays off in northern Germany.
-- **Their words:** "electricity bill", "own power", "battery", "how long until
-  it pays off", "who do I call if it breaks".
+- **Primary:** homeowners around Lüneburg, 35 to 70, who want more space in
+  an existing house: an extension, an extra storey, a bigger kitchen with a
+  wall removed, a dry basement.
+- **Secondary:** private builders and small architecture offices who need a
+  reliable shell builder for a family home.
+- **Their worries:** costs that keep growing, builders who start and then
+  disappear for weeks, dirt and noise in the house they live in, permits and
+  structural calculations, "can this wall come out at all?".
+- **Their words:** "Anbau", "aufstocken", "Wand rausnehmen", "nasser
+  Keller", "was kostet das ungefähr", "wann können Sie anfangen".
 
 ## Positioning
 
-- **Category:** local solar installer.
-- **Different because:** own employed electricians (no subcontractors), fixed
-  itemised prices, all paperwork done, monitoring for life.
-- **Proof we can show:** 1,812 systems since 2016, 4.9/5 from 310 reviews
-  on Google and ProvenExpert (November 2026), 25-year performance guarantee,
-  named team, master electricians registered with the Handwerkskammer.
-- **Honest limits:** no ground-mounted systems, nothing above 30 kWp; we
-  advise against solar when a roof doesn't pay off.
-- **Main action we want visitors to take:** book a free consultation / get a
-  quote. Secondary: call.
+- **Category:** local masonry and concrete builder (Maurer- und
+  Betonbaubetrieb), not a general contractor for turnkey houses.
+- **Different because:** one fixed contact (Mareike or site foreman Jonas
+  Weber) from first visit to handover; own employed team; a start date and
+  a construction time in writing, and a call if anything moves.
+- **Proof we can show:** founded 1987, 612 jobs recorded since 2005 (when
+  they started keeping a project book), 4.8 / 5 from 87 Google reviews
+  (November 2026), master craftsperson's certificate (Maurer- und
+  Betonbauermeisterin), member of the Handwerkskammer
+  Braunschweig-Lüneburg-Stade.
+- **Honest limits:** no turnkey houses, no roofing or windows (they bring in
+  partner trades and say so), nothing beyond about 35 km, at most four sites
+  at once, so bigger jobs currently start four to six months after the
+  order.
+- **Main action we want visitors to take:** describe the project and get a
+  free first visit ("Bauvorhaben besprechen"). Secondary: call.
 
 ## Voice and tone
 
 - **Principle:** authentic and personal before selling. Modest, true,
   specific. Never oversell.
-
-- **Sounds like:** a calm, competent master electrician explaining things at
-  the kitchen table. Friendly, direct, specific.
-- **We say:** "your roof", "fixed price", "we handle the paperwork", real
-  numbers (kWp, kWh, weeks, euros).
-- **We never say:** "revolutionary", "unlock", "empower", "seamless",
-  "cutting-edge", "easy", "just", vague claims without numbers.
-- **Address:** "you" (informal but respectful). Sentence case headings.
-- **Reading level:** short sentences (under 20 words), everyday words.
+- **Sounds like:** Mareike on site explaining what is possible: calm,
+  direct, practical, a little dry humour, numbers instead of adjectives.
+- **We say:** "Ihr Haus", "wir sagen Ihnen vorher, was es kostet", real
+  measures (m², weeks, euros), "das machen wir nicht, aber wir kennen
+  jemanden".
+- **We never say:** "hochwertig", "Ihr Partner für …", "mit Herzblut",
+  "rundum sorglos", "schlüsselfertig", "Qualität" without saying what it
+  means.
+- **Address:** "Sie" (formal), sentence case headings.
+- **Reading level:** short sentences (under 20 words), everyday words, trade
+  terms explained once ("Ringanker, also der Betonkranz, der das Mauerwerk
+  zusammenhält").
 
 ## Visual direction
 
-- **Feeling:** warm, trustworthy, grounded. Sunlight on a northern roof.
-- **Colors:** deep field green (primary, trust) and sun amber (accent, used
-  sparingly for highlights and the closing call to action). Warm off-white
-  background. Dark mode uses a deep green-black.
-- **Type:** Archivo for headings (sturdy, technical, a grotesque with roots
-  in engineering signage), Atkinson Hyperlegible Next for text (built for
-  readability).
-- **Shapes:** soft corners (0.75rem), few shadows, generous spacing.
-- **Imagery:** real photos of the team on real Hamburg roofs (the demo uses
-  placeholder illustrations). No stock photos of smiling models.
+- **Feeling:** solid, honest, warm. A red-brick wall in North German
+  afternoon light.
+- **Colors:** brick red (primary, links and buttons), lime-plaster off-white
+  background, dark slate-brown for the closing band, sand ochre only for the
+  one closing button. Dark mode: warm near-black, lighter brick.
+- **Type:** Bitter for headings (a slab serif: sturdy, readable, a nod to
+  stamped trade lettering), Source Sans 3 for text (clear, wide language
+  support, good at small sizes).
+- **Shapes:** small corners (0.375rem), like cut stone; no shadows to speak
+  of; generous spacing.
+- **Imagery:** real photos of finished extensions, sites in progress and the
+  team. The demo uses flat placeholder illustrations of the same subjects.
 - **Icons:** Phosphor, duotone in cards, bold in buttons.
-- **The one bold thing:** the deep green closing band with the sun-amber
-  button, once per page. Everywhere else amber stays out of the way (no amber
-  badges, numbers or borders).
+- **The one bold thing:** the dark closing band with the sand-colored
+  button, once per page.
 
 ## Facts to keep consistent
 
 See `src/config/site.ts` for name, address, phone, hours and legal details.
 
-- Care plan: €89 per year plus VAT, shown to homeowners as €105.91 including
-  VAT (consumer prices always include VAT).
-- Installation: four teams, led by Lukas Brandt, all employed.
-- Who answers enquiries: Aylin Demir and the other energy consultants.
+- Mareike's title, everywhere: "Maurer- und Betonbauermeisterin" (as in the
+  imprint), never the shorter "Maurermeisterin".
+- Lead time: four to six months for extensions and shells, because of the
+  building permit and because there are at most four sites at once.
+- Who answers: Birgit Lange (office) replies to enquiries and books the
+  first visit; Mareike does every first visit herself.
 
 ## Open questions for the owner
 
-- Real photos: team on a roof, portrait of Jana and Tom, finished systems
-  (the demo uses placeholder artwork).
+- Real photos: team on site, Mareike and Heinrich in the yard, finished
+  projects (before/after where possible).
 - Link to the Google Business Profile for `site.maps.url` and the reviews
   button.
+- Price examples on the services page: confirm the 2026 ranges.

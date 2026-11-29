@@ -6,20 +6,18 @@
  * To add a post: save the photo to src/assets/images, import it below, and
  * paste the post's link (… > Copy link in the Instagram app).
  * The `deploy-netlify` skill describes an optional automatic version.
- *
- * TODO: the demo uses placeholder images; replace them with real posts.
  */
-import dusk from "../assets/images/solar-dusk.jpg";
-import grid from "../assets/images/solar-grid.jpg";
-import morning from "../assets/images/solar-morning.jpg";
-import roof from "../assets/images/solar-roof.jpg";
+import extension from "../assets/images/bau-anbau.jpg";
+import garden from "../assets/images/bau-garten.jpg";
+import shell from "../assets/images/bau-rohbau.jpg";
+import opening from "../assets/images/bau-umbau.jpg";
 import { site } from "../config/site.ts";
 
 const profile = site.social.instagram ?? "";
 
 export const instagramPosts = [
-  { image: roof, alt: "Finished 9.6 kWp system on a tiled roof in Volksdorf", url: profile },
-  { image: dusk, alt: "Solar modules at sunset after a long installation day", url: profile },
-  { image: morning, alt: "Morning light on a new system in Norderstedt", url: profile },
-  { image: grid, alt: "Close-up of modules on a bakery roof in Altona", url: profile },
+  { image: shell, alt: "Rohbau in Reppenstedt, Decke über dem Erdgeschoss ist gegossen", url: profile },
+  { image: opening, alt: "Neuer Durchbruch mit Stahlträger in einer Küche in Lüneburg", url: profile },
+  { image: extension, alt: "Anbau in Oedeme, das Mauerwerk ist fertig", url: profile },
+  { image: garden, alt: "Gartenmauer mit Tor in Reppenstedt, frisch verfugt", url: profile },
 ] as const;

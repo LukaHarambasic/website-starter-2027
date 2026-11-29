@@ -11,46 +11,46 @@ export type SocialNetwork = "linkedin" | "instagram" | "facebook" | "x" | "youtu
 
 export const site = {
   /** Public name of the business, as customers know it. */
-  name: "Brightfield Solar",
+  name: "Holtkamp Bau",
   /** Short line under the name, used in the footer and social images. */
-  tagline: "Solar power for homes and small businesses in Hamburg",
+  tagline: "Anbau, Umbau und Rohbau in Lüneburg und Umgebung",
   /** One or two sentences. Default meta description and llms.txt summary. */
   description:
-    "Brightfield Solar plans, installs and maintains rooftop solar systems and home batteries for homeowners and small businesses in Hamburg and Schleswig-Holstein.",
+    "Holtkamp Bau ist ein Maurer- und Betonbaubetrieb in Lüneburg. Seit 1987 bauen wir Anbauten, Aufstockungen und Rohbauten und sanieren Häuser im Bestand, im Umkreis von 35 km.",
   /** Production URL without a trailing slash. Set this before going live. */
-  url: "https://brightfield-solar.netlify.app",
+  url: "https://holtkamp-bau.netlify.app",
   /** BCP 47 language tag of the content, e.g. "en", "de", "en-GB". */
-  locale: "en",
+  locale: "de",
   /** Open Graph locale, e.g. "en_US", "de_DE". */
-  ogLocale: "en_GB",
+  ogLocale: "de_DE",
 
   contact: {
-    email: "hello@brightfield-solar.example",
-    phone: "+49 40 1234567",
-    phoneDisplay: "040 123 45 67",
+    email: "buero@holtkamp-bau.example",
+    phone: "+49 4131 000000",
+    phoneDisplay: "04131 00 00 00",
     address: {
-      street: "Hafenstraße 12",
-      postalCode: "20459",
-      city: "Hamburg",
-      region: "Hamburg",
+      street: "Am Hasenburger Bach 14",
+      postalCode: "21335",
+      city: "Lüneburg",
+      region: "Niedersachsen",
       country: "DE",
     },
     /**
      * `days` is the schema.org code (Mo-Fr, Mo-Sa, Sa, Su...), `label` how it is
      * shown to visitors. Shown on the contact page, footer and in structured data.
      */
-    openingHours: [{ days: "Mo-Fr", label: "Mon–Fri", opens: "08:00", closes: "17:00" }],
+    openingHours: [{ days: "Mo-Fr", label: "Mo–Fr", opens: "07:00", closes: "16:00" }],
   },
 
   /** Legal entity behind the site. Used by the imprint and privacy policy. */
   legal: {
-    companyName: "Brightfield Solar GmbH",
-    representative: "Jana Petersen (Managing Director)",
-    registerCourt: "Amtsgericht Hamburg",
+    companyName: "Holtkamp Bau GmbH",
+    representative: "Mareike Holtkamp (Geschäftsführerin)",
+    registerCourt: "Amtsgericht Lüneburg",
     registerNumber: "HRB 000000",
     vatId: "DE000000000",
     /** Person responsible for editorial content (DE: § 18 Abs. 2 MStV). */
-    contentResponsible: "Jana Petersen, Hafenstraße 12, 20459 Hamburg",
+    contentResponsible: "Mareike Holtkamp, Am Hasenburger Bach 14, 21335 Lüneburg",
     /** Date the legal pages were last reviewed, ISO format. */
     lastReviewed: "2026-11-29",
     /**
@@ -64,18 +64,18 @@ export const site = {
      * Handwerksrolle, doctors, lawyers, architects. Remove for other businesses.
      */
     profession: {
-      title: "Elektrotechnikermeister (master electrician), awarded in Germany",
-      chamber: "Handwerkskammer Hamburg, Holstenwall 12, 20355 Hamburg",
-      register: "Entered in the Handwerksrolle (register of craftsmen) of the Handwerkskammer Hamburg",
+      title: "Maurer- und Betonbauermeisterin (verliehen in der Bundesrepublik Deutschland)",
+      chamber: "Handwerkskammer Braunschweig-Lüneburg-Stade, Burgstraße 2, 38100 Braunschweig",
+      register: "Eingetragen in die Handwerksrolle der Handwerkskammer Braunschweig-Lüneburg-Stade",
       rules: "Handwerksordnung (HwO), www.gesetze-im-internet.de/hwo",
     },
     /** DE: consumer dispute resolution statement (§ 36 VSBG), required from 11 employees. */
     consumerDisputeResolution:
-      "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.",
+      "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
     /** Data protection supervisory authority responsible for you. */
     supervisoryAuthority: {
-      name: "Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit",
-      url: "https://datenschutz-hamburg.de",
+      name: "Die Landesbeauftragte für den Datenschutz Niedersachsen",
+      url: "https://www.lfd.niedersachsen.de",
     },
   },
 
@@ -87,7 +87,7 @@ export const site = {
    * privacy policy adds a Google Maps section automatically.
    */
   maps: {
-    url: "https://www.google.com/maps/search/?api=1&query=Hafenstra%C3%9Fe+12%2C+20459+Hamburg",
+    url: "https://www.google.com/maps/search/?api=1&query=Am+Hasenburger+Bach+14%2C+21335+L%C3%BCneburg",
     embed: true as boolean,
   },
 
@@ -95,12 +95,11 @@ export const site = {
    * The one main action, shown as the button in the header on every page.
    * Use the same wording for the main button in the hero and closing band.
    */
-  primaryCta: { label: "Get a free quote", href: "/contact/" } satisfies { label: string; href: PagePath },
+  primaryCta: { label: "Bauvorhaben besprechen", href: "/kontakt/" } satisfies { label: string; href: PagePath },
 
   /** Full profile URLs. Remove what you don't use. */
   social: {
-    linkedin: "https://www.linkedin.com/company/brightfield-solar-example",
-    instagram: "https://www.instagram.com/brightfield.solar.example",
+    instagram: "https://www.instagram.com/holtkamp.bau.example",
   } as Partial<Record<SocialNetwork, string>>,
 
   /**
@@ -108,8 +107,8 @@ export const site = {
    * like "Electrician", "Restaurant", "Dentist") for businesses with a place
    * customers visit or a service area, "Organization" otherwise.
    */
-  schemaType: "Electrician",
+  schemaType: "GeneralContractor",
   /** Regions you serve. Helps local search and AI answers. */
-  areaServed: ["Hamburg", "Schleswig-Holstein"],
-  foundingYear: 2016,
+  areaServed: ["Lüneburg", "Landkreis Lüneburg", "Landkreis Harburg", "Uelzen"],
+  foundingYear: 1987,
 } as const;

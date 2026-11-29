@@ -1,0 +1,133 @@
+---
+// Demo illustrations; replace with real photos of each kind of job.
+import extensionImage from "../assets/images/bau-anbau.jpg";
+import gardenImage from "../assets/images/bau-garten.jpg";
+import shellImage from "../assets/images/bau-rohbau.jpg";
+import openingImage from "../assets/images/bau-umbau.jpg";
+import CtaBand from "../components/sections/CtaBand.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import PageHeader from "../components/sections/PageHeader.astro";
+import Split from "../components/sections/Split.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { service } from "../lib/schema.ts";
+---
+
+<BaseLayout
+  path="/leistungen/"
+  schema={[
+    service({
+      name: "Anbau und Aufstockung",
+      description: "Rohbau von Anbauten und Aufstockungen mit 15 bis 60 m² im Raum Lüneburg.",
+    }),
+    service({
+      name: "Umbau im Bestand",
+      description: "Wanddurchbrüche mit Stahlträger, neue Öffnungen und Umbauten in bewohnten Häusern.",
+    }),
+    service({
+      name: "Rohbau für Einfamilienhäuser",
+      description: "Keller, Bodenplatte, Mauerwerk und Decken nach Architektenplänen.",
+    }),
+    service({
+      name: "Maurer- und Abdichtungsarbeiten",
+      description: "Kellerabdichtung von außen, Garagen, Gartenmauern, Treppen und Fundamente.",
+    }),
+  ]}
+>
+  <PageHeader
+    title="Fundament, Mauerwerk, Decken: das machen wir selbst"
+    lede="Wir sind ein Maurer- und Betonbaubetrieb. Für Dach, Fenster und Innenausbau bringen wir Betriebe aus der Region mit, die wir seit Jahren kennen, und sagen Ihnen das vorher."
+  />
+
+  <Split
+    id="anbau"
+    title="Anbau und Aufstockung"
+    text={[
+      "Ein Anbau ist oft der einfachste Weg zu mehr Platz: ein größeres Wohnzimmer, ein Zimmer für die Eltern im Erdgeschoss, ein Büro. Bei einer Aufstockung prüfen wir zuerst, ob Wände und Decke darunter das Gewicht tragen. Wenn nicht, sagen wir es Ihnen beim ersten Termin.",
+    ]}
+    bullets={[
+      "15 bis 60 m², eingeschossig oder zweigeschossig",
+      "Fundament, Bodenplatte, Mauerwerk, Ringanker, Betondecke",
+      "Rohbau für 20 m² meist 32.000 bis 48.000 € (Stand 2026)",
+      "Bauzeit für den Rohbau meist 6 bis 10 Wochen",
+    ]}
+    image={extensionImage}
+    imageAlt="Illustration: weißes Einfamilienhaus mit neuem Anbau aus rotem Klinker hinter einem Gerüst"
+  />
+
+  <Split
+    id="umbau"
+    title="Umbau im Bestand"
+    text={[
+      "Küche und Wohnzimmer zusammenlegen, eine Tür versetzen, ein großes Fenster zum Garten: In Häusern aus den 1950er bis 1980er Jahren ist fast immer eine Wand im Weg. Wir lassen für jeden Durchbruch in einer tragenden Wand eine Statik rechnen und setzen den Träger selbst.",
+      "Sie können meistens im Haus wohnen bleiben. Wir schließen den Bereich mit Staubwänden ab und räumen jeden Abend auf.",
+    ]}
+    bullets={[
+      "Durchbruch mit Stahlträger meist 3.500 bis 7.000 €, je nach Breite",
+      "Statik meist 400 bis 900 €",
+      "Die meisten Durchbrüche dauern 3 bis 5 Arbeitstage",
+    ]}
+    image={openingImage}
+    imageAlt="Illustration: neue Wandöffnung mit Stahlträger, darunter gelbe Baustützen"
+    reverse
+    tone="muted"
+  />
+
+  <Split
+    id="rohbau"
+    title="Rohbau für Einfamilienhäuser"
+    text={[
+      "Ihr Architekt plant, wir bauen den Rohbau: Keller oder Bodenplatte, Mauerwerk aus Kalksandstein oder Ziegel und die Decken. Wir mauern zwei bis drei Häuser im Jahr, damit wir für jedes genug Zeit haben.",
+    ]}
+    bullets={[
+      "Angebot nach Plan innerhalb von 10 Werktagen",
+      "Rohbau eines Einfamilienhauses meist 12 bis 16 Wochen",
+      "Abstimmung direkt mit Architekt, Statiker und Zimmerei",
+    ]}
+    image={shellImage}
+    imageAlt="Illustration: zweigeschossiger Rohbau aus hellem Kalksandstein mit Gerüst und Baukran"
+  />
+
+  <Split
+    id="maurerarbeiten"
+    title="Kleinere Maurer- und Abdichtungsarbeiten"
+    text={[
+      "Auch kleine Aufträge nehmen wir gern an, wenn sie in unseren Plan passen: ein nasser Keller, eine neue Garage, eine Gartenmauer, eine Außentreppe. Oft schaffen wir sie in vier bis acht Wochen nach Ihrer Anfrage.",
+    ]}
+    bullets={[
+      "Kellerabdichtung von außen ab 450 € pro laufendem Meter",
+      "Garagen und Carports mit Fundament",
+      "Gartenmauern und Treppen in Klinker oder Naturstein",
+    ]}
+    image={gardenImage}
+    imageAlt="Illustration: Klinkergarage und eine niedrige Gartenmauer mit Eisentor"
+    reverse
+    tone="muted"
+  />
+
+  <FeatureGrid
+    id="nicht"
+    title="Was wir nicht machen"
+    lede="Damit Sie nicht umsonst anfragen. Für alles hier nennen wir Ihnen gern Betriebe, mit denen wir gute Erfahrungen haben."
+    items={[
+      {
+        title: "Ganze Häuser aus einer Hand",
+        text: "Wir sind kein Generalunternehmer. Für den Rohbau sind wir da, Ausbau und Haustechnik vergeben Sie oder Ihr Architekt.",
+      },
+      {
+        title: "Dach und Fenster",
+        text: "Dafür arbeiten wir mit einer Zimmerei aus Reppenstedt und einem Fensterbauer aus Lüneburg zusammen.",
+      },
+      {
+        title: "Baustellen weiter als 35 km",
+        text: "Weiter weg wären wir nicht schnell genug da, wenn auf der Baustelle etwas ist.",
+      },
+    ]}
+  />
+
+  <CtaBand
+    title="Passt Ihr Vorhaben zu uns?"
+    text="Schreiben Sie uns kurz, was Sie bauen möchten. Wir sagen Ihnen innerhalb von zwei Werktagen, ob und wann wir es machen können."
+    primary={site.primaryCta}
+  />
+</BaseLayout>

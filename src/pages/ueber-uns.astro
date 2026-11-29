@@ -1,0 +1,78 @@
+---
+// Demo illustration; replace with a real photo of Mareike and Heinrich in the yard.
+import yardImage from "../assets/images/bau-werkstatt.jpg";
+import CtaBand from "../components/sections/CtaBand.astro";
+import InstagramGallery from "../components/sections/InstagramGallery.astro";
+import PageHeader from "../components/sections/PageHeader.astro";
+import Split from "../components/sections/Split.astro";
+import Stats from "../components/sections/Stats.astro";
+import Team from "../components/sections/Team.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/ueber-uns/" pageType="AboutPage">
+  <PageHeader
+    title="Ein Familienbetrieb aus Lüneburg, seit 1987"
+    lede="Heinrich Holtkamp hat mit einem Transporter und einem Lehrling angefangen. Heute führt seine Tochter Mareike den Betrieb, mit 14 Mitarbeitenden und 2 Azubis."
+  />
+
+  <Split
+    id="geschichte"
+    title="Wie es angefangen hat"
+    text={[
+      "Heinrich Holtkamp hat 1987 als Maurermeister angefangen, mit einem Transporter, einer Mischmaschine und einem Lehrling. Gebaut hat er vor allem Anbauten und Garagen für Nachbarn, dann für deren Nachbarn.",
+      "Seine Tochter Mareike hat bei ihm gelernt, in Buxtehude Bauingenieurwesen studiert und ist 2014 zurückgekommen. Seit 2019 führt sie den Betrieb. Heinrich kommt trotzdem fast jeden Morgen auf den Hof, „um nach den Mauern zu sehen“.",
+      "„Die meisten unserer Kunden bauen einmal im Leben“, sagt Mareike. „Sie sollen wissen, wer auf ihrer Baustelle steht, und einen Termin bekommen, mit dem sie planen können.“",
+    ]}
+    image={yardImage}
+    imageAlt="Illustration: Paletten mit roten Ziegeln, eine Wasserwaage und eine Kelle auf dem Betriebshof"
+  />
+
+  <Team
+    id="team"
+    title="Mit diesen Leuten haben Sie zu tun"
+    tone="muted"
+    members={[
+      {
+        name: "Mareike Holtkamp",
+        role: "Geschäftsführerin, Maurer- und Betonbauermeisterin",
+        bio: "Macht jeden ersten Termin vor Ort selbst und rechnet alle Angebote.",
+      },
+      {
+        name: "Jonas Weber",
+        role: "Polier",
+        bio: "Seit 2009 bei uns. Leitet die Baustellen und ist Ihr Ansprechpartner, wenn Mareike im Büro ist.",
+      },
+      {
+        name: "Heinrich Holtkamp",
+        role: "Gründer",
+        bio: "Hat den Betrieb 1987 gegründet. Hilft heute bei kniffligen Altbauten und bildet mit aus.",
+      },
+      {
+        name: "Birgit Lange",
+        role: "Büro und Abrechnung",
+        bio: "Nimmt Ihren Anruf an, plant die Termine und schreibt die Rechnungen.",
+      },
+    ]}
+  />
+
+  <Stats
+    label="Holtkamp Bau in Zahlen"
+    tone="default"
+    items={[
+      { value: "612", label: "Aufträge seit 2005 im Baubuch" },
+      { value: "4,8 / 5", label: "aus 87 Google-Bewertungen (November 2026)" },
+      { value: "4", label: "Baustellen höchstens gleichzeitig" },
+      { value: "35 km", label: "Umkreis um Lüneburg, nicht weiter" },
+    ]}
+  />
+
+  <InstagramGallery tone="muted" lede="Baustellen von dieser Woche zeigen wir auf Instagram." />
+
+  <CtaBand
+    title="Lernen Sie uns auf Ihrer Baustelle kennen"
+    text="Der erste Termin vor Ort ist kostenlos. Meistens kommt Mareike Holtkamp selbst."
+    primary={site.primaryCta}
+  />
+</BaseLayout>

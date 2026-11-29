@@ -1,229 +1,173 @@
-# Design review: Brightfield Solar (template demo)
+# Design review: Holtkamp Bau (construction demo)
 
 Reviewed 29 November 2026 against
-[`design-standards.md`](design-standards.md) (criteria C1 to C12).
-The review covers the five content pages at 390 px and 1440 px, in light and
-dark mode, from the production build. The images are placeholder
-illustrations, so this review judges how the layouts treat imagery, not the
-artwork itself.
+[`design-standards.md`](design-standards.md) (criteria C1 to C12,
+kept in step with the template). The review covers the five content pages at
+390 px and 1440 px, in light and dark mode, from the production build. The
+images are flat placeholder illustrations, so this review judges how the
+layouts use them.
 
-**Overall:** a calm, competent site that is already clearly better than the
-average AI-built page. The copy is specific (kWp, euros, weeks, named grid
-operator), the proof is sourced and dated, and the structure is familiar.
-The weak spots were systemic rather than in the content:
+**Overall:** the strongest copy of the two demos. Mareike's voice comes
+through, and the copy is specific: prices with the year, weeks, m²,
+"what we don't do", reviews that name the foreman. The Projects page is
+the most convincing page for a trade. The problems came from three places:
 
-- doubled gaps and boxes around everything gave the pages a template rhythm
-- the strongest proof was set in the smallest type
-- English text hyphenated mid-word, and pricing and contact had layout bugs
-- several images did not show what their section was about
-- a few facts disagreed between pages
+- the shared components: doubled gaps, a clipped map, a card around
+  everything, no tap-to-call
+- one repeated image
+- small inconsistencies between pages and with `BRAND.md`
 
 Status column: **fixed** = changed in this pass, **open** = needs the
 owner or a later decision.
 
 ## Findings
 
-### 1. The map placeholder clips its own text (high, C9, fixed)
+### 1. Map placeholder clipped on the contact page (high, C9, fixed)
 
-- **What:** on the contact page the "Show map" box overlapped the map icon
-  with "Brightfield Solar" and cut off the privacy note. The same address
-  and "Open in Google Maps" link appeared twice, directly above each other.
-- **Evidence:** `src/components/ui/MapEmbed.astro` (the `.map` rule) had a
-  fixed `aspect-ratio: 4 / 3` with `overflow: hidden`, so the content
-  overflowed in the narrow sidebar column. Screenshot contact-1440-light: the
-  icon sits on top of the business name. Contact-390-dark: the note ends
-  mid-sentence.
-- **Why it matters:** this is the page where people decide to get in touch.
-  Visibly broken layout there reads as carelessness ("typos signal
-  disregard", NN/g "Trust or bust").
-- **Fix:** the placeholder now grows with its content, and the ratio applies
-  only once the map has loaded (`.map--loaded`). There is a new
-  `details={false}` prop, which `ContactSection.astro` uses so the address
-  isn't shown twice.
+- **What:** in the narrow "Weitere Wege" column the map icon overlapped the
+  address. In dark mode on phones, the privacy note was cut off mid-sentence.
+  The address and "In Google Maps öffnen" appeared twice, directly under each
+  other.
+- **Evidence:** `src/components/ui/MapEmbed.astro`. A fixed
+  `aspect-ratio: 4 / 3` combined with `overflow: hidden`. Screenshot
+  kontakt-390-dark.
+- **Why it matters:** a broken contact block is the most expensive place
+  for a visual bug.
+- **Fix:** the same shared component fix as the template. The placeholder
+  grows with its text, the loaded map keeps the 4:3 ratio, and
+  `details={false}` removes the duplicate address.
 
-### 2. Two sections with the same background stacked into a double gap (high, C8, fixed)
+### 2. The same picture twice on the home page (high, C4, fixed)
 
-- **What:** the gaps were uneven. Hero to services measured about 190 px,
-  and testimonials to FAQ on the German demo were the same. Muted-to-default
-  boundaries measured about 96 px. The big gaps read as "the page ends here".
-- **Evidence:** `src/components/ui/Section.astro` gives every section full
-  top and bottom padding. `Hero.astro` adds its own bottom padding.
-  Screenshot home-1440-light: a large blank band under the hero proof list.
-- **Why it matters:** an even rhythm is what makes a page feel designed. A
-  false floor stops people from scrolling to the reviews and FAQ (NN/g
-  homepage principles 2024).
-- **Fix:** `Section.astro` removes the top padding when a section follows
-  the hero or a section with the same tone.
-
-### 3. The strongest proof was the smallest text (medium, C3/C7, fixed)
-
-- **What:** "4.9 / 5 from 310 reviews" and the guarantee were set at 14 px
-  in muted grey under the buttons. "No subcontractors" repeated the lede
-  ("our own electricians").
-- **Evidence:** `src/components/sections/Hero.astro` `.proof` used
-  `--text-sm` and `--color-text-muted`. `src/pages/index.astro:64-68`.
-- **Why it matters:** proof next to the button is what lowers the risk of
-  clicking it. Whispered proof does not do that.
-- **Fix:** the proof is now body size in full text colour. The redundant
-  point was replaced with "1,812 systems since 2016".
-
-### 4. English text hyphenated mid-word, including the hero lede (medium, C7, fixed)
-
-- **What:** examples: "small busi- nesses", "elec- tricians",
-  "registra- tion", "subcon- tracted". At 390 px the hero lede alone broke
-  three words.
-- **Evidence:** in `src/styles/global.css`, `hyphens: auto` applied to every
-  paragraph in every language. The typesetting skill assumed
-  `hyphenate-limit-chars` keeps English hyphenation rare; in Chromium it
-  doesn't. Screenshot home-390-light, lede lines 4 to 6.
-- **Why it matters:** broken words in the first paragraph slow reading and
-  look sloppy.
-- **Fix:** English text is no longer hyphenated (`:lang(en)` rule). Ledes
-  are never hyphenated in any language. German body text keeps automatic
-  hyphenation for long compounds.
-
-### 5. Images that don't show their section (medium, C4, fixed for the demo)
-
-- **What:**
-  - "Use your sunshine after sunset" (battery) showed solar panels.
-  - "Charge your car" showed panels again.
-  - The founders' story ("Why we started") showed panels.
-  - The about page used `solar-grid.jpg` twice (story and Instagram).
-  - Three zigzag rows of near-identical panel pictures on Solutions
-    slowed scanning.
-- **Evidence:** `src/pages/solutions.astro:3-5, 65-66, 83-84` and
-  `src/pages/about.astro:3, 27-28` (before the fix).
-- **Why it matters:** NN/g finds that decorative images in zigzag layouts
-  make scanning slower. Customers look closely at real photos of people
-  and work and skip filler.
-- **Fix:** labelled placeholders made with `scripts/placeholder-image.ts`
-  ("Photo: home battery and inverter in a utility room", "Photo: wallbox
-  …", "Photo: Jana Petersen and Tom Albers on a Hamburg roof"), with
-  honest alt text. `check:dist` now fails when a page shows the same image
-  twice.
-
-### 6. Prices: misaligned cards, and the care plan hidden and without VAT (medium, C6/C8, fixed)
-
-- **What:**
-  - The "Most chosen" badge pushed the featured price lower than its
-    neighbours, so the three prices didn't line up.
-  - Its description repeated the badge ("Our most chosen package").
-  - The care plan, "for any system", appeared only under the Businesses
-    tab as "€89 … plus VAT".
-  - Solutions said "from €89 per year" with no VAT note. Consumer prices in
-    Germany must include VAT (PAngV).
-- **Evidence:** `src/components/sections/PricingPlans.astro` placed the
-  badge in the card body. Also `src/pages/pricing.astro:60, 97-102` and
-  `src/pages/solutions.astro:101`.
+- **What:** `bau-aufstockung.jpg` illustrated two sections:
+  - "Sie wissen, wer auf Ihrer Baustelle steht", a section about people
+  - "Obergeschoss auf einen Bungalow" in the projects grid two sections
+    further down
+- **Evidence:** `src/pages/index.astro:125` and `:147` (before the fix).
+- **Why it matters:** a repeated image tells visitors there is little real
+  work to show. A section about the people needs the people.
 - **Fix:**
-  - The badge sits in a new `tag` slot on the card's title row
-    (`Card.astro`).
-  - The description now says who the package is for.
-  - Solutions shows "€105.91 per year including VAT".
-  - A pricing FAQ gives both figures.
-  - The fact is recorded in `BRAND.md`.
+  - The people section now uses a labelled placeholder, "Foto: Mareike
+    Holtkamp und Jonas Weber auf einer Baustelle". That photo is already an
+    open question in `BRAND.md`.
+  - `npm run check:dist` now fails when an image repeats on a page, in both
+    repos.
 
-### 7. A box around everything (medium, C8, fixed)
+### 3. Double gaps between sections (high, C8, fixed)
 
-- **What:** the three "We stay with you" items (Monitoring, Maintenance,
-  Repairs) were bordered cards with icons, though nothing was clickable or
-  compared. This produced the identical three-tile look that the no-ai-slop
-  skill warns about.
-- **Evidence:** `src/components/sections/FeatureGrid.astro` always used
-  boxed `Card`s. `src/pages/solutions.astro:87-109`.
-- **Fix:** `Card` has a `plain` variant (hairline above, no box), and
-  `FeatureGrid` uses it automatically when no item links anywhere. Service
-  cards that link keep their boxes.
+- **What:** about 190 px of empty space appeared between the hero and "Was
+  wir für Sie bauen", and again between the reviews and the FAQ. Other
+  boundaries were half that.
+- **Fix:** `Section.astro` collapses the gap after the hero and between two
+  sections with the same tone (shared fix).
 
-### 8. About page: a stat row that repeats the sentence above it (medium, C3, fixed)
+### 4. Facts that disagree (medium, C6, fixed)
 
-- **What:** the stats were "2016, founded in Hamburg" and "24 employees",
-  both already in the page lede two screens up. A year is not a
-  performance figure. On phones the four stats stacked into one tall column
-  that filled a whole screen.
-- **Evidence:** `src/pages/about.astro:59-68`.
-  `src/components/sections/Stats.astro` had `minmax(12rem, 1fr)`.
-- **Fix:** the stats are now 1,812 systems, 4.9 / 5 from 310 reviews, four
-  employed installation teams (from Lukas Brandt's bio), and the 25-year
-  guarantee. They sit two per row on phones.
+- **Mareike's title:**
+  - The team list said "Maurermeisterin".
+  - `BRAND.md` and the imprint say "Maurer- und Betonbauermeisterin".
+  - Fixed in `src/pages/ueber-uns.astro` and recorded in `BRAND.md`.
+- **Why the lead time is four to six months:**
+  - The home Steps lede said "oft wegen der Baugenehmigung".
+  - The FAQ said "weil wir höchstens vier Baustellen gleichzeitig
+    betreuen".
+  - Both are now given in both places (`src/pages/index.astro`, Steps
+    lede).
+- **Projects page lede:**
+  - It said "aus den letzten drei Jahren". Every project is from 2025 or 2026.
+  - It promised that each project says "was nicht nach Plan lief". Only
+    three of six do.
+  - Rewritten: "Eine Auswahl aus 2025 und 2026 … und wenn etwas nicht nach
+    Plan lief, auch das." (`src/pages/projekte.astro`).
+- **Why it matters:** this business sells reliability ("ein Termin, mit dem
+  Sie planen können"). A promise the page itself breaks undercuts exactly
+  that.
 
-### 9. No tap-to-call on phones (medium, C2, fixed)
+### 5. The proof under the button was 14 px grey (medium, C3/C7, fixed)
 
-- **What:** at 390 px the header showed only the logo and "Menu". The
-  phone number was in the closing band and footer. Local customers often
-  call straight from their phone (web.dev "Click to call").
-- **Fix:** `Header.astro` shows a 44 px phone button next to "Menu" below
-  56rem, labelled "Call us: 040 123 45 67" for screen readers.
-  On phones narrower than 336 px only the logo and "Menu" fit, so the phone
-  button is hidden there. The logo mark no longer shrinks on narrow screens. The label
-  text lives in `ui-text.ts` (`callUs`, English and German).
+- **What:** "4,8 / 5 aus 87 Google-Bewertungen" and "Familienbetrieb seit
+  1987" were the smallest, palest text in the hero.
+- **Fix:** they are now body size in full text colour (shared `Hero.astro`).
 
-### 10. Hero image floated in white space on desktop (low, C1, fixed)
+### 6. "Was wir nicht machen" looked like a list of services (medium, C8, fixed)
 
-- **What:** at 1440 px the 4:3 image was about 300 px shorter than the copy
-  and vertically centred, leaving empty bands above and below.
-- **Fix:** a square crop on wide containers (`Hero.astro`). The lede was
-  shortened from 37 to 30 words. It no longer repeats the region list that
-  the FAQ and footer already give.
-
-### 11. Small layout polish (low, C7/C10, fixed)
-
-- **What:**
-  - Split bullets (sizes, prices, times) were smaller than the paragraphs
-    above them.
-  - Card padding was 32 px on 390 px screens.
-  - Step numbers were tiny.
+- **What:** the three honest limits were boxed cards with house, warehouse
+  and map-pin icons. That is the same visual language as the service cards
+  on the home page, so a scanning visitor could read "Ganze Häuser aus
+  einer Hand" as an offer. The warehouse icon for "Dach und Fenster" meant
+  nothing.
+- **Evidence:** `src/pages/leistungen.astro:108-129`.
 - **Fix:**
-  - Bullets inherit the paragraph size (`Split.astro`).
-  - Cards and quotes use 24 px padding below 40rem (`Card.astro`,
-    `Testimonials.astro`).
-  - Step numbers use the heading font at `--text-lg` (`Steps.astro`).
+  - The icons are removed.
+  - `FeatureGrid` now renders items that don't link anywhere as plain
+    items under a hairline, a shared fix.
+  - The limits now read as a calm list.
 
-### 12. Contact page names no person (low, C3, fixed)
+### 7. Über uns: the stat row repeats the lede (medium, C3, fixed)
 
-- **What:** "We reply within one working day" did not say who replies.
-- **Fix:** the lede now names Aylin Demir, the energy consultant from the
-  team section.
+- **What:** "1987" and "14 + 2" were already in the page lede. On phones
+  the four stats stacked into one column that filled a full screen.
+- **Fix:**
+  - The stats are now 612 jobs since 2005, 4,8 / 5 from 87 reviews, at most
+    four sites at once, and 35 km radius. All four are `BRAND.md` facts.
+  - The stats sit two per row on phones (shared `Stats.astro`).
 
-### 13. Slashed zeros in body text (low, C7, open)
+### 8. No tap-to-call in the mobile header (medium, C2, fixed)
 
-- **What:** Atkinson Hyperlegible Next draws zero with a slash ("2Ø26",
-  "€9,9ØØ", "Ø40"). This is deliberate in a legibility face, but it gives
-  prices and phone numbers a technical look. The font has no OpenType
-  alternative; this was tested with zero, ss01–ss06, salt and cv01–cv04.
-- **Recommendation:** keep it for now, because it is a recorded brand
-  decision. If the owner finds it cold, set prices in the heading face (as
-  `PricingPlans` already does) or choose a body face with a plain zero.
+- **What:** `BRAND.md` names calling as the secondary action. On phones the
+  number appeared only in the closing band and footer.
+- **Fix:** a shared phone button in the mobile header, labelled "Anrufen:
+  04131 00 00 00" for screen readers.
 
-### 14. Dark mode turns the deep field green into mint (low, C11, open)
+### 9. Dark mode turned brick into salmon (low, C11, fixed)
 
-- **What:** `primary` in dark mode is `#7fd4a2`, a light mint. It passes
-  contrast and the dark surfaces are well composed, but the buttons lose
-  the "deep field green" of the brand.
-- **Recommendation:** try a less saturated sage (lower OKLCH chroma) the
-  next time the theme is touched. Not changed in this pass, so the brand
-  decision isn't reopened without the owner.
+- **What:** the dark `primary` `#f0907a` made buttons and links look
+  pink-salmon, not brick.
+- **Fix:** `#df8d6d` (OKLCH 0.72 / 0.11 / 42), an earthier brick tint. It
+  still passes every pair in `npm run check:contrast`, with 7.1:1 against
+  the background.
 
-### 15. Instagram gallery links all go to the profile (low, C4, open)
+### 10. Contact page doesn't say who answers (low, C3, fixed)
 
-- **What:** every tile links to the profile, not to a post. The tiles reuse
-  the panel images. There is a `TODO:` in `src/data/instagram.ts`.
-- **Recommendation:** replace with four real posts at launch.
+- **Fix:** the lede now says that Birgit Lange from the office replies
+  within two working days and books the free visit with Mareike Holtkamp.
+  Both roles come from the team section and are recorded in `BRAND.md`.
+
+### 11. Hero lede (low, C1, fixed)
+
+- **What:** the lede was 40 words, and "für Einfamilienhäuser" repeated what
+  the services grid says.
+- **Fix:** shortened to 33 words and two sentences.
+
+### 12. Leistungen is four zigzag rows in a row (low, C8, open)
+
+- **What:** four image-and-text rows alternate left and right. With real
+  site photos that would be acceptable. With illustrations that repeat the
+  home page, it reads as a pattern (NN/g zigzag).
+- **Recommendation:** when real photos arrive, use a different photo per
+  service from the ones on the home page. If there are still only
+  illustrations, merge "Kleinere Maurer- und Abdichtungsarbeiten" into a
+  plain `FeatureGrid` list.
+
+### 13. Instagram gallery reuses the project illustrations (low, C4, open)
+
+- **What:** "Baustellen von dieser Woche" shows the same four pictures as
+  the project pages, and every tile links to the profile.
+- **Recommendation:** four real recent posts at launch (`TODO:` in
+  `src/data/instagram.ts`).
 
 ## Prioritised recommendations
 
-1. Fix the broken map block on the contact page (done).
-2. Even out the section rhythm: no double gaps, plain items unless they
-   are clickable (done).
-3. Give proof its weight: body-size proof under the button, a stat row
-   with figures that aren't repeated elsewhere, and a named person on the
-   contact page (done).
-4. Show the subject in every image, never the same image twice on a page,
-   and honest placeholders until the real photos arrive (done; real photos
-   are still needed from the owner).
-5. Make the facts agree: VAT-inclusive consumer prices, the care plan
-   visible to homeowners, and the figures recorded in `BRAND.md` (done).
-6. Stop English hyphenation and hyphenated ledes (done).
-7. Add tap-to-call in the mobile header (done).
-8. Later, with the owner: a dark-mode green closer to the brand, a decision
-   on the slashed zero, and real Instagram posts.
+1. Repair the map block on the contact page (done).
+2. One image per subject, never repeated on a page, and a labelled
+   placeholder where the people should be (done; real photos are still
+   needed from Mareike).
+3. Make every fact match `BRAND.md`: title, lead-time reason, the Projects
+   promise (done).
+4. Even section rhythm, and the "what we don't do" list set apart from the
+   services (done).
+5. Proof at full size; stats that add new facts (done).
+6. Tap-to-call on phones (done).
+7. Dark-mode brick (done).
+8. With real photos: rethink the four zigzag rows on Leistungen and the
+   Instagram tiles.

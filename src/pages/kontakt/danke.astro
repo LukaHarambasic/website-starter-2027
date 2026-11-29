@@ -6,16 +6,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { phoneLabel } from "../../lib/phone.ts";
 ---
 
-<BaseLayout path="/contact/thanks/">
+<BaseLayout path="/kontakt/danke/">
   <Section width="narrow">
     <SectionHeading
       level={1}
-      eyebrow="Message sent"
-      title="Thank you, we'll be in touch soon"
-      lede={`We have received your message and will reply within one working day. If it is urgent, call us on ${phoneLabel}.`}
+      eyebrow="Nachricht gesendet"
+      title="Danke, wir melden uns bald"
+      lede={`Ihre Nachricht ist angekommen. Wir antworten innerhalb von zwei Werktagen. Wenn es eilt, rufen Sie uns an: ${phoneLabel}.`}
     />
     <Button href="/" variant="secondary" iconStart="arrow-left">
-      Back to the home page
+      Zur Startseite
     </Button>
   </Section>
 </BaseLayout>

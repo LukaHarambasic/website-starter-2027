@@ -1,0 +1,21 @@
+---
+import ContactSection from "../../components/sections/ContactSection.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/kontakt/" pageType="ContactPage">
+  <PageHeader
+    title="Erzählen Sie uns von Ihrem Vorhaben"
+    lede="Ein paar Sätze reichen. Birgit Lange aus unserem Büro meldet sich innerhalb von zwei Werktagen und vereinbart einen kostenlosen Termin bei Ihnen vor Ort mit Mareike Holtkamp."
+  />
+  <ContactSection
+    title="Ihre Anfrage"
+    topics={[
+      { value: "anbau", label: "Anbau oder Aufstockung" },
+      { value: "umbau", label: "Umbau oder Wanddurchbruch" },
+      { value: "rohbau", label: "Rohbau für ein Haus" },
+      { value: "klein", label: "Keller, Garage, Mauer oder Treppe" },
+    ]}
+  />
+</BaseLayout>
