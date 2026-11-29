@@ -1,0 +1,113 @@
+---
+/**
+ * Privacy policy (EU GDPR, Germany TDDDG). Describes exactly what this
+ * template does: static hosting on Netlify, Netlify Forms, self-hosted fonts,
+ * no cookies, no tracking, no third-party embeds. Change it when you add any
+ * tool that processes visitor data (analytics, maps, videos, chat, newsletter).
+ * The `legal-documents` skill keeps it in sync with the site.
+ */
+import LegalPage from "../../components/legal/LegalPage.astro";
+import { site } from "../../config/site.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const { legal, contact } = site;
+---
+
+<BaseLayout path="/legal/privacy/">
+  <LegalPage title="Privacy policy">
+    <p>
+      This policy explains which personal data we process when you visit this website or contact us, why we do it, and
+      which rights you have. In short: we do not use cookies, tracking or advertising tools, and we only use the details
+      you send us to answer your request.
+    </p>
+
+    <h2>1. Who is responsible</h2>
+    <address>
+      {legal.companyName}
+      <br />
+      {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}, Germany
+      <br />
+      Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <br />
+      Phone: {contact.phone}
+    </address>
+
+    <h2>2. Hosting and server log files</h2>
+    <p>
+      This website is hosted by Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. When you open a page, your
+      browser automatically sends technical data to Netlify's servers: IP address, date and time, the page requested,
+      the referring page, browser type and operating system. This is necessary to deliver the website and keep it
+      secure.
+    </p>
+    <p>
+      Legal basis: Art. 6 (1) (f) GDPR (our legitimate interest in a secure, working website). We have a data processing
+      agreement with Netlify. Data may be processed in the USA; transfers are based on the EU-U.S. Data Privacy
+      Framework and the EU Standard Contractual Clauses.
+    </p>
+
+    <h2>3. Contact form, email and phone</h2>
+    <p>
+      When you contact us, we process the details you give us (name, email address, optionally phone number, and your
+      message) to answer your request. Contact form submissions are processed by Netlify Forms on our behalf.
+    </p>
+    <p>
+      Legal basis: Art. 6 (1) (b) GDPR when your request relates to a contract or a quote, otherwise Art. 6 (1) (f) GDPR
+      (our legitimate interest in answering enquiries). We delete your details when your request is fully dealt with,
+      unless statutory retention periods (for example under commercial or tax law) require us to keep them.
+    </p>
+    <p>
+      You are not obliged to give us your details, but without a way to reach you we cannot answer your request. We do
+      not use automated decision-making or profiling.
+    </p>
+
+    <h2>4. No cookies, no tracking</h2>
+    <p>
+      This website does not set cookies and does not use analytics, advertising or social media tracking. If you choose
+      a light or dark color theme, that choice is stored only in your own browser (local storage) and is never sent to
+      us. This is strictly necessary to provide the function you asked for (§ 25 (2) no. 2 TDDDG).
+    </p>
+
+    <h2>5. Fonts and external content</h2>
+    <p>
+      All fonts are stored on our own server. No connection to Google Fonts or other font services is made. The website
+      does not embed videos or social media posts; images from our Instagram profile are stored on our own server. Links
+      to external websites (for example our social media profiles or a map) only transfer data to those providers when
+      you click them.
+    </p>
+
+    {site.maps.embed && (
+      <>
+        <h2>5a. Google Maps (only after you click)</h2>
+        <p>
+          On our contact page you can choose to show a map from Google Maps (Google Ireland Limited, Gordon House,
+          Barrow Street, Dublin 4, Ireland). The map is only loaded after you click "Show map". Then your browser
+          connects to Google, which receives your IP address and may set cookies; data may be transferred to Google LLC
+          in the USA (EU-U.S. Data Privacy Framework). Legal basis: your consent by clicking (Art. 6 (1) (a) GDPR, § 25
+          (1) TDDDG). Without clicking, no data is sent to Google. See Google's privacy policy:
+          <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
+        </p>
+      </>
+    )}
+
+    <h2>6. Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>get information about the personal data we hold about you (Art. 15 GDPR),</li>
+      <li>have incorrect data corrected (Art. 16 GDPR),</li>
+      <li>have your data deleted (Art. 17 GDPR) or its processing restricted (Art. 18 GDPR),</li>
+      <li>receive your data in a portable format (Art. 20 GDPR),</li>
+      <li>
+        object to processing based on our legitimate interests (Art. 21 GDPR), and to withdraw any consent at any time
+        with effect for the future (Art. 7 (3) GDPR).
+      </li>
+    </ul>
+    <p>
+      To use these rights, write to <a href={`mailto:${contact.email}`}>{contact.email}</a>. You also have the right to
+      lodge a complaint with a data protection supervisory authority, for example the authority responsible for us:
+      <a href={legal.supervisoryAuthority.url}>{legal.supervisoryAuthority.name}</a>.
+    </p>
+
+    <h2>7. Encryption</h2>
+    <p>This website is only served over an encrypted connection (HTTPS/TLS).</p>
+  </LegalPage>
+</BaseLayout>

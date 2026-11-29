@@ -1,0 +1,33 @@
+---
+/**
+ * Centers content and keeps it to the theme's max width. It is also a CSS
+ * size container, so components inside adapt to the space they get with
+ * `@container (min-width: ...)` instead of the screen width. Browsers without
+ * container queries (before 2023) get the stacked mobile layout.
+ */
+interface Props {
+  /** "narrow" for long-form text (about 70 characters per line). */
+  width?: "default" | "narrow";
+  class?: string;
+}
+
+const { width = "default", class: className } = Astro.props;
+---
+
+<div class:list={["container", `container--${width}`, className]}>
+  <slot />
+</div>
+
+<style>
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-6));
+    container-type: inline-size;
+  }
+
+  .container--narrow {
+    max-width: 46rem;
+  }
+</style>

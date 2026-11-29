@@ -1,0 +1,53 @@
+---
+/**
+ * Phosphor icon, inlined as SVG at build time (no icon font, no JS).
+ * Browse names at https://phosphoricons.com. The name is type-checked.
+ *
+ * Decorative by default (hidden from screen readers). Pass `label` when the
+ * icon is the only content of a link or button and must be announced.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import type { PhosphorIcon } from "@phosphor-icons/core";
+
+export type IconName = PhosphorIcon["name"];
+type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
+
+interface Props {
+  name: IconName;
+  weight?: IconWeight;
+  /** CSS size, e.g. "1.25em" or "2rem". Defaults to the current font size. */
+  size?: string;
+  label?: string;
+  class?: string;
+}
+
+const { name, weight = "regular", size = "1em", label, class: className } = Astro.props;
+
+const file = weight === "regular" ? `${name}.svg` : `${name}-${weight}.svg`;
+const source = readFileSync(join(process.cwd(), "node_modules/@phosphor-icons/core/assets", weight, file), "utf8");
+const inner = source.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  fill="currentColor"
+  width={size}
+  height={size}
+  class:list={["icon", className]}
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={inner}
+/>
+
+<style>
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+  }
+</style>

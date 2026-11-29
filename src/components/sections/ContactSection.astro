@@ -1,0 +1,175 @@
+---
+/**
+ * Contact form plus contact details. The form is handled by Netlify Forms:
+ * no server code, spam filtering included, submissions show up in the Netlify
+ * dashboard and can be emailed to you (see the `deploy-netlify` skill).
+ */
+import { site } from "../../config/site.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
+import Button from "../ui/Button.astro";
+import FormField from "../ui/FormField.astro";
+import Icon from "../ui/Icon.astro";
+import MapEmbed from "../ui/MapEmbed.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  title?: string;
+  /** Options for "What can we help with?". Remove to hide the field. */
+  topics?: readonly { value: string; label: string }[];
+}
+
+const { title = "Send us a message", topics = [] } = Astro.props;
+const { contact } = site;
+---
+
+<Section labelledby="contact-title">
+  <div class="contact">
+    <div class="form-panel">
+      <h2 id="contact-title">{title}</h2>
+      <form
+        name="contact"
+        method="POST"
+        action="/contact/thanks/"
+        data-netlify="true"
+        netlify-honeypot="company-website"
+        class="form"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>
+            Leave this empty: <input type="text" name="company-website" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+        <div class="form-row">
+          <FormField label="Name" name="name" required autocomplete="name" />
+          <FormField
+            label="Email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            invalidMessage="Please enter an email address like name@example.com."
+          />
+        </div>
+        <FormField label="Phone" name="phone" type="tel" autocomplete="tel" description="If you prefer a call back." />
+        {topics.length > 0 && <FormField label="What can we help with?" name="topic" type="radio" options={topics} />}
+        <FormField label="Message" name="message" type="textarea" required />
+        <p class="privacy-note">
+          We only use your details to answer your request. Read our <a href="/legal/privacy/">privacy policy</a>.
+        </p>
+        <div>
+          <Button type="submit" size="lg" iconEnd="paper-plane-right">
+            Send message
+          </Button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="details" aria-labelledby="details-title">
+      <h2 id="details-title">Other ways to reach us</h2>
+      <ul>
+        <li>
+          <Icon name="phone" weight="duotone" size="1.5rem" />
+          <span>
+            <a href={phoneHref}>{phoneLabel}</a>
+            <br />
+            <small>
+              {contact.openingHours.map((hours) => `${hours.label} ${hours.opens}–${hours.closes}`).join(", ")}
+            </small>
+          </span>
+        </li>
+        <li>
+          <Icon name="envelope-simple" weight="duotone" size="1.5rem" />
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </li>
+        <li>
+          <Icon name="map-pin" weight="duotone" size="1.5rem" />
+          <address>
+            {contact.address.street}
+            <br />
+            {`${contact.address.postalCode} ${contact.address.city}`}
+            <br />
+            <a href={site.maps.url} rel="noopener" target="_blank">
+              Open in Google Maps (new tab)
+            </a>
+          </address>
+        </li>
+      </ul>
+      {site.maps.embed && <MapEmbed />}
+    </aside>
+  </div>
+</Section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+    font-size: var(--text-2xl);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .form-row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .privacy-note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .details {
+    display: grid;
+    gap: var(--space-6);
+    align-self: start;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+  }
+
+  .details ul {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .details li {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .details :global(.icon) {
+    color: var(--color-primary);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  small {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @container (min-width: 40rem) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @container (min-width: 60rem) {
+    .contact {
+      grid-template-columns: 1.6fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

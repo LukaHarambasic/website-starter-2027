@@ -1,0 +1,495 @@
+{
+  "copy": [
+    {
+      "pattern": "\\u2014",
+      "message": "Em dash in copy. Readers associate it with AI text. Use a period, comma or colon instead (a spaced en dash is fine in German).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\blorem ipsum\\b|\\bdolor sit amet\\b",
+      "message": "Placeholder text. Write real copy from BRAND.md or leave a clearly marked TODO and tell the owner.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\b(?:john|jane) doe\\b|\\bmax mustermann\\b|\\berika musterfrau\\b|\\bacme (?:inc|corp|gmbh|co)\\b|\\btechcorp\\b",
+      "message": "Placeholder name or company. Use real, permitted names or remove the item.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\b(?:welcome to (?:our|the|my) (?:new )?(?:website|web site|homepage|home page)|(?:herzlich )?willkommen auf (?:unserer|meiner) (?:neuen )?(?:website|webseite|homepage|internetseite))\\b",
+      "message": "\"Welcome to our website\" says nothing. Open with what the business does, for whom and where.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\bin today['\\u2019]?s (?:fast[- ]paced|digital|modern|ever[- ]changing|competitive) (?:world|age|landscape|era|market)\\b|\\bin der heutigen (?:schnelllebigen|digitalen|modernen) (?:welt|zeit)\\b",
+      "message": "Stock AI opener. Delete it and start with the concrete point.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\blook no further\\b",
+      "message": "Stock AI phrase. Say what the visitor gets, with a fact.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\b(?:unlock (?:the |your )?(?:full |true )?(?:potential|power)|harness (?:the )?(?:full )?power of|unleash (?:the |your )?(?:full |true )?(?:potential|power)|take (?:your|it) [a-z ]{0,30}to the next level)\\b",
+      "message": "Empty AI promise. Replace with a specific, checkable result (time, money, outcome).",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\bclick here\\b|\\bhier klicken\\b|\\bklicken sie hier\\b",
+      "message": "\"Click here\" is meaningless out of context and fails accessibility. Name the destination: \"See prices\", \"Download the price list (PDF)\".",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\b(?:unlock(?:s|ed|ing)?|empower(?:s|ed|ing|ment)?|seamless(?:ly)?|frictionless|elevat(?:e|es|ed|ing)|supercharg(?:e|es|ed|ing)|revolutioni[sz](?:e|es|ed|ing)|revolutionary|game[- ]?chang(?:er|ers|ing)|cutting[- ]edge|state[- ]of[- ]the[- ]art|next[- ]level|world[- ]class|best[- ]in[- ]class|leverag(?:e|es|ed|ing)|synerg(?:y|ies|istic)|unleash(?:es|ed|ing)?|streamlin(?:e|es|ed|ing)|robust|holistic|transformative|reimagin(?:e|es|ed|ing)|future[- ]proof|turnkey|one[- ]stop[- ]shop|hassle[- ]free|effortless(?:ly)?|(?:innovative|tailored|bespoke|tailor[- ]made|customi[sz]ed) solutions?)\\b",
+      "message": "Marketing buzzword typical of AI copy. Say the concrete thing instead (\"installed in two days\", \"fixed price on the quote\"). Fine only when literal (a locksmith may unlock doors).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:delv(?:e|es|ed|ing)|tapestry|testament to|pivotal|vibrant|(?:evolving|ever[- ]changing|digital|competitive) landscape|plays? an? (?:key|crucial|pivotal|vital|important) role|stands as an?|serves as an?|in the realm of|navigat(?:e|ing) the (?:complexities|world)|embark(?:s|ed|ing)? on|your (?:\\w+ )?journey|nestled|boasts?)\\b",
+      "message": "Inflated AI vocabulary. Use plain verbs (is, has, does) and the specific fact.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:high[- ]quality|top[- ]quality|top[- ]notch|first[- ]class|premium quality|unparalleled|unmatched|second to none|industry[- ]leading|market[- ]leading|leading provider|the best in town|number one|#1)\\b",
+      "message": "Vague superlative. Prove it instead: a number with a unit, a certification, a named example or a dated review.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bwhether you(?:['\\u2019]re| are)\\b[^.!?]{1,80}\\bor\\b",
+      "message": "\"Whether you're X or Y\" template. Name the one main customer and speak to them directly.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bnot (?:just|only|merely|simply) (?:about )?[^.!?;:]{1,60}?\\b(?:but|it['\\u2019]s|it is|we['\\u2019]re|we are)\\b",
+      "message": "Negative parallelism (\"not just X, but Y\" / \"not only... but also\"), the AI tell shown to lower engagement. State the positive claim directly.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:it|this)(?:['\\u2019]s| is|\\s+isn['\\u2019]t)? not (?:just )?(?:about )?[^.!?]{1,60}?[.,;:\\u2013\\u2014-]\\s*(?:it|this)(?:['\\u2019]s| is)\\b",
+      "message": "\"It's not X, it's Y\" construction. Say Y plainly.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:ready to|tired of|struggling (?:with|to)|ever wondered|looking for (?:a|an|the)|want to (?:know|learn|find)|bereit f\\u00FCr|sind sie bereit|suchen sie)\\b[^.!?]{0,80}\\?",
+      "message": "Rhetorical question as a hook. Make a statement with a fact, or ask a question customers really ask (FAQ).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bwe(?:['\\u2019]re| are) (?:excited|thrilled|delighted|proud|passionate) (?:to|about)\\b|\\bpassionate about\\b",
+      "message": "Self-centred filler. Say what the visitor gets.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:100\\s?% (?:satisfaction|satisfied|customer satisfaction|guaranteed|happy|zufrieden)|\\d{1,3}(?:[,.]000)+\\+? (?:happy|satisfied|zufriedene) (?:customers|clients|kunden)|(?:thousands|millions|hundreds) of (?:happy|satisfied) (?:customers|clients))",
+      "message": "Round or unprovable number. Use the exact figure the owner confirmed, with source and date.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:trusted by|loved by|chosen by) (?:thousands|hundreds|millions|over|more than|\\d)|\\bas seen (?:in|on)\\b|\\bfeatured in\\b|\\bbekannt aus\\b",
+      "message": "Social proof claim. Only with real, verifiable clients or press and permission; show names, sources and dates.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\byour (?:trusted|reliable|dependable|go-to|one-stop) (?:partner|source|solution|shop|destination)\\b|\\bihr (?:zuverl\\u00E4ssiger|kompetenter|starker|verl\\u00E4sslicher) partner\\b",
+      "message": "Generic positioning phrase every competitor uses. Say what makes this business different, with proof.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:nahtlose?[nmrs]?|ganzheitliche?[nmrs]?|ma\\u00DFgeschneiderte?[nmrs]? l\\u00F6sung(?:en)?|innovative?[nmrs]? l\\u00F6sung(?:en)?|revolution\\u00E4r(?:e[nmrs]?)?|revolutionier\\w*|auf (?:das |ein )?(?:n\\u00E4chste|neues) level|rundum[- ]sorglos\\w*|l\\u00F6sungsorientiert\\w*|mehrwert)\\b",
+      "message": "German marketing buzzword. Say the concrete thing (Leistung, Preis, Dauer, Ort).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "(?:\\u2192|\\u279C|\\u2794|\\u27F6|&rarr;|&#8594;|&#x2192;)|(?:^|\\s)->(?:\\s|$)",
+      "message": "Arrow characters tacked onto text. Use a clear label; use a Phosphor icon only where it adds meaning.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "(?:[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]|[\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55])",
+      "message": "Emoji in site copy. Use words, or a Phosphor icon via <Icon> where a symbol helps.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\.\\.\\.",
+      "message": "Three periods. Use the ellipsis character (…), or better, finish the sentence.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\S \\u00B7 \\S[^\\u00B7\\n]{0,40} \\u00B7 \\S",
+      "message": "\"A · B · C\" meta string, a common AI layout tell. Write a short sentence or a real list.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(the best|best in (town|class)|market[- ]leading|leading provider|number one|no\\. ?1|#1|unbeatable|unrivall?ed|second to none|premier)\\b",
+      "message": "Overselling superlative. Small businesses win with modest, provable facts: say what is true and specific (years, numbers, places) instead.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(limited time|act now|hurry|don't miss out|only \\d+ (spots|slots|places) left|last chance|book now before)\\b",
+      "message": "Pressure or fake urgency. Use a calm, friendly invitation instead (\"Call us, we're happy to advise\").",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\b(100% satisfaction|guaranteed results|thousands of happy customers|countless happy)\\b",
+      "message": "Unprovable promise. State a real fact or a real customer quote instead.",
+      "severity": "warning"
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Bricolage Grotesque",
+      "message": "Banned by the template owner. Choose another face with the design-theme skill and record the reason in BRAND.md.",
+      "severity": "error"
+    },
+    {
+      "name": "Inter",
+      "message": "The default AI font (Anthropic 2025, Krebs 2026). Pick a face that fits this business and record why in BRAND.md.",
+      "severity": "error"
+    },
+    {
+      "name": "Inter Tight",
+      "message": "Inter variant, same AI-default look. Pick a face that fits this business.",
+      "severity": "error"
+    },
+    {
+      "name": "Geist",
+      "message": "Vercel's house font and a common AI pick (Krebs 2026). Pick a face that fits this business.",
+      "severity": "error"
+    },
+    {
+      "name": "Space Grotesk",
+      "message": "The model's fallback when told to avoid Inter (Anthropic 2025, Krebs 2026). Pick a face that fits this business.",
+      "severity": "error"
+    },
+    {
+      "name": "Instrument Serif",
+      "message": "The serif-italic accent font of AI landing pages (Krebs 2026). Pick a face that fits this business.",
+      "severity": "error"
+    },
+    {
+      "name": "Geist Mono",
+      "message": "Monospace as a \"tech\" look. Only for code or data, which these sites rarely have.",
+      "severity": "warning"
+    },
+    {
+      "name": "Space Mono",
+      "message": "Monospace as a \"tech\" look. Only for code or data.",
+      "severity": "warning"
+    },
+    {
+      "name": "JetBrains Mono",
+      "message": "Monospace as a \"tech\" look. Only for code or data.",
+      "severity": "warning"
+    },
+    {
+      "name": "IBM Plex Mono",
+      "message": "Monospace as a \"tech\" look. Only for code or data.",
+      "severity": "warning"
+    },
+    {
+      "name": "Instrument Sans",
+      "message": "Usually paired with Instrument Serif in AI landing pages. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Roboto",
+      "message": "Generic default font (Anthropic 2025). Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Open Sans",
+      "message": "Generic default font (Anthropic 2025). Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Lato",
+      "message": "Generic default font (Anthropic 2025). Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Poppins",
+      "message": "Overused template font. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Montserrat",
+      "message": "Overused template font. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "DM Sans",
+      "message": "Frequent AI-tool pick. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Manrope",
+      "message": "Frequent AI-tool pick. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Outfit",
+      "message": "Frequent AI-tool pick. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Plus Jakarta Sans",
+      "message": "Frequent AI-tool pick. Fine when chosen deliberately; record the reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Satoshi",
+      "message": "Frequent \"designer\" default in AI skills. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Clash Display",
+      "message": "Frequent \"designer\" default. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Cabinet Grotesk",
+      "message": "Frequent \"designer\" default. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Syne",
+      "message": "Frequent \"artsy\" AI pick. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Playfair Display",
+      "message": "Default \"elegant\" serif of templates and AI. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    },
+    {
+      "name": "Fraunces",
+      "message": "Frequent \"warm serif\" AI pick. Use only with a brand reason in BRAND.md.",
+      "severity": "warning"
+    }
+  ],
+  "css": [
+    {
+      "pattern": "(?:-webkit-)?background-clip\\s*:\\s*text\\b",
+      "message": "Gradient or image-filled text, a top AI tell. Use a solid text color from the theme.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\b(?:repeating-)?(?:linear|radial|conic)-gradient\\s*\\(",
+      "message": "Gradient as decoration. Use flat theme colors with clear roles; a real photo gives depth. Allowed only for a functional scrim over a photo.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "(?:-webkit-)?backdrop-filter\\s*:\\s*(?!none\\b)[^;{}]*blur\\(",
+      "message": "Glassmorphism (blurred translucent surface). Use an opaque surface color.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "text-transform\\s*:\\s*uppercase\\b",
+      "message": "All-caps text (the tracked eyebrow label tell). Use sentence case; keep labels only where they add information.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "letter-spacing\\s*:\\s*(?:0?\\.(?:0[5-9]|[1-9])\\d*(?:em|rem)|[1-9]\\d*(?:\\.\\d+)?(?:em|rem|px))",
+      "message": "Wide letter-spacing, usually for tracked all-caps labels. Keep text tracking at or near 0.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "(?<!blockquote[^{}]*\\{[^{}]*)border-(?:left|right|top|inline-start|inline-end|block-start)(?:-width)?\\s*:\\s*(?:(?:[3-9]|[1-9]\\d)(?:\\.\\d+)?px|0?\\.(?:1[89]|[2-9])\\d*r?em)(?:\\s|;|$)",
+      "message": "Thick one-sided border, the colored-edge card/stat tell. Use a plain card or spacing; reserve thick edges for real state (active tab). Blockquotes are exempt.",
+      "severity": "warning"
+    },
+    {
+      "pattern": ":hover[^{}]*\\{[^{}]*(?:transform\\s*:[^;{}]*(?:translateY\\(\\s*-|translate\\(\\s*[^,()]+,\\s*-|translate3d\\(\\s*[^,()]+,\\s*-|scale\\(\\s*1\\.\\d*[1-9])|\\btranslate\\s*:\\s*\\S+\\s+-|\\bscale\\s*:\\s*1\\.\\d*[1-9])",
+      "message": "Hover lift or zoom. Hover feedback is a color or border change on clickable items only.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "@keyframes\\s+[\\w-]*(?:fade|slide|reveal|rise|float|pulse|shimmer|glow|blob|gradient|bounce|wiggle)[\\w-]*",
+      "message": "Decorative or entrance animation (fade-up, float, shimmer, pulse). Content is simply there; animate only state changes.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "animation-timeline\\s*:\\s*(?:view|scroll)\\s*\\(",
+      "message": "Scroll-driven reveal animation. Remove it; normal scrolling, content visible immediately.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "box-shadow\\s*:[^;{}]*\\b0(?:px)?\\s+0(?:px)?\\s+(?:[2-9]\\d|\\d{3,})px",
+      "message": "Large glow shadow. Elevation comes from surface color, at most one soft neutral shadow token.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "text-shadow\\s*:\\s*(?!none\\b)",
+      "message": "Text shadow (neon or glow look). Use contrast from the theme; for text on photos use a scrim.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "cubic-bezier\\(\\s*[\\d.]+\\s*,\\s*(?:1\\.[3-9]|[2-9]|-0?\\.[3-9]|-[1-9])|cubic-bezier\\(\\s*[\\d.]+\\s*,\\s*-?[\\d.]+\\s*,\\s*[\\d.]+\\s*,\\s*(?:1\\.[3-9]|[2-9]|-0?\\.[3-9]|-[1-9])|--[\\w-]*(?:bounce|elastic|spring)[\\w-]*\\s*:",
+      "message": "Bounce or elastic easing reads as dated and gimmicky. Use the theme's calm ease.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "transition(?:-property)?\\s*:\\s*all\\b",
+      "message": "transition: all animates everything (Vercel guidelines). List the exact properties.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "cursor\\s*:\\s*(?:none|url\\()",
+      "message": "Custom or hidden cursor. Never: visitors rely on the normal cursor.",
+      "severity": "error"
+    },
+    {
+      "pattern": "(?:^|[\\s,}])(?:html|body|:root)\\s*\\{[^{}]*scroll-snap-type\\s*:\\s*(?:y|block|both)\\s+mandatory",
+      "message": "Page-level scroll snapping is scroll-jacking. Never: keep normal scrolling.",
+      "severity": "error"
+    },
+    {
+      "pattern": "scroll-snap-type\\s*:\\s*(?:y|block|both)\\s+mandatory",
+      "message": "Vertical mandatory scroll snap fights normal scrolling. Use horizontal snap only, for small galleries.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "#(?:6366f1|4f46e5|4338ca|818cf8|8b5cf6|7c3aed|6d28d9|a78bfa|a855f7|9333ea|7e22ce|c084fc|d946ef|c026d3|e879f9)\\b",
+      "message": "Tailwind-default indigo/violet/purple, the \"VibeCode purple\" tell. Derive colors from the business.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "#(?:22d3ee|06b6d4|67e8f9|00ffff|0ff|a3e635|84cc16|bef264|39ff14|00ff88|ccff00|d4ff00)\\b",
+      "message": "Neon cyan or acid green, a 2026 AI palette tell. Derive colors from the business.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "content\\s*:\\s*[\"'][^\"']*(?:(?:\\u2192|\\u279C|\\u2794|\\u27F6|&rarr;|&#8594;|&#x2192;)|\\\\2192|\\\\279c|\\\\2794|(?:[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]|[\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55]))",
+      "message": "Arrow or emoji injected via CSS content. Use a clear label or a Phosphor icon.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "font-family\\s*:[^;{}]*(?:monospace|\\bmono\\b|[\\w-]+[ -]mono\\b)",
+      "message": "Monospace text as a \"tech\" look. Only for code or data.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "background-size\\s*:\\s*(?:[2-9]\\d{2}|\\d{4,})%",
+      "message": "Oversized background, usually for an animated gradient. Remove the moving gradient.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "filter\\s*:\\s*blur\\(\\s*(?:[4-9]\\d|\\d{3,})px",
+      "message": "Heavily blurred shape, the gradient-blob tell. Remove decorative blobs.",
+      "severity": "warning"
+    }
+  ],
+  "html": [
+    {
+      "pattern": "<nav\\b[^>]*\\baria-label\\s*=\\s*[\"']?(?:breadcrumbs?|breadcrumb navigation|brotkr\\u00FCmel(?:navigation|pfad)?)\\b",
+      "message": "Breadcrumbs are banned on these 1 to 10 page sites: the header navigation is enough.",
+      "severity": "error"
+    },
+    {
+      "pattern": "<(?:nav|ol|ul|div)\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\bbreadcrumbs?\\b",
+      "message": "Breadcrumb markup. Banned on these small sites; remove it.",
+      "severity": "error"
+    },
+    {
+      "pattern": "[\"']@type[\"']\\s*:\\s*[\"']BreadcrumbList[\"']|itemtype\\s*=\\s*[\"']https?:\\/\\/schema\\.org\\/BreadcrumbList",
+      "message": "BreadcrumbList structured data. Breadcrumbs are banned on these small sites; remove it.",
+      "severity": "error"
+    },
+    {
+      "pattern": "<h[1-6]\\b[^>]*>(?:(?!</h[1-6]>)[\\s\\S]){0,400}?(?:[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]|[\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55])",
+      "message": "Emoji in a heading. Use words; a Phosphor icon via <Icon> if a symbol is needed.",
+      "severity": "error"
+    },
+    {
+      "pattern": "<(?:button|a)\\b[^>]*>(?:(?!</(?:button|a)>)[\\s\\S]){0,400}?(?:[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]|[\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55])",
+      "message": "Emoji in a button or link (including navigation). Use a clear label and Phosphor icons.",
+      "severity": "error"
+    },
+    {
+      "pattern": "<(?:a|button)\\b[^>]*>(?:\\s|<svg\\b(?:(?!<\\/svg>)[\\s\\S])*<\\/svg>|<\\/?span\\b[^>]*>)*(?:click here|hier klicken)(?:\\s|[.!]|<svg\\b(?:(?!<\\/svg>)[\\s\\S])*<\\/svg>|<\\/?span\\b[^>]*>)*<\\/(?:a|button)>",
+      "message": "\"Click here\" label. Name the destination or action.",
+      "severity": "error"
+    },
+    {
+      "pattern": "<(?:a|button)\\b[^>]*>(?:\\s|<svg\\b(?:(?!<\\/svg>)[\\s\\S])*<\\/svg>|<\\/?span\\b[^>]*>)*(?:learn more|read more|find out more|discover more|more info(?:rmation)?|get started|start now|submit|send|explore|see more|mehr erfahren|weiterlesen|mehr lesen|jetzt starten|absenden|senden|mehr)(?:\\s|[.!\\u2026]|<svg\\b(?:(?!<\\/svg>)[\\s\\S])*<\\/svg>|<\\/?span\\b[^>]*>)*<\\/(?:a|button)>",
+      "message": "Generic button or link label. Use verb plus object: \"Get a fixed quote\", \"See prices\", \"Send message\".",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<(?:a|button)\\b[^>]*>(?:(?!</(?:a|button)>)[\\s\\S]){0,300}?(?:\\u2192|\\u279C|\\u2794|\\u27F6|&rarr;|&#8594;|&#x2192;)\\s*(?:<[^>]*>\\s*)*</(?:a|button)>",
+      "message": "Arrow appended to a link or button label. Remove it; the label carries the meaning.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<(?:span|p|div|a)\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:badge|pill|chip|tag)\\b[^\"']*[\"'][^>]*>(?:(?!<h1\\b|<\\/header>|<section\\b)[\\s\\S]){0,300}?<h1\\b",
+      "message": "Pill badge right above the h1. Put specific proof next to the button instead (Hero proof list).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<h[12]\\b[^>]*>(?:(?!<\\/h[12]>)[\\s\\S]){0,300}?(?:<(?:em|i)\\b|<span\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:accent|highlight|gradient|text-gradient|italic|serif)\\b)",
+      "message": "Accent word styled differently in a headline (italic, serif or colored). Let the whole headline carry the meaning.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<h1\\b[^>]*>[^<]{0,200}\\?\\s*<\\/h1>",
+      "message": "Rhetorical question as the h1. State what the business does, for whom and where.",
+      "severity": "warning"
+    },
+    {
+      "pattern": ">\\s*\\(?0[1-9]\\)?\\s*[./]?\\s*<",
+      "message": "Zero-padded \"01 / 02 / 03\" marker. Number only real sequences, with plain numbers (Steps section).",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\balt\\s*=\\s*[\"'][^\"']*\\b(?:diverse (?:team|group|people)|business (?:people|team|meeting|handshake)|happy (?:customers?|clients?|family|team)|smiling (?:team|woman|man|people|customer)|stock (?:photo|image)|team of professionals|people working together|handshake)\\b",
+      "message": "Alt text describes a stock photo. Use a real photo of this business and describe what it shows.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\bavatar\\b[^\"']*[\"'][^>]*>\\s*[a-z]{1,3}\\s*<",
+      "message": "Initials avatar in place of a real portrait. Ask the owner for team photos.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bdata-(?:aos|sal|scroll-reveal|animate|animation)\\s*=",
+      "message": "Scroll or entrance animation library attribute. Remove it; content is simply there.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<video\\b[^>]*\\bautoplay\\b",
+      "message": "Autoplaying video. Avoid; if the owner wants one, it must be muted, short, pausable and covered in the privacy policy.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:swiper|slick|carousel|splide|glide)\\b",
+      "message": "Carousel or slider. Visitors miss most slides; show the content in a normal grid or list.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "<marquee\\b|\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:marquee|ticker|logo-wall|logo-cloud)\\b",
+      "message": "Logo wall or scrolling ticker. Only real, permitted client logos, shown static, or use real reviews instead.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:custom-cursor|cursor-follower|cursor-dot|magnetic)\\b",
+      "message": "Custom cursor or magnetic effect. Never: keep the normal cursor and standard interactions.",
+      "severity": "error"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'](?:[^\"']*\\s)?(?:fa-(?:solid|regular|light|thin|brands|duotone)|fas|far|fab|material-icons|material-symbols-[\\w-]+|lucide(?:-[\\w-]+)?|bi-[\\w-]+|heroicon[\\w-]*)(?=[\\s\"'])",
+      "message": "Foreign icon set or icon font. This project uses Phosphor via <Icon> only (AGENTS.md rule 5).",
+      "severity": "error"
+    },
+    {
+      "pattern": "<dialog\\b[^>]*\\sopen(?:\\s|>|=)",
+      "message": "Dialog open on page load (pop-up). Never interrupt visitors; keep content on the page.",
+      "severity": "warning"
+    },
+    {
+      "pattern": "widget\\.intercom\\.io|js\\.driftt\\.com|embed\\.tawk\\.to|client\\.crisp\\.chat|static\\.zdassets\\.com",
+      "message": "Floating chat widget. Not a standard part of these sites; offer phone, email and the contact form.",
+      "severity": "warning"
+    }
+  ]
+}

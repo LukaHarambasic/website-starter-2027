@@ -1,0 +1,115 @@
+---
+/**
+ * Expandable list (ui-sdk Accordion web component). Used by the FAQ section.
+ * The answers are in the HTML from the start, so search engines and AI
+ * crawlers read them even though they are collapsed.
+ */
+import { tidy } from "../../lib/typography.ts";
+import Icon from "./Icon.astro";
+
+export interface AccordionItem {
+  /** Unique, stable id, e.g. "warranty". */
+  value: string;
+  title: string;
+  /** One string per paragraph. */
+  content: readonly string[];
+}
+
+interface Props {
+  items: readonly AccordionItem[];
+  /** Heading level of each question, to fit the page outline. */
+  level?: 3 | 4;
+  /** Value of the item that starts open. */
+  defaultOpen?: string;
+}
+
+const { items, level = 3, defaultOpen } = Astro.props;
+const Heading = `h${String(level)}` as "h3" | "h4";
+---
+
+<ui-accordion class="accordion" default-value={defaultOpen}>
+  {items.map((item) => {
+    const open = item.value === defaultOpen;
+    return (
+      <ui-accordion-item value={item.value} class="accordion-item">
+        <ui-accordion-header>
+          <Heading class="accordion-heading">
+            <ui-accordion-trigger>
+              <button type="button" class="accordion-trigger" aria-expanded={open ? "true" : "false"}>
+                <span>{tidy(item.title)}</span>
+                <Icon name="caret-down" weight="bold" class="accordion-icon" />
+              </button>
+            </ui-accordion-trigger>
+          </Heading>
+        </ui-accordion-header>
+        <ui-accordion-panel class="accordion-panel" hidden={open ? undefined : true}>
+          {item.content.map((paragraph) => (
+            <p>{tidy(paragraph)}</p>
+          ))}
+        </ui-accordion-panel>
+      </ui-accordion-item>
+    );
+  })}
+</ui-accordion>
+
+<script>
+  import { loadWhenNear } from "../../lib/load-when-near.ts";
+
+  loadWhenNear("ui-accordion", () => import("@ui-sdk/web/accordion"));
+</script>
+
+<style>
+  .accordion {
+    display: block;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .accordion-item {
+    display: block;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .accordion-heading {
+    font-family: var(--font-family-body);
+    font-size: var(--text-lg);
+    letter-spacing: 0;
+  }
+
+  .accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-5) 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .accordion-trigger:hover {
+    color: var(--color-primary);
+  }
+
+  .accordion-trigger :global(.accordion-icon) {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .accordion-trigger[aria-expanded="true"] :global(.accordion-icon) {
+    transform: rotate(180deg);
+  }
+
+  .accordion-panel {
+    display: grid;
+    gap: var(--space-3);
+    padding-block-end: var(--space-5);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+
+  .accordion-panel[hidden] {
+    display: none;
+  }
+</style>

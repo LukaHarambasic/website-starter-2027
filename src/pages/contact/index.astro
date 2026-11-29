@@ -1,0 +1,20 @@
+---
+import ContactSection from "../../components/sections/ContactSection.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/contact/" pageType="ContactPage">
+  <PageHeader
+    title="Book your free solar consultation"
+    lede="Tell us a little about your home. We reply within one working day and send a fixed quote within five working days of the on-site visit."
+  />
+  <ContactSection
+    topics={[
+      { value: "solar", label: "Solar for my home" },
+      { value: "battery", label: "Battery for an existing system" },
+      { value: "business", label: "Solar for my business" },
+      { value: "service", label: "Service or repair" },
+    ]}
+  />
+</BaseLayout>

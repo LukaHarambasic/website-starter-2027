@@ -1,0 +1,183 @@
+---
+/**
+ * Labelled form control (ui-sdk Field, Input and Textarea web components).
+ * Always use this for form inputs: it wires up the label, help text and
+ * error messages for screen readers and validates with native constraints.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props {
+  label: string;
+  name: string;
+  /** "radio" for 2 to 5 choices (easier than a dropdown), "select" for longer lists. */
+  type?: "text" | "email" | "tel" | "url" | "number" | "textarea" | "select" | "radio";
+  required?: boolean;
+  autocomplete?: HTMLAttributes<"input">["autocomplete"];
+  description?: string;
+  placeholder?: string;
+  /** Options for `type="select"` and `type="radio"`. */
+  options?: readonly { value: string; label: string }[];
+  /** Shown when a required field is empty after a submit attempt. */
+  missingMessage?: string;
+  /** Shown when the value has the wrong format (e.g. an invalid email). */
+  invalidMessage?: string;
+  rows?: number;
+}
+
+const {
+  label,
+  name,
+  type = "text",
+  required = false,
+  autocomplete,
+  description,
+  placeholder,
+  options = [],
+  missingMessage = `Please fill in ${label.toLowerCase()}.`,
+  invalidMessage = `Please check the format of ${label.toLowerCase()}.`,
+  rows = 5,
+} = Astro.props;
+---
+
+{type === "radio" ? (
+  <fieldset class="field field-choices">
+    <legend class="field-label">
+      {label}
+      {!required && <span class="field-optional"> (optional)</span>}
+    </legend>
+    {description && <p class="field-description">{description}</p>}
+    {options.map((option) => (
+      <label class="choice">
+        <input type="radio" name={name} value={option.value} required={required} />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </fieldset>
+) : (
+  <ui-field name={name} class="field">
+    <ui-field-label class="field-label">
+      {label}
+      {!required && <span class="field-optional"> (optional)</span>}
+    </ui-field-label>
+    {type === "textarea" ? (
+      <ui-textarea>
+        <textarea class="field-control" name={name} required={required} rows={rows} placeholder={placeholder} />
+      </ui-textarea>
+    ) : type === "select" ? (
+      <select class="field-control" name={name} required={required}>
+        {options.map((option) => (
+          <option value={option.value}>{option.label}</option>
+        ))}
+      </select>
+    ) : (
+      <ui-input>
+        <input
+          class="field-control"
+          type={type}
+          name={name}
+          required={required}
+          autocomplete={autocomplete}
+          placeholder={placeholder}
+          spellcheck={type === "email" || type === "url" ? "false" : undefined}
+          inputmode={type === "tel" ? "tel" : undefined}
+        />
+      </ui-input>
+    )}
+    {description && <ui-field-description class="field-description">{description}</ui-field-description>}
+    <ui-field-error class="field-error" match="valueMissing" hidden>
+      {missingMessage}
+    </ui-field-error>
+    <ui-field-error class="field-error" match="typeMismatch" hidden>
+      {invalidMessage}
+    </ui-field-error>
+  </ui-field>
+)}
+
+<script>
+  import { loadWhenNear } from "../../lib/load-when-near.ts";
+
+  loadWhenNear("ui-field", () =>
+    Promise.all([import("@ui-sdk/web/field"), import("@ui-sdk/web/input"), import("@ui-sdk/web/textarea")]),
+  );
+</script>
+
+<style>
+  .field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .field-label {
+    font-weight: 600;
+  }
+
+  .field-choices {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field-choices .field-label {
+    margin-block-end: var(--space-1);
+    padding: 0;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .choice input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+  }
+
+  .field-optional {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .field-control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: max(1rem, 1em);
+  }
+
+  textarea.field-control {
+    resize: vertical;
+  }
+
+  .field-control:focus-visible {
+    outline: 2px solid transparent;
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+  }
+
+  .field-control[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .field-description {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .field-error {
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .field-error[hidden] {
+    display: none;
+  }
+</style>

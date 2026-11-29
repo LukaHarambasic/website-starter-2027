@@ -1,0 +1,92 @@
+---
+/** Customer quotes. Real names, places and specific results are the most convincing. */
+import Button from "../ui/Button.astro";
+import { tidy } from "../../lib/typography.ts";
+import Grid from "../ui/Grid.astro";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  /** `source` says where and when the review was written, e.g. "Google review, October 2026". */
+  items: readonly { quote: string; name: string; detail: string; source?: string }[];
+  /** Link to all reviews on the platform (e.g. your Google Business Profile). */
+  reviewsUrl?: string;
+  tone?: "default" | "muted";
+}
+
+const { id, eyebrow, title, lede, items, reviewsUrl, tone = "default" } = Astro.props;
+---
+
+<Section tone={tone} labelledby={`${id}-title`}>
+  <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} />
+  <Grid cols={3} as="ul">
+    {items.map((item) => (
+      <li>
+        <figure class="quote">
+          <blockquote>
+            <p>{tidy(item.quote)}</p>
+          </blockquote>
+          <figcaption>
+            <span class="name">{item.name}</span>
+            <span class="detail">{item.detail}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </Grid>
+  {reviewsUrl && (
+    <div class="more">
+      <Button href={reviewsUrl} variant="secondary" target="_blank" rel="noopener">
+        Read all reviews
+      </Button>
+    </div>
+  )}
+</Section>
+
+<style>
+  .more {
+    margin-block-start: var(--space-6);
+  }
+
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  blockquote {
+    font-size: var(--text-lg);
+  }
+
+  /* Quotation marks follow the page language (“…” in English, „…“ in German). */
+  blockquote p::before {
+    content: open-quote;
+  }
+
+  blockquote p::after {
+    content: close-quote;
+  }
+
+  figcaption {
+    display: grid;
+    margin-block-start: auto;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .detail {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

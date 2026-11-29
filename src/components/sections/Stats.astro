@@ -1,0 +1,52 @@
+---
+/** A row of key numbers. Use real, specific figures: they build trust and get quoted by AI answers. */
+import Section from "../ui/Section.astro";
+import { tidy } from "../../lib/typography.ts";
+
+interface Props {
+  /** Accessible name for the list, e.g. "Brightfield Solar in numbers". */
+  label: string;
+  items: readonly { value: string; label: string }[];
+  tone?: "default" | "muted" | "inverse";
+}
+
+const { label, items, tone = "muted" } = Astro.props;
+---
+
+<Section tone={tone} compact>
+  <h2 class="visually-hidden">{label}</h2>
+  <dl class="stats">
+    {items.map((item) => (
+      <div class="stat">
+        <dt>{item.label}</dt>
+        <dd>{tidy(item.value)}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<style>
+  .stats {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+  }
+
+  dd {
+    font-family: var(--font-family-heading);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+name: quality-check
+description: Runs and interprets the project's automated checks (types, lint, styles, contrast, page registry, built HTML, links, budgets, accessibility tests, Lighthouse) and fixes the causes without weakening any check. Use before telling the owner something is done, before deploying, and whenever a check, test or Netlify deploy fails.
+---
+
+# Quality check
+
+Nothing is "done" until `npm run verify` passes. The owner never sees this
+machinery; you tell them in one sentence ("Everything is checked: fast,
+readable for everyone, and found by search engines").
+
+## Commands, fastest first
+
+| Command                  | Catches                                                                                                                                               | Typical fix                                                          |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `npm run skills:check`   | `.claude/skills` differs from `.agents/skills`                                                                                                        | `npm run skills:sync` (edit skills only in `.agents/skills`)         |
+| `npm run check:pages`    | Page file not in `pages.ts` (or vice versa), >10 content pages, title/description length                                                              | Register or remove the page; rewrite the text                        |
+| `npm run check:contrast` | Text or control colors below WCAG AA in light or dark mode                                                                                            | Adjust the token in `theme.ts` (darker/lighter), never one component |
+| `npm run typecheck`      | TypeScript and Astro errors, wrong icon names, wrong page paths                                                                                       | Fix the types; don't cast to `any`                                   |
+| `npm run lint`           | ESLint (incl. accessibility rules, no inline styles), Stylelint (no raw colors, tokens only, prefix media queries), Prettier formatting               | `npm run lint:fix`, then fix the rest by hand                        |
+| `npm run knip`           | Unused files, exports, dependencies                                                                                                                   | Delete what's unused                                                 |
+| `npm run build`          | Build errors, missing images, bad imports                                                                                                             | Read the first error                                                 |
+| `npm run check:dist`     | One h1, title, description, canonical, og:image, alt attributes, broken internal links, third-party CDNs, JS (10 KB) and CSS (25 KB) budgets per page | Fix the page; lazy-load JS (`loadWhenNear`)                          |
+| `npm run check:html`     | Invalid HTML, accessibility markup errors                                                                                                             | Fix the markup in the component                                      |
+| `npm run test:e2e`       | Axe accessibility scan of every page in light and dark mode on desktop and mobile, console/CSP errors, menu, FAQ, tabs, form validation, theme switch | Read the violation id and target; fix the component                  |
+| `npm run lighthouse`     | Performance ≥95, accessibility/best practices/SEO = 100, LCP ≤2 s, CLS ≤0.02, TBT ≤100 ms                                                             | See below                                                            |
+| `npm run verify`         | All of the above                                                                                                                                      |                                                                      |
+| `npm run check:launch`   | Placeholder data, demo content, legal pages not approved                                                                                              | Ask the owner for the missing facts                                  |
+
+First run on a new machine: `npm run setup` (installs the test browser).
+
+## Fixing common failures
+
+- **Contrast:** change the color token; re-run `check:contrast`; mention it
+  to the owner if it changes a brand color visibly.
+- **Axe `color-contrast` on a specific element:** the element sits on a
+  background not covered by the token pairs; use a token pair that passes
+  or add the pair to `scripts/check-contrast.ts`.
+- **CLS (layout shift):** an element changes size after load: give images a
+  ratio (`<Media ratio>`), server-render the initial state of ui-sdk
+  components correctly (`hidden={x ? undefined : true}`), avoid inserting
+  content above existing content.
+- **LCP:** the hero image needs `priority` and a sensible `sizes`; keep it
+  under ~200 KB; don't lazy-load it.
+- **JS budget:** load ui-sdk modules with `loadWhenNear()`; never import
+  heavy libraries site-wide.
+- **CSP console errors in tests:** something inline or third-party was
+  added. Move scripts into Astro `<script>` blocks (bundled and hashed), and
+  only allow third-party frames via `security.csp.directives` together with
+  a privacy policy update.
+- **Netlify deploy fails:** the log shows which `ci:netlify` step failed; run
+  it locally.
+
+## Rules
+
+- Never lower a threshold, disable a rule, add `eslint-disable`/
+  `stylelint-disable`, skip a test, or delete a check to get green. If a rule
+  is truly wrong for a case, explain why in a one-line comment next to a
+  narrowly scoped exception and mention it in your summary.
+- Fix root causes in shared components or tokens, not symptoms in pages.
+- After fixing, re-run the failing command, then `npm run verify`.

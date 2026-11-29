@@ -1,0 +1,62 @@
+{
+  "extends": ["stylelint-config-standard", "stylelint-config-html/astro"],
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a color token (var(--color-...)) from src/config/theme.ts instead of a raw color."
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "message": "Use a color token (var(--color-...)) from src/config/theme.ts instead of a named color."
+      }
+    ],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color-mix", "light-dark"],
+      {
+        "message": "Colors come from src/config/theme.ts. Add a token there instead of a color function."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^font-family$/": ["/^(?!var\\(|inherit)/"],
+        "z-index": ["/^\\d{4,}$/"]
+      },
+      {
+        "message": "Use the font tokens (var(--font-family-heading/body)) and keep z-index small."
+      }
+    ],
+    "selector-class-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+    "custom-property-pattern": null,
+    "media-feature-range-notation": [
+      "prefix",
+      {
+        "message": "Use min-width/max-width in media queries: older Safari (15) doesn't support the range syntax. Container queries may use either."
+      }
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["global"]
+      }
+    ],
+    "selector-type-no-unknown": [
+      true,
+      {
+        "ignore": ["custom-elements"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "declaration-no-important": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "custom-property-empty-line-before": null,
+    "no-empty-source": null
+  },
+  "ignoreFiles": ["dist/**", "node_modules/**", ".astro/**"]
+}

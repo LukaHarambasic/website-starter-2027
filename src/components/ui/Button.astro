@@ -1,0 +1,125 @@
+---
+/**
+ * The only button and call-to-action link in the site. Renders an `<a>` when
+ * `href` is set, otherwise a native `<button>`.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+import Icon, { type IconName } from "./Icon.astro";
+
+type Variant = "primary" | "secondary" | "accent" | "ghost" | "inverse";
+type Size = "md" | "lg";
+
+type Props = {
+  variant?: Variant;
+  size?: Size;
+  iconStart?: IconName;
+  iconEnd?: IconName;
+  /** Full width on small screens. */
+  block?: boolean;
+  class?: string;
+} & (
+  | ({ href: string } & Omit<HTMLAttributes<"a">, "href" | "class">)
+  | ({ href?: never } & Omit<HTMLAttributes<"button">, "class">)
+);
+
+const { variant = "primary", size = "md", iconStart, iconEnd, block = false, class: className, ...rest } = Astro.props;
+const classes = ["button", `button--${variant}`, `button--${size}`, block && "button--block", className];
+const linkProps = rest as HTMLAttributes<"a">;
+const buttonProps = { type: "button", ...rest } as HTMLAttributes<"button">;
+---
+
+{linkProps.href ? (
+  <a class:list={classes} {...linkProps}>
+    {iconStart && <Icon name={iconStart} weight="bold" />}
+    <slot />
+    {iconEnd && <Icon name={iconEnd} weight="bold" />}
+  </a>
+) : (
+  <button class:list={classes} {...buttonProps}>
+    {iconStart && <Icon name={iconStart} weight="bold" />}
+    <slot />
+    {iconEnd && <Icon name={iconEnd} weight="bold" />}
+  </button>
+)}
+
+<style>
+  .button {
+    --button-bg: var(--color-primary);
+    --button-bg-hover: var(--color-primary-hover);
+    --button-fg: var(--color-on-primary);
+    --button-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border: 2px solid var(--button-border);
+    border-radius: var(--radius);
+    background: var(--button-bg);
+    color: var(--button-fg);
+    font-weight: 600;
+    font-size: var(--text-base);
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration) var(--ease),
+      transform var(--duration) var(--ease);
+  }
+
+  .button:hover {
+    background: var(--button-bg-hover);
+    text-decoration: none;
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
+  }
+
+  .button--lg {
+    min-height: 3.25rem;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-lg);
+  }
+
+  .button--secondary {
+    --button-bg: var(--color-surface);
+    --button-bg-hover: var(--color-surface-muted);
+    --button-fg: var(--color-text);
+    --button-border: var(--color-border-strong);
+  }
+
+  .button--accent {
+    --button-bg: var(--color-accent);
+    --button-bg-hover: var(--color-accent-hover);
+    --button-fg: var(--color-on-accent);
+  }
+
+  .button--ghost {
+    --button-bg: transparent;
+    --button-bg-hover: var(--color-surface-muted);
+    --button-fg: var(--color-primary);
+
+    padding-inline: var(--space-3);
+  }
+
+  .button--inverse {
+    --button-bg: var(--color-on-surface-inverse);
+    --button-bg-hover: var(--color-inverse-hover);
+    --button-fg: var(--color-surface-inverse);
+  }
+
+  @media (max-width: 39.99rem) {
+    .button--block {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+name: brand-onboarding
+description: Start here for a fresh copy of this website template. Interviews the business owner (in their language, without jargon) about their business, audience, positioning, tone of voice, colors, logo and pages, writes BRAND.md and src/config/site.ts, helps them phrase what they want, then replaces the demo company with their real site. Use when BRAND.md still describes Brightfield Solar, when the user says "let's start", "set up my website", "make this mine", or when brand facts are missing.
+---
+
+# Brand onboarding
+
+Turn a fresh copy of this template into the owner's own website. The owner is
+usually not technical. Follow `AGENTS.md` section 1 and 2 at all times: their
+language, plain words, one topic at a time, concrete options, you decide
+everything technical.
+
+## 0. Open the conversation
+
+Greet them briefly in their language and set expectations in 3 lines:
+
+- "I'll ask you about your business and how it should look and sound. That
+  takes about 10 to 15 minutes. I'll take care of everything technical."
+- "You can answer roughly; I'll suggest wording and you can correct me."
+- "If you have a logo, photos or an old website, send them along."
+
+If they already gave a lot of information in their first message, don't ask
+it again: summarize what you understood and only ask what's missing.
+
+## 1. Help them describe what they want (the brief)
+
+Many owners struggle to say what they want. Make it easy:
+
+- Ask for an **old website, a flyer, a social profile or a competitor** they
+  like or dislike. Read what they send and extract facts and tone from it.
+- Offer **fill-in sentences**: "We help ___ (who) with ___ (what) in ___
+  (where), and unlike others we ___."
+- After each block, **play it back** in one or two sentences ("So: you're a
+  family-run bakery in Leipzig known for sourdough; your customers are mostly
+  neighbours and cafés. Right?"). Their corrections are the most valuable
+  input.
+
+## 2. Interview, in this order (one block per message)
+
+Use a multiple-choice tool when available. Always offer a default.
+
+1. **Business basics:** name, what they offer, where, since when, who's
+   behind it. Website language(s) for customers.
+2. **Audience:** who buys, their situation, their top 3 questions or worries,
+   the words customers use.
+3. **Positioning and proof:** why customers pick them over others; facts
+   that prove it (years, numbers, certifications, awards, reviews, notable
+   clients). Push gently for specifics: "Roughly how many customers per year?"
+4. **Their story (encourage it!):** who is behind the business, how and
+   why it started, what they care about, a customer moment they remember.
+   Tell them warmly why it matters: people buy from people, and their story
+   is the one thing no competitor can copy. Use the prompts in
+   [story-prompts.md](story-prompts.md), two or three at a time, accept
+   rough answers or voice-note transcripts, and turn them into text in their
+   voice for the About page and the home page. Never publish the story
+   without their OK.
+5. **Main goal of the website:** call, book, request a quote, visit the shop,
+   buy, sign up. Pick one primary action and at most one secondary.
+6. **Tone of voice:** offer 3 to 4 short sample sentences written for _their_
+   business in different tones (for example warm and personal / calm expert /
+   bold and confident / playful) and let them pick or mix. Also ask: "you"
+   formal or informal (for languages with that distinction)? Any words to
+   avoid?
+7. **Look and feel:** 3 adjectives for how the site should feel. Existing
+   brand colors (hex codes, or "the green of our van", or a photo)? Colors to
+   avoid? Websites they like? If they have nothing, propose 2 to 3 palette
+   directions in words grounded in their industry (see design-theme skill)
+   and let them choose.
+8. **Logo:** do they have one (ask for SVG, otherwise the best PNG)? If not,
+   or if it is low quality, offer the logo-design skill.
+9. **Photos (push for real ones):** ask what photos they already have of
+   the team, premises, work and products, and ask them to send them. Be
+   encouraging and concrete: their own phone photos beat stock photos, AI
+   images and empty space, because visitors trust what they recognise as
+   real. Send them a short, friendly shot list with phone tips, adapted to
+   their business and written in their language, from
+   [photo-guide.md](photo-guide.md). Offer to start with what they have and
+   swap in better photos later. Never fill the site with generic stock or
+   AI people; realistic AI images of people, places or events would also
+   need an "AI-generated" label for EU visitors (from August 2026). Until
+   real photos arrive, keep neutral placeholders and list "photos" under
+   open questions in BRAND.md; remind them once the site is otherwise
+   ready. When photos arrive, pick the best, crop to the needed ratio,
+   write descriptive alt text from their description, and put the
+   originals in `src/assets/images`.
+10. **Pages:** propose a structure (see design-pages skill), for example
+    "Home, Services, About, Contact" or a one-page site, and let them adjust.
+    Max 10 content pages.
+11. **Contact and legal facts:** address, phone, email, opening hours, service
+    area; legal entity, register number, VAT ID, managing director (needed
+    for the imprint in Germany/Austria/Switzerland and the privacy policy).
+    Explain in one sentence why you need them.
+12. **Domain:** do they own a web address already? (Only needed at launch;
+    see deploy-netlify skill.)
+
+Throughout the interview, listen for how the owner naturally talks about
+their work and customers, and keep their words. The site should sound like
+them on a good day, honest and personal, never like an advertisement.
+Gently push back if they want to exaggerate ("best in town"): specific,
+true facts and real customer voices convince more and keep trust.
+
+## 3. Write it down (you do this, silently)
+
+1. Rewrite `BRAND.md` completely for the real business, using the same
+   headings, and add a "Story" section with the owner's story in a few
+   sentences. Set "Onboarding: done" and record their conversation language.
+   List anything unknown under "Open questions for the owner".
+2. Update `src/config/site.ts`: name, tagline, description (one factual
+   sentence: who, what, where), url (keep the netlify.app placeholder until
+   the domain is known), locale and ogLocale, contact, opening hours, legal,
+   social (remove unused networks), `schemaType` (the most specific
+   schema.org type, e.g. `Bakery`, `Dentist`, `LegalService`,
+   `HomeAndConstructionBusiness`, `ProfessionalService`), areaServed,
+   foundingYear.
+3. Hand over to the skills in this order, without asking the owner for
+   technical permission:
+   - **logo-design** if they need a logo, else put their logo mark into
+     `src/assets/brand/logo-mark.svg` (square, simple; see logo-design for
+     how to prepare a supplied logo).
+   - **design-theme** to set colors and fonts from BRAND.md.
+   - **design-pages** to replace every demo page and write the copy.
+   - **legal-documents** for imprint and privacy policy.
+   - **quality-check**, then show them the result.
+4. Remove the demo: no "Brightfield" anywhere (`grep -ri brightfield src`),
+   replace or delete demo images in `src/assets/images`, delete pages they
+   don't need (and their `pages.ts` entries).
+
+## 4. Show and iterate
+
+Start `npm run dev`, tell them where to look, and ask for feedback on **one
+thing at a time** (first the home page top section, then the rest). Translate
+vague feedback into concrete changes ("more modern" → ask: "less rounded,
+more contrast, bigger headings: which of these?"). Keep BRAND.md updated with
+every decision.
+
+When they're happy: run `npm run verify`, then offer to put the site online
+(deploy-netlify skill).

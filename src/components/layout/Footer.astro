@@ -1,0 +1,180 @@
+---
+/** Site footer: contact details, all pages, legal links and social profiles. */
+import { footerPages } from "../../config/pages.ts";
+import { site } from "../../config/site.ts";
+import { theme } from "../../config/theme.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
+import Icon, { type IconName } from "../ui/Icon.astro";
+import Logo from "../ui/Logo.astro";
+import ThemeSwitch from "../ui/ThemeSwitch.astro";
+
+const socialIcons: Record<string, IconName> = {
+  linkedin: "linkedin-logo",
+  instagram: "instagram-logo",
+  facebook: "facebook-logo",
+  x: "x-logo",
+  youtube: "youtube-logo",
+  tiktok: "tiktok-logo",
+  github: "github-logo",
+};
+const socialLabels: Record<string, string> = { linkedin: "LinkedIn", instagram: "Instagram", x: "X" };
+const { contact } = site;
+const year = new Date().getFullYear();
+const mainPages = footerPages.filter((page) => page.kind === "content");
+const legalPages = footerPages.filter((page) => page.kind === "legal");
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <Logo linked={false} />
+      <p>{site.tagline}</p>
+      <ul class="social" aria-label="Social media">
+        {Object.entries(site.social).map(([network, url]) => (
+          <li>
+            <a href={url} rel="me noopener" target="_blank">
+              <Icon
+                name={socialIcons[network] ?? "link"}
+                size="1.25rem"
+                label={`${site.name} on ${socialLabels[network] ?? network} (opens in a new tab)`}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-label="Footer" class="footer-nav">
+      <h2 class="footer-title">Pages</h2>
+      <ul>
+        {mainPages.map((page) => (
+          <li>
+            <a href={page.path}>{page.footer}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <address>
+        {site.legal.companyName}
+        <br />
+        {contact.address.street}
+        <br />
+        {`${contact.address.postalCode} ${contact.address.city}`}
+        <br />
+        <a href={phoneHref}>{phoneLabel}</a>
+        <br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <br />
+        {contact.openingHours.map((hours) => `${hours.label} ${hours.opens}–${hours.closes}`).join(", ")}
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © {year} {site.legal.companyName}
+    </p>
+    {theme.darkMode && <ThemeSwitch />}
+    <ul>
+      {legalPages.map((page) => (
+        <li>
+          <a href={page.path}>{page.footer}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-block-start: auto;
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+
+  .footer-inner,
+  .footer-bottom {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-7);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    color: var(--color-text-muted);
+  }
+
+  .footer-title {
+    margin-block-end: var(--space-3);
+    font-family: var(--font-family-body);
+    font-size: var(--text-base);
+  }
+
+  .footer ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .footer a {
+    color: var(--color-text);
+  }
+
+  address {
+    font-style: normal;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+  }
+
+  .social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .social a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .footer-bottom ul {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .footer-bottom a {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+</style>

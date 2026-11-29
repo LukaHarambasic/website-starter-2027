@@ -1,0 +1,28 @@
+{
+  "extends": ["html-validate:recommended", "html-validate:a11y"],
+  "elements": ["html5"],
+  "rules": {
+    "no-inline-style": "error",
+    "require-sri": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "attribute-boolean-style": "off",
+    "no-redundant-role": "off",
+    "element-required-content": "off",
+    "no-unknown-elements": "off",
+    "attribute-allowed-values": "off",
+    "valid-id": [
+      "error",
+      {
+        "relaxed": true
+      }
+    ],
+    "long-title": "off",
+    "tel-non-breaking": [
+      "error",
+      {
+        "ignoreClasses": ["button"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+---
+/**
+ * Vertical band of a page. Every section of every page is wrapped in one, so
+ * spacing and backgrounds stay consistent. Pick a `tone` to alternate bands.
+ */
+import Container from "./Container.astro";
+
+interface Props {
+  tone?: "default" | "muted" | "inverse";
+  /** "narrow" for text-heavy sections. */
+  width?: "default" | "narrow";
+  /** Less vertical padding, e.g. for a strip of logos or stats. */
+  compact?: boolean;
+  id?: string;
+  /** Id of the heading that names this section (adds `aria-labelledby`). */
+  labelledby?: string;
+}
+
+const { tone = "default", width = "default", compact = false, id, labelledby } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={["section", `section--${tone}`, compact && "section--compact"]}
+>
+  <Container width={width}>
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  .section--compact {
+    padding-block: var(--space-7);
+  }
+
+  .section--muted {
+    background: var(--color-surface-muted);
+  }
+
+  .section--inverse {
+    background: var(--color-surface-inverse);
+    color: var(--color-on-surface-inverse);
+
+    --color-text: var(--color-on-surface-inverse);
+    --color-text-muted: var(--color-on-surface-inverse);
+    --color-primary: var(--color-accent);
+  }
+</style>

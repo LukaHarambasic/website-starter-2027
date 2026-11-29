@@ -1,0 +1,51 @@
+---
+/** Heading plus a grid of cards: services, benefits, reasons to choose you. */
+import Card from "../ui/Card.astro";
+import Grid from "../ui/Grid.astro";
+import type { IconName } from "../ui/Icon.astro";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import { tidy } from "../../lib/typography.ts";
+
+interface Item {
+  icon?: IconName;
+  title: string;
+  text: string;
+  /** Optional price signal, e.g. "From €9,900 incl. installation". */
+  price?: string;
+  href?: string;
+}
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  items: readonly Item[];
+  cols?: 2 | 3 | 4;
+  tone?: "default" | "muted";
+  align?: "start" | "center";
+}
+
+const { id, eyebrow, title, lede, items, cols = 3, tone = "default", align = "start" } = Astro.props;
+---
+
+<Section tone={tone} labelledby={`${id}-title`}>
+  <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} align={align} />
+  <Grid cols={cols} as="ul">
+    {items.map((item) => (
+      <Card as="li" title={item.title} icon={item.icon} href={item.href}>
+        <p>{tidy(item.text)}</p>
+        {item.price && <p class="price">{tidy(item.price)}</p>}
+      </Card>
+    ))}
+  </Grid>
+</Section>
+
+<style>
+  .price {
+    color: var(--color-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

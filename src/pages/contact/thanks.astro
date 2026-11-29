@@ -1,0 +1,21 @@
+---
+import Button from "../../components/ui/Button.astro";
+import Section from "../../components/ui/Section.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { phoneLabel } from "../../lib/phone.ts";
+---
+
+<BaseLayout path="/contact/thanks/">
+  <Section width="narrow">
+    <SectionHeading
+      level={1}
+      eyebrow="Message sent"
+      title="Thank you, we'll be in touch soon"
+      lede={`We have received your message and will reply within one working day. If it is urgent, call us on ${phoneLabel}.`}
+    />
+    <Button href="/" variant="secondary" iconStart="arrow-left">
+      Back to the home page
+    </Button>
+  </Section>
+</BaseLayout>

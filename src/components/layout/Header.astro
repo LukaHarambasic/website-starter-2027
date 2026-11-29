@@ -1,0 +1,219 @@
+---
+/**
+ * Site header. Links come from src/config/pages.ts (entries with `nav`).
+ * On small screens the links move into a slide-in menu (ui-sdk Drawer).
+ */
+import { navPages, type PagePath } from "../../config/pages.ts";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import Logo from "../ui/Logo.astro";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const cta: { label: string; href: PagePath } = { label: "Get a free quote", href: "/contact/" };
+const isCurrent = (path: string) => currentPath === path || (path !== "/" && currentPath.startsWith(path));
+---
+
+<header class="header">
+  <div class="header-inner">
+    <Logo />
+
+    <nav aria-label="Main" class="nav-desktop">
+      <ul>
+        {navPages.map((page) => (
+          <li>
+            <a href={page.path} aria-current={isCurrent(page.path) ? "page" : undefined}>
+              {page.nav}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <Button href={cta.href} size="md">
+        {cta.label}
+      </Button>
+    </div>
+
+    <ui-drawer side="right" class="nav-mobile">
+      <ui-drawer-trigger>
+        <button type="button" class="menu-button">
+          <Icon name="list" weight="bold" size="1.5rem" />
+          <span>Menu</span>
+        </button>
+      </ui-drawer-trigger>
+      <ui-drawer-backdrop class="drawer-backdrop" hidden></ui-drawer-backdrop>
+      <ui-drawer-content class="drawer-content" hidden>
+        <div class="drawer-head">
+          <ui-drawer-title class="visually-hidden">Menu</ui-drawer-title>
+          <Logo />
+          <ui-drawer-close>
+            <button type="button" class="menu-button" aria-label="Close menu">
+              <Icon name="x" weight="bold" size="1.5rem" />
+            </button>
+          </ui-drawer-close>
+        </div>
+        <nav aria-label="Main (mobile)">
+          <ul class="drawer-links">
+            {navPages.map((page) => (
+              <li>
+                <a href={page.path} aria-current={isCurrent(page.path) ? "page" : undefined}>
+                  {page.nav}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Button href={cta.href} size="lg">
+          {cta.label}
+        </Button>
+      </ui-drawer-content>
+    </ui-drawer>
+  </div>
+</header>
+
+<script>
+  // The menu's JavaScript loads on the first tap (or hover/focus) of the Menu
+  // button, so it costs nothing on pages where nobody opens it.
+  const drawer = document.querySelector<HTMLElement & { open: boolean }>("ui-drawer.nav-mobile");
+  const trigger = drawer?.querySelector("ui-drawer-trigger button");
+  const load = () => import("@ui-sdk/web/drawer");
+
+  for (const type of ["pointerenter", "focusin", "touchstart"]) {
+    trigger?.addEventListener(type, () => void load(), { once: true, passive: true });
+  }
+  trigger?.addEventListener(
+    "click",
+    async () => {
+      if (customElements.get("ui-drawer")) return;
+      await load();
+      await customElements.whenDefined("ui-drawer");
+      if (drawer) drawer.open = true;
+    },
+    { once: true },
+  );
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    max-width: var(--container);
+    min-height: 4.5rem;
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+
+  .nav-desktop {
+    margin-inline-start: auto;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-desktop a,
+  .drawer-links a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-desktop a:hover,
+  .drawer-links a:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .nav-desktop a[aria-current="page"],
+  .drawer-links a[aria-current="page"] {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-mobile {
+    margin-inline-start: auto;
+  }
+
+  .drawer-backdrop {
+    background: var(--color-overlay);
+  }
+
+  .drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: min(22rem, 88vw);
+    height: 100%;
+    padding: var(--space-4) var(--space-5) var(--space-6);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+  }
+
+  .drawer-content[hidden],
+  .drawer-backdrop[hidden] {
+    display: none;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-links {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xl);
+  }
+
+  @media (max-width: 55.99rem) {
+    .nav-desktop,
+    .header-cta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .nav-mobile {
+      display: none;
+    }
+  }
+</style>

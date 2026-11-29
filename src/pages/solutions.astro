@@ -1,0 +1,117 @@
+---
+// TODO: replace these placeholder images with real photos of each service.
+import batteryImage from "../assets/images/solar-grid.jpg";
+import heroImage from "../assets/images/solar-morning.jpg";
+import installersImage from "../assets/images/solar-dusk.jpg";
+import CtaBand from "../components/sections/CtaBand.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import PageHeader from "../components/sections/PageHeader.astro";
+import Split from "../components/sections/Split.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { service } from "../lib/schema.ts";
+---
+
+<BaseLayout
+  path="/solutions/"
+  schema={[
+    service({
+      name: "Rooftop solar installation",
+      description: "Planning and installation of rooftop solar systems from 4 to 30 kWp.",
+    }),
+    service({
+      name: "Home battery installation",
+      description: "Battery storage from 5 to 15 kWh for new and existing solar systems.",
+    }),
+    service({
+      name: "Wallbox installation",
+      description: "Solar-optimised EV charging stations for homes and businesses.",
+    }),
+  ]}
+>
+  <PageHeader
+    title="Solar, storage and charging, planned as one system"
+    lede="Every part of your system comes from one team and one quote, so everything works together and you have one number to call."
+  />
+
+  <Split
+    id="solar"
+    title="Solar systems sized for how you actually use power"
+    text={[
+      "We size your system from your real consumption, your roof and your plans, like a heat pump or an electric car in the next few years. No oversized systems to inflate the quote.",
+      "What we don't do: ground-mounted systems and roofs above 30 kWp. For those we gladly recommend a specialist.",
+    ]}
+    bullets={[
+      "4 to 30 kWp for homes, terraced houses and commercial roofs",
+      "High-efficiency glass-glass modules with a 30-year product warranty",
+      "Inverters from European manufacturers with a 10-year warranty",
+      "Typical family home (8 kWp): €11,000 to €15,000 including installation",
+    ]}
+    image={heroImage}
+    imageAlt="Solar modules on a tiled roof under a pale morning sky"
+  />
+
+  <Split
+    id="battery"
+    title="Use your sunshine after sunset"
+    text={[
+      "Without a battery, a typical household uses about 30% of its own solar power. With a battery that rises to 60 to 80%, so you buy far less electricity from the grid.",
+    ]}
+    bullets={[
+      "5 to 15 kWh, expandable later",
+      "Backup power for the most important circuits during outages",
+      "Can be added to an existing solar system",
+      "Solar with a 10 kWh battery from €16,900",
+    ]}
+    image={batteryImage}
+    imageAlt="Solar modules in front of a dark green evening sky with the sun setting"
+    reverse
+    tone="muted"
+  />
+
+  <Split
+    id="charging"
+    title="Charge your car with your own power"
+    text={[
+      "Our wallboxes read how much power your roof is producing and charge your car with the surplus first. Grid power only tops up when you need the car ready by a set time.",
+    ]}
+    bullets={[
+      "11 kW wallboxes, registered with the grid operator",
+      "Solar surplus charging with an app",
+      "Suitable for company cars with separate billing",
+      "Solar, battery and wallbox together from €21,900",
+    ]}
+    image={installersImage}
+    imageAlt="Solar modules on a roof at sunset"
+  />
+
+  <FeatureGrid
+    id="care"
+    title="We stay with you after the scaffolding comes down"
+    cols={3}
+    tone="muted"
+    items={[
+      {
+        icon: "chart-line-up",
+        title: "Monitoring",
+        text: "We watch your system's output every day and act when something looks wrong. Free for the life of the system.",
+      },
+      {
+        icon: "wrench",
+        title: "Maintenance plans",
+        text: "Optional yearly inspection, cleaning and safety check from €89 per year.",
+      },
+      {
+        icon: "lightning",
+        title: "Repairs",
+        text: "Help after storms or faults within one working day, from the team who built your system.",
+      },
+    ]}
+  />
+
+  <CtaBand
+    title="Get a recommendation for your home"
+    text="Tell us about your home and your plans. We recommend the smallest setup that pays off for you."
+    primary={{ label: "Get a free quote", href: "/contact/" }}
+    secondary={{ label: "See prices", href: "/pricing/" }}
+  />
+</BaseLayout>

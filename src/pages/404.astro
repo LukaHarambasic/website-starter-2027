@@ -1,0 +1,33 @@
+---
+import Button from "../components/ui/Button.astro";
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/404/">
+  <Section width="narrow">
+    <SectionHeading
+      level={1}
+      eyebrow="Error 404"
+      title="We couldn't find that page"
+      lede="The page may have moved, or the link may be mistyped. These pages might help:"
+    />
+    <div class="actions">
+      <Button href="/" iconStart="house">
+        Home page
+      </Button>
+      <Button href="/contact/" variant="secondary">
+        Contact us
+      </Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

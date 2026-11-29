@@ -1,0 +1,45 @@
+---
+/** Frame for legal pages: header, draft notice and long-form typography. */
+import { site } from "../../config/site.ts";
+import PageHeader from "../sections/PageHeader.astro";
+import Icon from "../ui/Icon.astro";
+import Prose from "../ui/Prose.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.locale, { dateStyle: "long" });
+---
+
+<PageHeader title={title} />
+<Section width="narrow">
+  {!site.legal.approved && (
+    <p class="draft" role="note">
+      <Icon name="warning" weight="fill" size="1.25rem" />
+      <span>
+        <strong>Draft.</strong> This text is a template and has not been checked by a lawyer yet.
+      </span>
+    </p>
+  )}
+  <Prose>
+    <slot />
+    <p>
+      <small>Last updated: {reviewed}</small>
+    </p>
+  </Prose>
+</Section>
+
+<style>
+  .draft {
+    display: flex;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+    padding: var(--space-4);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+</style>

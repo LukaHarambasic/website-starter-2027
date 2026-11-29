@@ -1,0 +1,59 @@
+---
+/**
+ * The brand logo: the mark from src/assets/brand/logo-mark.svg plus the
+ * business name set in the heading font. The same mark is used for the
+ * favicon, the app icon and the social images.
+ *
+ * Have a full logo (mark and wordmark in one file)? Save it as
+ * src/assets/brand/logo.svg and follow the `logo-design` skill.
+ */
+import mark from "../../assets/brand/logo-mark.svg?raw";
+import { site } from "../../config/site.ts";
+
+interface Props {
+  /** Link to the home page (header) or not (footer, print). */
+  linked?: boolean;
+  size?: "md" | "lg";
+}
+
+const { linked = true, size = "md" } = Astro.props;
+const svg = mark.replace("<svg", '<svg aria-hidden="true" focusable="false" class="logo-mark"');
+const Tag = linked ? "a" : "span";
+---
+
+<Tag href={linked ? "/" : undefined} class:list={["logo", `logo--${size}`]}>
+  <Fragment set:html={svg} />
+  <span class="logo-text" translate="no">
+    {site.name}
+  </span>
+  {linked && <span class="visually-hidden">, home</span>}
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-family: var(--font-family-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo :global(.logo-mark) {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .logo--lg {
+    font-size: var(--text-xl);
+  }
+
+  .logo--lg :global(.logo-mark) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+/**
+ * System / Light / Dark switch (ui-sdk Preferences and Segmented Control).
+ * Rendered only when `darkMode` is on in src/config/theme.ts.
+ */
+import Icon, { type IconName } from "./Icon.astro";
+
+const options: { value: "system" | "light" | "dark"; label: string; icon: IconName }[] = [
+  { value: "system", label: "System", icon: "desktop" },
+  { value: "light", label: "Light", icon: "sun" },
+  { value: "dark", label: "Dark", icon: "moon" },
+];
+---
+
+<ui-preferences class="theme-switch">
+  <ui-segmented-control class="theme-control" aria-label="Color theme" default-value="system">
+    <ui-segmented-control-indicator class="theme-indicator"></ui-segmented-control-indicator>
+    {options.map((option) => (
+      <ui-segmented-control-item value={option.value} class="theme-item" title={option.label}>
+        <Icon name={option.icon} weight="bold" />
+        <span class="visually-hidden">{option.label}</span>
+      </ui-segmented-control-item>
+    ))}
+  </ui-segmented-control>
+</ui-preferences>
+
+<script>
+  import { loadWhenNear } from "../../lib/load-when-near.ts";
+
+  loadWhenNear("ui-preferences.theme-switch", async () => {
+    const [{ colorScheme }] = await Promise.all([
+      import("../../lib/color-scheme.ts"),
+      import("@ui-sdk/web/preferences"),
+      import("@ui-sdk/web/segmented-control"),
+    ]);
+    await customElements.whenDefined("ui-segmented-control");
+    const preferences = document.querySelector<HTMLElement & { preferences: unknown[] }>("ui-preferences.theme-switch");
+    const control = preferences?.querySelector<HTMLElement & { value: string | null }>("ui-segmented-control");
+    if (preferences && control) {
+      preferences.preferences = [colorScheme];
+      const sync = () => {
+        control.value = colorScheme.get().value;
+      };
+      colorScheme.subscribe(sync);
+      sync();
+      control.addEventListener("valuechange", (event) => {
+        const { value } = (event as CustomEvent<{ value: string }>).detail;
+        if (value === "system" || value === "light" || value === "dark") colorScheme.set(value);
+      });
+    }
+  });
+</script>
+
+<style>
+  .theme-control {
+    position: relative;
+    display: inline-flex;
+    isolation: isolate;
+    padding: var(--space-1);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+  }
+
+  .theme-indicator {
+    position: absolute;
+    z-index: -1;
+    top: var(--segmented-control-indicator-top);
+    left: var(--segmented-control-indicator-left);
+    width: var(--segmented-control-indicator-width);
+    height: var(--segmented-control-indicator-height);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    transition-property: top, left, width, height;
+    transition-duration: var(--duration);
+  }
+
+  .theme-indicator:not([data-visible]),
+  .theme-indicator[data-activation-direction="none"] {
+    transition: none;
+  }
+
+  .theme-indicator:not([data-visible]) {
+    visibility: hidden;
+  }
+
+  .theme-item {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .theme-item[data-checked],
+  .theme-item[aria-checked="true"] {
+    color: var(--color-on-primary);
+  }
+</style>

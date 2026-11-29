@@ -1,0 +1,126 @@
+---
+/**
+ * Pricing cards, optionally grouped in tabs (e.g. "Homes" and "Businesses").
+ * Every price is in the HTML, so search engines and AI assistants can read it.
+ */
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
+import Grid from "../ui/Grid.astro";
+import Icon from "../ui/Icon.astro";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Tabs from "../ui/Tabs.astro";
+import { tidy } from "../../lib/typography.ts";
+
+interface Plan {
+  name: string;
+  /** Display price, e.g. "€12,900" or "from €89". */
+  price: string;
+  /** e.g. "one-off, incl. VAT" or "per month". */
+  unit: string;
+  description: string;
+  features: readonly string[];
+  cta: { label: string; href: string };
+  featured?: boolean;
+}
+
+interface Group {
+  value: string;
+  label: string;
+  plans: readonly Plan[];
+}
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  groups: readonly Group[];
+  note?: string;
+}
+
+const { id, eyebrow, title, lede, groups, note } = Astro.props;
+---
+
+<Section labelledby={`${id}-title`}>
+  <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} align="center" />
+  <Tabs label="Customer type" tabs={groups.map(({ value, label }) => ({ value, label }))}>
+    {groups.map((group) => (
+      <div slot={group.value}>
+        <Grid cols={3} as="ul">
+          {group.plans.map((plan) => (
+            <Card as="li" title={plan.name} emphasis={plan.featured}>
+              {plan.featured && <Badge tone="primary">Most chosen</Badge>}
+              <p class="price">
+                <span class="amount">{plan.price}</span>
+                <span class="unit">{plan.unit}</span>
+              </p>
+              <p>{tidy(plan.description)}</p>
+              <ul class="features">
+                {plan.features.map((feature) => (
+                  <li>
+                    <Icon name="check" weight="bold" />
+                    <span>{tidy(feature)}</span>
+                  </li>
+                ))}
+              </ul>
+              <Fragment slot="footer">
+                <Button href={plan.cta.href} variant={plan.featured ? "primary" : "secondary"} block>
+                  {plan.cta.label}
+                </Button>
+              </Fragment>
+            </Card>
+          ))}
+        </Grid>
+      </div>
+    ))}
+  </Tabs>
+  {note && <p class="note">{note}</p>}
+</Section>
+
+<style>
+  .price {
+    display: grid;
+    color: var(--color-text);
+  }
+
+  .amount {
+    font-family: var(--font-family-heading);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .unit {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .features {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+    color: var(--color-text);
+  }
+
+  .features li {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .features :global(.icon) {
+    margin-block-start: 0.25em;
+    color: var(--color-primary);
+  }
+
+  .note {
+    max-width: var(--measure);
+    margin: var(--space-6) auto 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+</style>

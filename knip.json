@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/pages/**/*.{astro,ts}", "scripts/*.ts", "tests/**/*.ts"],
+  "project": ["src/**/*.{astro,ts}", "scripts/**/*.ts", "tests/**/*.ts"],
+  "ignoreDependencies": [
+    "@fontsource-variable/atkinson-hyperlegible-next",
+    "@fontsource-variable/archivo",
+    "@fontsource/atkinson-hyperlegible-next",
+    "@fontsource/archivo"
+  ]
+}

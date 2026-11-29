@@ -1,0 +1,138 @@
+---
+/**
+ * First section of the home page. One h1, one supporting line, one primary
+ * call to action (plus an optional secondary one), proof points and an image.
+ */
+import type { ImageMetadata } from "astro";
+
+import type { PagePath } from "../../config/pages.ts";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Icon, { type IconName } from "../ui/Icon.astro";
+import Media from "../ui/Media.astro";
+import { tidy } from "../../lib/typography.ts";
+
+interface Cta {
+  label: string;
+  href: PagePath | `${PagePath}#${string}` | `tel:${string}` | `mailto:${string}`;
+}
+
+interface Props {
+  title: string;
+  lede: string;
+  primary: Cta;
+  secondary?: Cta;
+  /** Removes the risk of clicking, right under the button, e.g. "Free visit, no obligation". */
+  reassurance?: string;
+  /** Short, specific facts that build trust right next to the button. */
+  proof?: readonly { icon: IconName; text: string }[];
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const { title, lede, primary, secondary, reassurance, proof = [], image, imageAlt } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Container>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">{tidy(title)}</h1>
+        <p class="lede">{tidy(lede)}</p>
+        <div class="actions">
+          <Button href={primary.href} size="lg" block>
+            {primary.label}
+          </Button>
+          {secondary && (
+            <Button href={secondary.href} size="lg" variant="secondary" block>
+              {secondary.label}
+            </Button>
+          )}
+        </div>
+        {reassurance && <p class="reassurance">{reassurance}</p>}
+        {proof.length > 0 && (
+          <ul class="proof">
+            {proof.map((point) => (
+              <li>
+                <Icon name={point.icon} weight="fill" size="1.25rem" />
+                {tidy(point.text)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div class="hero-media">
+        <Media src={image} alt={imageAlt} priority ratio="4/3" sizes="(min-width: 64rem) 36rem, 100vw" />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-8) var(--section-space);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .reassurance {
+    margin-block-start: calc(var(--space-2) * -1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  h1 {
+    max-width: var(--measure-display);
+    font-size: var(--text-4xl);
+  }
+
+  .lede {
+    max-width: var(--measure-lede);
+    color: var(--color-text-muted);
+    font-size: var(--text-xl);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .proof li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .proof :global(.icon) {
+    color: var(--color-primary);
+  }
+
+  @container (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+</style>

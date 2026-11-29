@@ -1,0 +1,180 @@
+---
+// TODO: replace these placeholder images with real photos of Brightfield roofs and the team.
+import heroImage from "../assets/images/solar-roof.jpg";
+import installersImage from "../assets/images/solar-dusk.jpg";
+import CtaBand from "../components/sections/CtaBand.astro";
+import Faq from "../components/sections/Faq.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import Split from "../components/sections/Split.astro";
+import Steps from "../components/sections/Steps.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site.ts";
+import { phoneHref, phoneLabel } from "../lib/phone.ts";
+import { faqPage } from "../lib/schema.ts";
+
+const faq = [
+  {
+    value: "cost",
+    title: "How much does a solar system cost in Hamburg?",
+    content: [
+      "A typical 8 kWp system for a family home costs between €11,000 and €15,000 including installation, scaffolding and grid registration. Since 2023 there is no VAT on residential solar systems in Germany.",
+      "You get a fixed, itemised quote after a free on-site visit. The price on the quote is the price you pay.",
+    ],
+  },
+  {
+    value: "payback",
+    title: "How long until solar pays for itself?",
+    content: [
+      "Most of our customers in Hamburg break even after 9 to 12 years. Systems with a battery and an electric car or heat pump often pay back faster because you use more of your own power.",
+    ],
+  },
+  {
+    value: "roof",
+    title: "Is my roof suitable for solar?",
+    content: [
+      "South, east and west facing roofs all work well in northern Germany. We check the orientation, shading, roof condition and structure during the free on-site visit and tell you honestly if solar is not worth it.",
+    ],
+  },
+  {
+    value: "area",
+    title: "Which areas do you cover?",
+    content: [
+      "All of Hamburg and the surrounding area in Schleswig-Holstein, for example Norderstedt, Pinneberg, Ahrensburg and Reinbek. Our team drives out from our base in Hamburg-Neustadt, so we can be on site quickly for service calls.",
+    ],
+  },
+  {
+    value: "duration",
+    title: "How long does installation take?",
+    content: [
+      "Installation on a family home takes one to two days. From signed quote to a running system it is usually six to ten weeks, including grid registration with Stromnetz Hamburg.",
+    ],
+  },
+] as const;
+---
+
+<BaseLayout path="/" schema={[faqPage(faq)]}>
+  <Hero
+    title="Your own solar power, installed by electricians from Hamburg"
+    lede="Brightfield Solar plans, installs and looks after rooftop solar and home batteries for homes and small businesses in Hamburg and Schleswig-Holstein. One fixed price, our own electricians, and a running system in about eight weeks."
+    primary={{ label: "Get a free quote", href: "/contact/" }}
+    secondary={{ label: "See prices", href: "/pricing/" }}
+    reassurance="Free on-site visit, no obligation. We reply within one working day."
+    proof={[
+      { icon: "star", text: "4.9 / 5 from 310 reviews" },
+      { icon: "shield-check", text: "25-year performance guarantee" },
+      { icon: "users-three", text: "No subcontractors" },
+    ]}
+    image={heroImage}
+    imageAlt="Rows of dark solar modules on a red tiled roof in bright afternoon sun"
+  />
+
+  <FeatureGrid
+    id="services"
+    title="Solar, batteries and EV charging from one team"
+    lede="No call centres and no subcontractors. The people who plan your system are the people who install it."
+    items={[
+      {
+        icon: "solar-panel",
+        title: "Rooftop solar",
+        text: "Systems from 4 to 30 kWp for family homes, terraced houses and commercial roofs.",
+        price: "From €9,900 including installation",
+        href: "/solutions/#solar",
+      },
+      {
+        icon: "battery-charging",
+        title: "Home batteries",
+        text: "Store your daytime power for the evening and use up to 80% of the electricity you produce yourself.",
+        price: "With solar from €16,900",
+        href: "/solutions/#battery",
+      },
+      {
+        icon: "charging-station",
+        title: "EV charging",
+        text: "Wallboxes that charge your car with your own solar power first, and with grid power only when needed.",
+        price: "With solar and battery from €21,900",
+        href: "/solutions/#charging",
+      },
+    ]}
+  />
+
+  <Split
+    id="why"
+    title="Fixed prices and electricians you can call by name"
+    text={[
+      "Every quote is itemised and fixed: modules, inverter, scaffolding, permits and grid registration are all included. If we find a surprise on your roof, that's our cost, not yours.",
+      "After installation, your system is monitored around the clock. If output drops, we usually know before you do.",
+    ]}
+    bullets={[
+      "Certified electricians employed by us, not subcontracted",
+      "All paperwork with Stromnetz Hamburg and the Marktstammdatenregister done for you",
+      "Free remote monitoring for the life of the system",
+    ]}
+    image={installersImage}
+    imageAlt="Solar modules on a pitched roof against an orange evening sky"
+    cta={{ label: "Meet the team", href: "/about/" }}
+    tone="muted"
+  />
+
+  <Steps
+    id="process"
+    title="From first call to your own power in four steps"
+    lede="For a family home this usually takes six to ten weeks, most of it waiting for the grid operator."
+    steps={[
+      {
+        title: "Free consultation",
+        text: "Tell us about your home and your energy use. We answer your questions by phone or video call.",
+      },
+      {
+        title: "On-site visit and quote",
+        text: "We check your roof and fuse box and send a fixed, itemised quote within five working days.",
+      },
+      {
+        title: "Installation",
+        text: "Our team installs your system in one to two days and handles every form with the grid operator.",
+      },
+      { title: "Your own power", text: "Your system goes live, and we monitor it for as long as it runs." },
+    ]}
+  />
+
+  <Testimonials
+    id="reviews"
+    title="Reviews from homes and businesses around Hamburg"
+    lede="4.9 out of 5 from 310 reviews on Google and ProvenExpert (as of November 2026)."
+    reviewsUrl={site.maps.url}
+    tone="muted"
+    items={[
+      {
+        quote:
+          "The quote was clear, the price stayed the same, and the team cleaned up better than we would have. Our bill dropped by two thirds.",
+        name: "Miriam K.",
+        detail: "Family home, Hamburg-Volksdorf",
+        source: "Google review, October 2026",
+      },
+      {
+        quote:
+          "We run our bakery ovens on our own power now. Brightfield planned the system around our early-morning load.",
+        name: "Ole B.",
+        detail: "Bakery, Hamburg-Altona",
+        source: "ProvenExpert, September 2026",
+      },
+      {
+        quote:
+          "When an inverter failed after a storm, they called us before we had even noticed. Fixed the next morning.",
+        name: "Daniel and Sophie R.",
+        detail: "Terraced house, Norderstedt",
+        source: "Google review, August 2026",
+      },
+    ]}
+  />
+
+  <Faq items={faq} />
+
+  <CtaBand
+    title="Find out if solar pays off on your roof"
+    text="Book a free consultation. You get an honest assessment and a fixed quote, with no obligation."
+    primary={{ label: "Get a free quote", href: "/contact/" }}
+    secondary={{ label: `Call ${phoneLabel}`, href: phoneHref }}
+  />
+</BaseLayout>

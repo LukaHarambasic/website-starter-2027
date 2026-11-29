@@ -1,0 +1,68 @@
+---
+/** Eyebrow, heading and intro text at the top of a section. */
+import { tidy } from "../../lib/typography.ts";
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lede?: string;
+  /** Heading level. Each page has exactly one h1 (the hero or page header). */
+  level?: 1 | 2 | 3;
+  align?: "start" | "center";
+  /** Becomes the heading id, so the section can point to it. */
+  id?: string;
+}
+
+const { title, eyebrow, lede, level = 2, align = "start", id } = Astro.props;
+const Tag = `h${String(level)}` as "h1" | "h2" | "h3";
+---
+
+<header class:list={["section-heading", `section-heading--${align}`, `section-heading--h${String(level)}`]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag id={id} class="title">
+    {tidy(title)}
+  </Tag>
+  {lede && <p class="lede">{tidy(lede)}</p>}
+</header>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 44rem;
+    margin-block-end: var(--space-7);
+  }
+
+  .section-heading--center {
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  :global(.section--inverse) .eyebrow {
+    color: var(--color-accent);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .section-heading--h1 .title {
+    font-size: var(--text-4xl);
+  }
+
+  .section-heading--h3 .title {
+    font-size: var(--text-2xl);
+  }
+
+  .lede {
+    max-width: var(--measure-lede);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+</style>

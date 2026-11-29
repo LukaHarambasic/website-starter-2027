@@ -1,0 +1,94 @@
+# Brand brief
+
+> The brand's memory. Agents read this before any design or copy work and
+> update it whenever the owner shares something new. The `brand-onboarding`
+> skill fills it in. **This copy describes the demo company, Brightfield
+> Solar; replace it for a real business.**
+
+## Status
+
+- Onboarding: demo (replace with the real business)
+- Website language: English
+- Owner's language for conversations: (detected from their messages)
+
+## The business in one sentence
+
+Brightfield Solar plans, installs and maintains rooftop solar systems and home
+batteries for homeowners and small businesses in Hamburg.
+
+## Story
+
+Jana Petersen and Tom Albers, both master electricians, met while wiring
+solar systems for a company that sold from a call centre and subcontracted
+the work; customers rarely knew who was on their roof. In 2016 they started
+Brightfield with one rule: the people who plan a system install it and stay
+reachable for as long as it runs. Jana: "I wanted customers to know who is on
+their roof, and to be able to call that person a year later." Today 24 people
+work with them, all employed and based in Hamburg.
+
+## Audience
+
+- **Primary:** homeowners in Hamburg and nearby Schleswig-Holstein, 35 to 65,
+  who own a detached or terraced house and want lower, more predictable
+  electricity bills.
+- **Secondary:** owners of small businesses with large roofs and daytime
+  power use (bakeries, workshops, practices).
+- **Their worries:** hidden costs, pushy sales, cowboy installers, paperwork
+  with the grid operator, whether solar pays off in northern Germany.
+- **Their words:** "electricity bill", "own power", "battery", "how long until
+  it pays off", "who do I call if it breaks".
+
+## Positioning
+
+- **Category:** local solar installer.
+- **Different because:** own employed electricians (no subcontractors), fixed
+  itemised prices, all paperwork done, monitoring for life.
+- **Proof we can show:** 1,812 systems since 2016, 4.9/5 from 310 reviews
+  on Google and ProvenExpert (November 2026), 25-year performance guarantee,
+  named team, master electricians registered with the Handwerkskammer.
+- **Honest limits:** no ground-mounted systems, nothing above 30 kWp; we
+  advise against solar when a roof doesn't pay off.
+- **Main action we want visitors to take:** book a free consultation / get a
+  quote. Secondary: call.
+
+## Voice and tone
+
+- **Principle:** authentic and personal before selling. Modest, true,
+  specific. Never oversell.
+
+- **Sounds like:** a calm, competent master electrician explaining things at
+  the kitchen table. Friendly, direct, specific.
+- **We say:** "your roof", "fixed price", "we handle the paperwork", real
+  numbers (kWp, kWh, weeks, euros).
+- **We never say:** "revolutionary", "unlock", "empower", "seamless",
+  "cutting-edge", "easy", "just", vague claims without numbers.
+- **Address:** "you" (informal but respectful). Sentence case headings.
+- **Reading level:** short sentences (under 20 words), everyday words.
+
+## Visual direction
+
+- **Feeling:** warm, trustworthy, grounded. Sunlight on a northern roof.
+- **Colors:** deep field green (primary, trust) and sun amber (accent, used
+  sparingly for highlights and the closing call to action). Warm off-white
+  background. Dark mode uses a deep green-black.
+- **Type:** Archivo for headings (sturdy, technical, a grotesque with roots
+  in engineering signage), Atkinson Hyperlegible Next for text (built for
+  readability).
+- **Shapes:** soft corners (0.75rem), few shadows, generous spacing.
+- **Imagery:** real photos of the team on real Hamburg roofs (the demo uses
+  placeholder illustrations). No stock photos of smiling models.
+- **Icons:** Phosphor, duotone in cards, bold in buttons.
+- **The one bold thing:** the deep green closing band with the sun-amber
+  button, once per page. Everywhere else amber stays out of the way (no amber
+  badges, numbers or borders).
+
+## Facts to keep consistent
+
+See `src/config/site.ts` for name, address, phone, hours and legal details.
+
+## Open questions for the owner
+
+- Real photos: team on a roof, portrait of Jana and Tom, finished systems
+  (the demo uses placeholder artwork).
+- Link to the Google Business Profile for `site.maps.url` and the reviews
+  button.

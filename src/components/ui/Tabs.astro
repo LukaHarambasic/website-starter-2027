@@ -1,0 +1,98 @@
+---
+/**
+ * Tabs (ui-sdk Tabs web component). Pass one named slot per tab, named after
+ * the tab's `value`:
+ *
+ *   <Tabs label="Plans" tabs={[{ value: "home", label: "Homes" }, ...]}>
+ *     <div slot="home">...</div>
+ *   </Tabs>
+ *
+ * Every panel is in the HTML, so all content is crawlable.
+ */
+interface Tab {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  /** Accessible name of the tab list. */
+  label: string;
+  tabs: readonly Tab[];
+  defaultValue?: string;
+}
+
+const { label, tabs, defaultValue = tabs[0]?.value } = Astro.props;
+const panels = await Promise.all(tabs.map(async (tab) => ({ ...tab, html: await Astro.slots.render(tab.value) })));
+---
+
+<ui-tabs class="tabs" default-value={defaultValue}>
+  <ui-tabs-list class="tabs-list" aria-label={label}>
+    {tabs.map((tab) => (
+      <ui-tabs-tab value={tab.value} data-selected={tab.value === defaultValue ? "" : undefined}>
+        <button type="button" class="tabs-tab">
+          {tab.label}
+        </button>
+      </ui-tabs-tab>
+    ))}
+  </ui-tabs-list>
+  {panels.map((panel) => (
+    <ui-tabs-panel value={panel.value} class="tabs-panel" hidden={panel.value === defaultValue ? undefined : true}>
+      <Fragment set:html={panel.html} />
+    </ui-tabs-panel>
+  ))}
+</ui-tabs>
+
+<script>
+  import { loadWhenNear } from "../../lib/load-when-near.ts";
+
+  loadWhenNear("ui-tabs", () => import("@ui-sdk/web/tabs"));
+</script>
+
+<style>
+  .tabs {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    width: fit-content;
+    margin-inline: auto;
+    padding: var(--space-1);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+  }
+
+  .tabs-tab {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tabs-tab:hover {
+    background: var(--color-surface-muted);
+  }
+
+  [data-selected] > .tabs-tab,
+  .tabs-tab[data-selected],
+  .tabs-tab[aria-selected="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .tabs-tab:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
+  }
+
+  .tabs-panel[hidden] {
+    display: none;
+  }
+</style>

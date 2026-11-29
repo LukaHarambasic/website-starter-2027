@@ -1,0 +1,103 @@
+---
+/**
+ * The one layout every page uses. It sets up fonts, theme colors, SEO tags,
+ * the header, the footer and the skip link. Pages only provide content.
+ */
+import { createHash } from "node:crypto";
+
+import { preferencesScript } from "@ui-sdk/core";
+import { Font } from "astro:assets";
+
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import Seo from "../components/seo/Seo.astro";
+import { getPage, type PagePath } from "../config/pages.ts";
+import { site } from "../config/site.ts";
+import { theme } from "../config/theme.ts";
+import { colorScheme } from "../lib/color-scheme.ts";
+import type { SchemaNode } from "../lib/schema.ts";
+import { themeToCss } from "../lib/theme-css.ts";
+import "../styles/global.css";
+
+interface Props {
+  /** Must be listed in src/config/pages.ts; title and description come from there. */
+  path: PagePath;
+  schema?: readonly SchemaNode[];
+  pageType?: string;
+}
+
+const { path, schema, pageType } = Astro.props;
+const page = getPage(path);
+const themeCss = themeToCss();
+const sha256 = (source: string) => `sha256-${createHash("sha256").update(source).digest("base64")}` as const;
+Astro.csp?.insertStyleHash(sha256(themeCss));
+// Applies a saved Light/Dark choice before first paint, so there is no flash.
+const schemeScript = theme.darkMode ? preferencesScript([colorScheme]) : "";
+if (schemeScript) Astro.csp?.insertScriptHash(sha256(schemeScript));
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      title={page.title}
+      description={page.description}
+      path={page.path}
+      noindex={page.noindex}
+      schema={schema}
+      pageType={pageType}
+    />
+    <Font cssVariable="--font-body" preload />
+    <Font cssVariable="--font-heading" preload />
+    <style is:inline set:html={themeCss}></style>
+    {schemeScript && <script is:inline set:html={schemeScript} />}
+    <meta name="theme-color" content={theme.colors.light.bg} media="(prefers-color-scheme: light)" />
+    <meta
+      name="theme-color"
+      content={theme.darkMode ? theme.colors.dark.bg : theme.colors.light.bg}
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="color-scheme" content={theme.darkMode ? "light dark" : "light"} />
+    <meta property="csp-nonce" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header currentPath={page.path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

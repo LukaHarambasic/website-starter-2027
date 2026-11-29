@@ -1,0 +1,100 @@
+---
+/**
+ * Google Map that respects privacy: nothing is loaded from Google until the
+ * visitor clicks "Show map". Before that it shows the address and a link to
+ * Google Maps. Turn it on with `maps.embed` in src/config/site.ts.
+ */
+import { site } from "../../config/site.ts";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+const { contact, maps } = site;
+const query = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
+const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+---
+
+<div class="map" data-map-src={embedUrl}>
+  <div class="map-placeholder">
+    <Icon name="map-trifold" weight="duotone" size="2.5rem" />
+    <p class="map-address">
+      {site.name}
+      <br />
+      {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}
+    </p>
+    <div class="map-actions">
+      <Button type="button" variant="primary" class="map-load">
+        Show map
+      </Button>
+      <Button href={maps.url} variant="secondary" target="_blank" rel="noopener">
+        Open in Google Maps
+      </Button>
+    </div>
+    <p class="map-note">
+      Showing the map loads it from Google, which receives your IP address. See our
+      <a href="/legal/privacy/">privacy policy</a>.
+    </p>
+  </div>
+</div>
+
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>(".map[data-map-src]")) {
+    map.querySelector(".map-load")?.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = map.dataset.mapSrc ?? "";
+      frame.title = "Map showing our location";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      frame.className = "map-frame";
+      map.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>
+
+<style>
+  .map {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+  }
+
+  .map-placeholder {
+    display: grid;
+    gap: var(--space-4);
+    place-content: center;
+    justify-items: center;
+    height: 100%;
+    padding: var(--space-6);
+    text-align: center;
+  }
+
+  .map-placeholder :global(.icon) {
+    color: var(--color-primary);
+  }
+
+  .map-address {
+    font-weight: 600;
+  }
+
+  .map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .map-note {
+    max-width: var(--measure-narrow);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .map :global(.map-frame) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

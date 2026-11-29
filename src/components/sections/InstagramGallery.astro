@@ -1,0 +1,82 @@
+---
+/**
+ * A few hand-picked Instagram posts, served from this site (no Instagram
+ * scripts, no tracking). Edit the posts in src/data/instagram.ts.
+ */
+import { site } from "../../config/site.ts";
+import { instagramPosts } from "../../data/instagram.ts";
+import Button from "../ui/Button.astro";
+import Media from "../ui/Media.astro";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  title?: string;
+  lede?: string;
+  tone?: "default" | "muted";
+}
+
+const handle = new URL(site.social.instagram).pathname.replaceAll("/", "");
+const {
+  title = "Recent work",
+  lede = `Follow @${handle} on Instagram for new projects.`,
+  tone = "default",
+} = Astro.props;
+---
+
+<Section tone={tone} labelledby="instagram-title">
+  <div class="head">
+    <SectionHeading id="instagram-title" title={title} lede={lede} />
+    <Button href={site.social.instagram} variant="secondary" iconStart="instagram-logo" target="_blank" rel="noopener">
+      Follow on Instagram
+    </Button>
+  </div>
+  <ul class="posts">
+    {instagramPosts.map((post) => (
+      <li>
+        <a href={post.url} target="_blank" rel="noopener" class="post">
+          <Media src={post.image} alt={post.alt} ratio="1/1" sizes="(min-width: 64rem) 18rem, 50vw" />
+          <span class="visually-hidden">(opens Instagram in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-6);
+  }
+
+  .head :global(.section-heading) {
+    margin-block-end: 0;
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .post {
+    display: block;
+    border-radius: var(--radius-lg);
+  }
+
+  .post:hover :global(.media) {
+    opacity: 0.9;
+  }
+
+  @container (min-width: 48rem) {
+    .posts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+/** Numbered process ("How it works"). Three to five steps work best. */
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import { tidy } from "../../lib/typography.ts";
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  steps: readonly { title: string; text: string }[];
+  tone?: "default" | "muted";
+}
+
+const { id, eyebrow, title, lede, steps, tone = "default" } = Astro.props;
+---
+
+<Section tone={tone} labelledby={`${id}-title`}>
+  <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} />
+  <ol class="steps">
+    {steps.map((step, index) => (
+      <li class="step">
+        <span class="step-number" aria-hidden="true">
+          {index + 1}
+        </span>
+        <h3>{tidy(step.title)}</h3>
+        <p>{tidy(step.text)}</p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .step-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-block-end: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 40rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @container (min-width: 60rem) {
+    .steps {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+</style>

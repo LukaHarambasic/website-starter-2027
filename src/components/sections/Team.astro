@@ -1,0 +1,64 @@
+---
+/**
+ * Team members. Real portraits make a small business trustworthy: ask the
+ * owner for photos. Without a photo, the card shows name, role and bio only
+ * (never initials or stock faces).
+ */
+import type { ImageMetadata } from "astro";
+
+import Grid from "../ui/Grid.astro";
+import Media from "../ui/Media.astro";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Member {
+  name: string;
+  role: string;
+  bio: string;
+  image?: ImageMetadata;
+}
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  members: readonly Member[];
+  tone?: "default" | "muted";
+}
+
+const { id, eyebrow, title, lede, members, tone = "default" } = Astro.props;
+---
+
+<Section tone={tone} labelledby={`${id}-title`}>
+  <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} />
+  <Grid cols={4} as="ul">
+    {members.map((member) => (
+      <li class="member">
+        {member.image && <Media src={member.image} alt={`Portrait of ${member.name}`} ratio="1/1" sizes="16rem" />}
+        <h3>{member.name}</h3>
+        <p class="role">{member.role}</p>
+        <p>{member.bio}</p>
+      </li>
+    ))}
+  </Grid>
+</Section>
+
+<style>
+  .member {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    color: var(--color-text-muted);
+  }
+
+  h3 {
+    color: var(--color-text);
+    font-size: var(--text-xl);
+  }
+
+  .role {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+</style>
