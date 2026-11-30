@@ -185,8 +185,8 @@ These skills link here instead of citing sources inline.
   clarify reference, plus the design-pages sources above (it took over that
   skill's copy section).
 - **design-critique:** impeccable's critique, audit, polish, bolder,
-  quieter, distill and clarify references, hallmark's pre-emit critique,
-  fresh-context reviews and closing material ask, taste-skill's capped
+  quieter, distill and clarify references, hallmark's fresh-context
+  reviews and closing material ask, taste-skill's capped
   gate rounds; scored against `docs/design-standards.md`.
 - **typesetting:** Chrome Modern Web Guidance (typography, text layout,
   2026), web.dev "Responsive typography" (2025), Vercel Web Interface

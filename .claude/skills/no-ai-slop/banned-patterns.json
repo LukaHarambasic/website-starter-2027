@@ -136,8 +136,8 @@
       "severity": "warning"
     },
     {
-      "pattern": "\\b(?:we(?:['’]re| are)|i(?:['’]m| am)|our (?:team|company|business|prices?|work) (?:is|are)) (?:(?:always|very|completely|totally) )?(?:honest|transparent|genuine|authentic|reliable|dependable|trustworthy|thoughtful|caring|dedicated|committed)\\b|\\b(?:genuinely|truly)\\b|\\bwir sind (?:(?:immer|absolut|völlig) )?(?:ehrlich|transparent|zuverlässig|authentisch|engagiert)\\b",
-      "message": "Virtue word about the business (\"we're honest\", \"genuinely\"). A site that calls itself honest sounds like AI copy; show it with a fact or an admission instead (\"We don't do flat roofs\").",
+      "pattern": "\\b(?:we(?:['’]re| are)|i(?:['’]m| am)|our (?:team|company|business|prices?|work) (?:is|are)) (?:(?:always|very|completely|totally) )?(?:honest|transparent|genuine|authentic|reliable|dependable|trustworthy|thoughtful|caring|dedicated|committed)\\b|\\b(?:genuinely|truly|honestly)\\b|\\b(?:honest|transparent|fair) (?:assessment|advice|answers?|prices?|pricing|quotes?|costs?|opinion|estimates?)\\b|\\bwir sind (?:(?:immer|absolut|völlig) )?(?:ehrlich|transparent|zuverlässig|authentisch|engagiert)\\b|\\b(?:sagen|sage) (?:ihnen|dir|euch) ehrlich\\b|\\behrlich gesagt\\b|\\b(?:ehrliche?[nrs]?|transparente?[nrs]?|faire?[nrs]?) (?:beratung|preise?n?|termine?n?|einschätzung(?:en)?|antworte?n?|angebote?n?|kosten)\\b",
+      "message": "Virtue word about the business (\"we're honest\", \"an honest assessment\", \"transparent prices\", \"ehrliche Beratung\"). A site that calls itself honest sounds like AI copy; show it with a fact or an admission instead (\"The price on the quote is the price you pay\", \"We don't do flat roofs\").",
       "severity": "warning",
       "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (virtue words)"
     },
@@ -180,8 +180,8 @@
       "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (negation runs, budget 1)"
     },
     {
-      "pattern": "\\b(?:since|seit) (?:19|20)\\d{2}\\b(?!,? (?:there|gibt|gilt|ist|sind)\\b)",
-      "message": "\"Since [year]\" repeated on one page. Say it once, where it matters.",
+      "pattern": "\\bsince (?:19|20)\\d{2}\\b(?!,? there\\b)|\\b[\\wäöüß]*(?:betrieb|unternehmen|familienbetrieb) seit (?:19|20)\\d{2}\\b|\\b(?:für sie|für euch) da seit\\b",
+      "message": "\"Since [year]\" used as a claim more than once on a page (\"since 2011\", \"Familienbetrieb seit 1987\"). Say it once, where it matters. Plain German \"seit 1987\" inside a story is not counted.",
       "severity": "warning",
       "max": 1,
       "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-since)"

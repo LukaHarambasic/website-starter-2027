@@ -67,7 +67,8 @@ sound like you?" Write in the website language from `BRAND.md`.
 ### Hero
 
 - **h1:** what and where, or the outcome for the customer and where, about 4
-  to 9 words. Forms that work: category and place ("Bike repair on Ottenser
+  to 12 words (shorter is better only when nothing true is lost; the h1
+  that carries the business's real difference may need the extra words). Forms that work: category and place ("Bike repair on Ottenser
   Hauptstraße"), category, place and year ("Guesthouse on the lake shore
   since 1962"), category and buyer ("Tax advice for craftspeople in Kiel"),
   the outcome ("Make your own electricity from your roof"), or a narrow
@@ -134,8 +135,16 @@ sound like you?" Write in the website language from `BRAND.md`.
   measured you."
 - No testimonials yet is fine: photos and facts carry the page. Never fake
   them (no-ai-slop, "Fake proof").
-- Each fact appears where it does its job, once per page. A `Stats` row
-  never repeats the lede above it, and a founding year is not a stat.
+- **Proof** appears where it does its job, once per page: a number, a
+  rating or a claim is not repeated as padding (a `Stats` row never repeats
+  the lede above it or the hero's proof list, and a founding year is not a
+  stat). Two places may repeat a fact on purpose, because they are read on
+  their own: an **FAQ answer** states the fact again in its first sentence,
+  and the **closing band** repeats the main action. Nowhere else.
+- **Several named people:** name the one person who answers next to the main
+  action (hero reassurance, contact page, closing band); name the others
+  where their own work is (the team, the steps they lead). Don't put every
+  name in every section.
 - The contact page names who replies ("Aylin Demir or one of our energy
   consultants replies within one working day").
 - The same fact uses the same wording on every page and in `BRAND.md`
@@ -162,8 +171,10 @@ register.
 
 - Verb plus the real object: "Book a table", "Get a fixed quote", "Call
   040 123 45 67". Literal even when the voice is playful.
-- The closing band restates the hero's promise with one fact and repeats
-  the main action word for word.
+- The closing band repeats the main action word for word, with a heading
+  that adds something the page hasn't said yet in those words (the next
+  step, the risk reducer, who answers). It doesn't copy the hero's h1 or
+  lede.
 - Generic labels are banned (no-ai-slop, Copy); `npm run check:slop` warns.
 
 ### Microcopy
@@ -193,8 +204,11 @@ sign-off, no pun on the business name, no "Made with love".
 
 ### Search engines and AI assistants (details in the seo-geo skill)
 
-- The first paragraph of the home and About page states in one plain
-  sentence what the business is, what it does, for whom and where.
+- The home page lede states in one plain sentence what the business is,
+  what it does, for whom and where. On the About page the h1 and lede
+  together do the same job, told from the people's side ("Two master
+  electricians who wanted to stay reachable after the install"), never as
+  a copy of the home lede.
 - The same business name, address and phone everywhere (from `site.ts`).
 - FAQ answers start with a direct, factual sentence.
 - Critical facts (prices, service area, hours, credentials) are in text,
@@ -225,7 +239,9 @@ Run these tests on every page before anyone sees it:
    and the over-correction table. Then `npm run build && npm run check:slop`.
 5. **Fresh reader** (when you can start a subagent): give a reviewer with no
    conversation history the page text and `BRAND.md` and ask which three
-   sentences could be on any competitor's site. Never iterate to "beat a
+   sentences could be on any competitor's site. Tell it that what
+   `BRAND.md` lists under "Material on hand: absent" is known and is not a
+   finding. Never iterate to "beat a
    detector"; fix what a person would notice.
 
 ## 5. Showing it to the owner

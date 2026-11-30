@@ -218,7 +218,8 @@ a per-page budget (`max` in `banned-patterns.json`).
 - **The stat strip**: three or four numbers over one-word labels under the
   hero. Each number goes into the sentence it proves.
 - **Repeats of the same line**: "since 2011", "reply within one working
-  day" on every section. Once, where it does its job, worded the same.
+  day" on every section. Once, where it does its job, worded the same. (An
+  FAQ answer may restate a fact; the write-copy skill says when.)
 - **Footer sign-offs and puns on the name**: "Baked with love in Leipzig",
   a brand called Kiln that "fires" every section. The footer is facts.
 - **Perfect evenness**: every card the same length, every paragraph the
@@ -289,7 +290,9 @@ Run this before you show the owner anything. Each "yes" is one point.
    reviewer with no conversation history the screenshots at 390 px and
    1440 px, `BRAND.md` and `docs/design-standards.md`, and ask for the
    three weakest points. A reviewer that has read your conversation shares
-   your optimism. Fix what it finds that holds up; don't argue it away.
+   your optimism. Use the brief in the design-critique skill (it tells the
+   reviewer that missing material listed in `BRAND.md` is not a finding).
+   Fix what it finds that holds up; don't argue it away.
    <!-- Source: impeccable reference/critique.md (isolated reviewer) and hallmark references/gates.md § 6 (fresh-context finish review). -->
 
 ## Explaining changes to the owner

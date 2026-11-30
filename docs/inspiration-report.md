@@ -176,9 +176,9 @@ cut down to what a static small-business site needs:
   "three tests a line", across the counter, fresh reader). It took over the
   copy section of design-pages, which now only points to it.
 - **design-critique** (new skill, mostly impeccable and hallmark): checks
-  before eyes, a one-sentence specificity verdict, six axes scored 1 to 5,
-  the 12 criteria, four visitor walk-throughs, P0 to P3 findings, a
-  fresh-eyes reviewer brief with a first-word verdict, a before-and-after
+  before eyes, a one-sentence specificity verdict, the 12 criteria as the
+  only score, P0 to P3 findings, one fresh-eyes reviewer brief with a
+  first-word verdict, a before-and-after
   question ("what did the old page do better?"), then one refine move at a
   time (polish, quieter, bolder, distill, clarify, back to brand) chosen
   from the owner's own words, capped fix rounds and the closing material
@@ -210,3 +210,38 @@ Changes to existing files:
   the Playwright suite, not in `check-slop`.
 - **`BRAND.md` demo:** add the "Material on hand" section to the Brightfield
   demo once the current uncommitted demo edits are settled.
+
+## 6. After the first test run (2026-11-30)
+
+Two sessions applied the new skills to both demos (branches
+`claude/demo-brightfield-skills-b46886` and
+`claude/demo-holtkamp-skills-58bd5b`, write-ups in `docs/before-after/`
+there). The gains were small: the screenshots barely changed, because only
+words could change, both demos had been reviewed the day before, and the
+remaining gaps need real material. The runs also exposed rules that fought
+each other. Fixed on `main`:
+
+- "Each fact once per page" now names its two exceptions: FAQ answers
+  restate a fact (they are read on their own) and the closing band repeats
+  the main action. The closing band no longer has to restate the hero's
+  promise, and the About page no longer has to repeat the home lede.
+- h1 length "about 4 to 12 words" instead of 4 to 9.
+- `Stats` only on pages whose hero has no proof list.
+- Missing material listed as absent in `BRAND.md` is not a finding, for the
+  fresh reviewer too.
+- The virtue-word rule now catches "honestly", "an honest assessment",
+  "transparent prices", "sagen Ihnen ehrlich", "ehrliche Termine", and the
+  check also scans meta descriptions. The "since [year]" budget no longer
+  counts ordinary German "seit 1987" in a story. The page `<title>` is
+  checked on its own, without budgets (fix taken from the Holtkamp run).
+- design-theme: lighten dark-mode `primary` only to about 5 to 7:1 (it
+  turned mint and salmon), and check fonts for slashed zeros.
+- design-critique is lighter: the six-axis score and the four persona
+  walk-throughs are gone (two quick walk-throughs remain inside the 12
+  criteria), one fresh review per critique, findings in the chat, and a
+  rule that the review stays smaller than the change.
+
+Still open: boxed testimonials that nobody can click (component), a
+dedicated reviews link instead of the map URL, the "Most chosen" pricing
+label (fixed on the Brightfield branch), and letting a critique change
+structure rather than only words.

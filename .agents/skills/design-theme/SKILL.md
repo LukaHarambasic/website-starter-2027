@@ -85,6 +85,10 @@ Add two lines to the plan:
 - Compose it, don't invert it: choose a dark background deliberately from the
   brand hue (not an unexamined #111), lighter surfaces express elevation,
   primary becomes a lighter tint of the brand color, accent may stay.
+- Lighten `primary` only as far as contrast needs: about 5 to 7:1 against
+  the dark background, keeping its saturation. Pushed to 10:1 it turns
+  pastel (deep green becomes mint, brick becomes salmon) and the business
+  is no longer recognisable (design standard C11).
 - The inverse band stays a deep brand color in both modes.
 - `theme.darkMode = false` only if the brand really must be light-only.
   Visitors get System / Light / Dark via the footer switch.
@@ -127,7 +131,11 @@ npm install @fontsource-variable/<name> @fontsource/<name>
 2. Check the files exist: `ls node_modules/@fontsource-variable/<name>/files/*latin-wght-normal.woff2`
    and `ls node_modules/@fontsource/<name>/files/*latin-{400,700}-normal.woff`.
 3. `npm uninstall` the old font packages.
-4. Polish, Czech, Turkish, Vietnamese and similar languages need letters
+4. Look at the digits: some faces draw a slashed or dotted zero by default
+   (Atkinson Hyperlegible Next does). In prices that reads as "Ø", which
+   German readers know as "average". Prefer a face with a plain zero, or
+   check that `font-variant-numeric` can switch it off.
+5. Polish, Czech, Turkish, Vietnamese and similar languages need letters
    outside the `latin` subset: then also load the `latin-ext` file (add a
    second `src` entry in `astro.config.ts`).
 

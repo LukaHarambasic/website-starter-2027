@@ -1,11 +1,11 @@
 ---
 name: design-critique
-description: Reviews a finished page or the whole site like a design director (score, ranked findings, fresh-eyes reviewer, before and after) and then refines it with one named move at a time - polish, quieter, bolder, distill, clarify or back to brand. Use before showing a finished page or site to the owner, after onboarding or a redesign, when asked for a design review or audit, and whenever the owner says the site looks boring, generic, busy, cluttered, confusing, unfinished or "not like us".
+description: Reviews a finished page or the whole site like a design director (the 12 criteria, ranked findings, one fresh-eyes reviewer, before and after) and then refines it with one named move at a time - polish, quieter, bolder, distill, clarify or back to brand. Use before showing a finished page or site to the owner, after onboarding or a redesign, when asked for a design review or audit, and whenever the owner says the site looks boring, generic, busy, cluttered, confusing, unfinished or "not like us".
 ---
 
 # Design critique and refinement
 
-<!-- Merged from: impeccable (github.com/pbakaus/impeccable, Apache-2.0) skill/reference/critique.md, critique-rubric.md (P0-P3, personas, design-specificity verdict), polish.md, bolder.md, quieter.md, distill.md, clarify.md; hallmark (github.com/nutlope/hallmark, MIT) references/gates.md § 3 pre-emit critique and § 6 reviews, review-finish.md (verdict first word, ranked findings, "what did the old page do better?"), SKILL.md Step 7 material ask; taste-skill (github.com/Leonxlnx/taste-skill, MIT) references/gate.md (checks before eyes, capped fix rounds, no self-declared pass). Adapted to this template: standard patterns, tokens, the 12 criteria in docs/design-standards.md, and an owner who is not a designer. -->
+<!-- Merged from: impeccable (github.com/pbakaus/impeccable, Apache-2.0) skill/reference/critique.md, critique-rubric.md (P0-P3, design-specificity verdict), polish.md, bolder.md, quieter.md, distill.md, clarify.md; hallmark (github.com/nutlope/hallmark, MIT) references/gates.md § 6 reviews, review-finish.md (verdict first word, ranked findings, "what did the old page do better?"), SKILL.md Step 7 material ask; taste-skill (github.com/Leonxlnx/taste-skill, MIT) references/gate.md (checks before eyes, capped fix rounds, no self-declared pass). Adapted to this template: standard patterns, tokens, the 12 criteria in docs/design-standards.md, and an owner who is not a designer. -->
 
 Two halves: **critique** (find what is wrong, ranked, with evidence) and
 **refine** (fix it with one named move, without redesigning what works).
@@ -35,76 +35,62 @@ unchanged**, with only the name swapped? Answer in one sentence and name the
 most generic element. A page can pass every check and still fail here; that
 is the most important finding there is.
 
-### Score six axes, 1 to 5
+### The 12 criteria: the only score
 
-| Axis            | 3 means                              | 5 means                                         |
-| --------------- | ------------------------------------ | ----------------------------------------------- |
-| **Purpose**     | the first screen says what and where | what, where and the next step in five seconds   |
-| **Hierarchy**   | needs a second look                  | survives the squint test                        |
-| **Execution**   | two or three loose details           | would pass the 12 criteria first time           |
-| **Specificity** | fits the trade                       | could belong to no other business               |
-| **Restraint**   | one decoration too many              | one bold thing, everything else calm            |
-| **Proof**       | claims with a few facts              | every claim carries a fact, photo or real quote |
-
-Anything under 3 is fixed before the owner sees the page. Name the weakest
-axis and the fix you will make. Never invent a weakness to fill the field,
-and never round up: a fabricated pass is itself slop.
-
-### The 12 criteria
-
-Score each criterion of `docs/design-standards.md` pass, partial or fail per
-page, at 390 and 1440 px, light and dark, with its test.
-
-### Walk it as four visitors
-
-For each, follow the main action and name exactly what broke for them (not a
-description of the person):
-
-- **In a hurry on a phone:** one thumb, bad signal, wants to call or book.
-- **The doubter:** compares three businesses; looks for prices, proof, who
-  they will deal with.
-- **The older visitor:** larger text setting, weaker eyesight, distrusts
-  anything that looks like an ad.
-- **The returning customer:** knows the business, needs hours, address or
-  the phone number fast.
-
-Add one visitor from `BRAND.md` ("Audience") when it describes someone the
-four above miss.
+Score each criterion of `docs/design-standards.md` pass, partial or fail,
+per page you changed (and the home page), at 390 and 1440 px, light and
+dark, using its test. No other scoring: points and totals on top of this
+mostly measure the grader's mood. While checking, follow the main action
+once on a phone with one thumb (wants to call or book now) and once as a
+doubter comparing three businesses (looks for prices, proof, who answers);
+note exactly what broke for them.
 
 ### Rank the findings
 
-| Priority | Meaning                                                         |
-| -------- | --------------------------------------------------------------- |
-| **P0**   | Blocks the main action or states something untrue. Fix now.     |
-| **P1**   | Costs trust or makes people call to ask. Fix before showing.    |
-| **P2**   | Noticeable, with a workaround. Fix in this pass if time allows. |
-| **P3**   | Polish. Note it.                                                |
+| Priority | Meaning                                                      |
+| -------- | ------------------------------------------------------------ |
+| **P0**   | Blocks the main action or states something untrue. Fix now.  |
+| **P1**   | Costs trust or makes people call to ask. Fix before showing. |
+| **P2**   | Noticeable, with a workaround. Fix if it's quick.            |
+| **P3**   | Polish. Note it.                                             |
 
 Unsure between two? Would a visitor phone to ask about it? Then it is at
 least P1. A screen with nothing worth looking at (a heading adrift, an empty
 half, a placeholder where the work should be) outranks any detail.
 
-Write findings in the format of `docs/design-review.md`: title with
-priority and criterion, what you saw, why it matters for visitors, the fix.
+**Missing material is not a finding.** What `BRAND.md` lists under "Material
+on hand: absent" (photos, reviews, a price list) goes into the material ask
+at the end, never into the findings, and never gets filled with something
+invented or a placeholder grid.
 
-### Fresh eyes
+### One fresh review
 
 When your tools can start a subagent, hand the review to one that has **no
-conversation history**: a reviewer that read your transcript shares your
-optimism. Give it only the screenshots, the built HTML of the page,
-`BRAND.md` and `docs/design-standards.md`, and this brief:
+conversation history**, once per critique: a reviewer that read your
+transcript shares your optimism. Give it only the screenshots, the built
+HTML of the page, `BRAND.md` and `docs/design-standards.md`, and this brief:
 
 > You did not build this page and will not be told why anything is the way
 > it is. Read the page, not the intent. First word: `ship` (nothing owed),
 > `fix` (findings follow) or `rebuild` (the first screen fails the business
 > wholesale). Then at most eight findings, ranked by cost to the visitor,
 > one line each: the criterion or plain defect, where, what you would do.
-> A direction you would not have chosen is not a finding. Name any heading
-> that would pass unchanged on a competitor's site. Close with one line
-> naming what must not be lost while fixing. Do not fix anything.
+> A direction you would not have chosen is not a finding, and neither is
+> material that `BRAND.md` lists as absent. Name any heading that would pass
+> unchanged on a competitor's site. Close with one line naming what must not
+> be lost while fixing. Do not fix anything.
 
 Act on its first word. Confirm or dismiss each finding with a reason; don't
-argue a real one away.
+argue a real one away. Don't run a second reviewer to grade your fixes:
+check them yourself against the criteria.
+
+### Keep the paperwork small
+
+The site is the product, not the review. Findings go in the chat (or in
+`docs/design-review.md` only when the maintainer asks for a written review),
+one line each: priority, criterion, where, the fix. Spend the effort on the
+pages; a review longer than the change it led to is a sign of the wrong
+balance.
 
 ### Before and after
 

@@ -38,7 +38,8 @@ Score each criterion **pass**, **partial** or **fail** per page, at 390 px and
   job; a stat row does not repeat the sentence above it (CXL credibility
   checklist; NN/g "About us" 2019).
 - **Test:** the swap test (put a competitor's name in). Any proof line that
-  survives is generic. Any number that appears twice on a page is padding.
+  survives is generic. Any number that appears twice on a page is padding,
+  except in an FAQ answer, which is read on its own (write-copy skill).
 
 ## 4. Images carry information
 

@@ -75,7 +75,9 @@ subscribing; end on what the visitor came to do.
    within one working day."); 2 to 3 short proof points that don't repeat
    the lede (a rating with its count, a count of jobs, a guarantee); a real
    photo of the work, place or people.
-2. `Stats` (only with real numbers that matter to customers) or a short
+2. `Stats` only on a page whose hero has no proof list, or with figures the
+   hero doesn't show (otherwise skip it: the same number twice is padding),
+   and only with real numbers that matter to customers; or a short
    proof strip.
 3. `FeatureGrid`: services/products, each card linking to its detail.
 4. `Split`: why choose you, with a real photo; the owner's story in one

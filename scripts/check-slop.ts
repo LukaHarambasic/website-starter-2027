@@ -112,7 +112,24 @@ for (const file of walk("dist", [".html"])) {
   const html = readFileSync(file, "utf8");
   const where = `/${relative("dist", file)}`;
   scan(html, where, rules.html);
+  // The <title> is checked on its own and without the per-page budgets: it
+  // usually repeats the h1 by design, and visitors don't read it on the page.
+  const title = /<title[^>]*>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? "";
+  scan(
+    title,
+    where,
+    rules.copy?.filter((rule) => rule.max === undefined),
+  );
+  // The meta description is what search engines and AI assistants quote, so
+  // it gets the same copy rules (again without the per-page budgets).
+  const description = /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i.exec(html)?.[1] ?? "";
+  scan(
+    description,
+    where,
+    rules.copy?.filter((rule) => rule.max === undefined),
+  );
   const text = html
+    .replace(/<head[\s\S]*?<\/head>/, " ")
     .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]+>/g, "\n")
     .replace(/&nbsp;/g, " ")
