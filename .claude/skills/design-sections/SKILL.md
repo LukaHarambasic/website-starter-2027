@@ -25,7 +25,9 @@ no sideways scrolling, no scroll effects, no parallax, no hover lifts.
 ## 1. Material first
 
 Read `BRAND.md`: "Material on hand" (real facts, pictures, absent), the
-visitor's job (design-pages table), "Visual direction" and the voice. Then
+visitor's job (design-pages table), "Vibe" (identity sentence, "it is not",
+principles: let them decide the hero posture, the pace and what a section
+may leave out), "Visual direction" and the voice. Then
 list what this business can actually _show_: its photos (what each one
 really shows), its numbers, its price list, its menu or timetable, its
 reviews, its people, its place. Sections are built around this list, never

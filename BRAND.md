@@ -65,6 +65,26 @@ work with them, all employed and based in Hamburg.
 - **Address:** "you" (informal but respectful). Sentence case headings.
 - **Reading level:** short sentences (under 20 words), everyday words.
 
+## Vibe
+
+- **It is:** a calm master electrician explaining things at your kitchen
+  table, with the quote on a printed sheet in front of you.
+- **It is not:** a showroom, a sales call or a glossy energy brand.
+- **References:**
+  - Stiftung Warentest reports. Take: itemised plain facts and an honest
+    verdict, including "not worth it". Leave: the dryness.
+  - Hamburg harbour signage. Take: big, plain, sturdy lettering that is
+    readable from far away. Leave: the nostalgia.
+  - A family doctor's practice (outside the trade). Take: a named person who
+    explains and does not hurry you. Leave: the clinical white.
+- **Principles:** facts before flourish; photos of people on real roofs, not
+  of panels; the page never raises its voice.
+- **Tests:** logo-covered test (cover logo and name on the first screen: still
+  recognisably a local, person-run solar installer?); identity test (nothing
+  on the page belongs to "It is not").
+- **The owner's words:** (demo: none; for a real business, quote the owner's
+  reaction to the three directions here.)
+
 ## Visual direction
 
 - **Feeling:** warm, trustworthy, grounded. Sunlight on a northern roof.

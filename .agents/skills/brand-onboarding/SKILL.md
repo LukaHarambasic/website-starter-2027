@@ -63,11 +63,15 @@ Use a multiple-choice tool when available. Always offer a default.
    the sentences. Also ask: "you"
    formal or informal (for languages with that distinction)? Any words to
    avoid?
-7. **Look and feel:** 3 adjectives for how the site should feel. Existing
-   brand colors (hex codes, or "the green of our van", or a photo)? Colors to
-   avoid? Websites they like? If they have nothing, propose 2 to 3 palette
-   directions in words grounded in their industry (see design-theme skill)
-   and let them choose.
+7. **Look and feel (the vibe brief):** follow [vibe-brief.md](vibe-brief.md).
+   Ask for their references (places, websites they like and dislike, their
+   own shop front, van or flyer), then offer **three directions** that differ
+   in identity, each with an identity sentence, what it is not, three real
+   references (one from outside the trade; what to take, what to leave), a
+   material sketch and a sample headline. They pick or mix. Also ask:
+   existing brand colors (hex codes, or "the green of our van", or a photo)?
+   Colors to avoid? Never settle for "clean and modern": ask "what is it like
+   to walk into your place?" and keep their words.
 8. **Logo:** do they have one (ask for SVG, otherwise the best PNG)? If not,
    or if it is low quality, offer the logo-design skill.
 9. **Photos (push for real ones):** ask what photos they already have of
@@ -108,6 +112,10 @@ voices convince more and keep trust.
 1. Rewrite `BRAND.md` completely for the real business, using the same
    headings, and add a "Story" section with the owner's story in a few
    sentences. Set "Onboarding: done" and record their conversation language.
+   Add a **"Vibe"** section before "Visual direction" (format in
+   [vibe-brief.md](vibe-brief.md)): the identity sentence, what it is not,
+   references with take and leave, principles and the two tests. Every later
+   design step is measured against it.
    List anything unknown under "Open questions for the owner".
    Add a **"Material on hand"** section with three lines: _real_ (facts,
    numbers, reviews, certificates the owner confirmed), _pictures_ (which
