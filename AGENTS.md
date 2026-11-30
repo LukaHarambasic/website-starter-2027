@@ -187,8 +187,9 @@ tests/                      Playwright end-to-end and accessibility tests
     `TODO:` visible on a page fails `check:slop`).
 11. **Write in the website's language everywhere:** page slugs
     (`/leistungen/`), `pages.ts` titles and nav labels, `site.primaryCta`,
-    alt text. Interface texts come from `src/config/ui-text.ts`; never
-    hard-code a visible English string in a component.
+    alt text. Shared interface texts come from `src/config/ui-text.ts`;
+    labels that belong to this site come from its pages or `src/data/`.
+    Never hard-code a visible English string in a shared component.
 
 ### Commands
 

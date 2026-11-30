@@ -108,11 +108,22 @@ the green a touch darker so the text on buttons is readable for everyone").
 - **Avoid default AI faces** for an own-brand site, and never use
   Bricolage Grotesque: the banned and reflex fonts are listed in no-ai-slop
   (Type).
-- Good starting points by feeling (all on Fontsource, verify availability):
-  - sturdy, crafted, trades: Archivo, Schibsted Grotesk, Hanken Grotesk
-  - calm, professional: Source Serif 4 + Source Sans 3, Literata, Public Sans
-  - friendly, modern: Figtree, Onest, Plus Jakarta Sans
-  - readable body text for any brand: Atkinson Hyperlegible Next, Source Sans 3
+- **Find the face in the business's own lettering**, not in a list: its
+  shop sign, van, stamps, price boards, the labels and plates of its trade,
+  the street signs of its town. Describe that lettering in a few words
+  ("narrow engraved capitals on enamel", "round hand-painted signwriting"),
+  then search Fontsource for a face with that character. Write the
+  lettering and the reason in `BRAND.md`.
+- **Fonts converge too.** Two sites built from this template in one day both
+  picked Sofia Sans Condensed with Sofia Sans, and the template's own
+  default is Archivo with Atkinson Hyperlegible Next. Don't keep the
+  default, and don't reach for a face just because it is condensed or
+  "sturdy": that is the trades' rut. `npm run check:slop` warns about these.
+- Categories to explore (examples, not picks): grotesques with a technical
+  or signage feel, humanist sans for warm readable text, slab serifs for
+  workshops and stamps, book serifs for calm or traditional trades. For
+  body text, readability comes first (large x-height, open shapes, a plain
+  zero for prices).
 - Only variable fonts for the site (`@fontsource-variable/<name>`), latin
   subset, only the axes you use. **Never** link Google Fonts or any CDN.
 

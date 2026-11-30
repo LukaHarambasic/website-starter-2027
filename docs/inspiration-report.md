@@ -263,3 +263,37 @@ it. The demo's sections are marked `@demo-section`; `npm run check:launch`
 lists them until a new site has replaced them. design-pages no longer
 prescribes a home-page order, and design-critique gained a "rebuild
 sections" move.
+
+## 8. Two fresh demos with their own sections (2026-11-30)
+
+Two sessions built demos from scratch under the new approach, without
+reading the existing demos: Ollerenshaw Solar (Nottingham, English; branch
+`claude/demo-fresh-solar-3e62e7`, rebuilt from an old-sections baseline)
+and Brüning Backstein (a Maurer for old brick houses in Bremen, German;
+branch `claude/demo-fresh-maurer-623438`). Both now look like their own
+business: a price list as the solar hero and a meter-record table as its
+signature; a big-type statement hero, a "Dringend oder Optik?" damage table
+and a dated job log for the Maurer. Both runs passed `npm run verify`.
+
+Shared fixes brought to `main` from both branches: form labels in the HTML
+before the script loads (accessibility), checkbox groups and photo uploads
+in `FormField` and `ContactForm` (address, postcode, custom button text),
+`Section` `rule`, a `--text-display` size for one type moment, an address
+helper for countries that write the postcode last, a footer without an
+empty social row, `hyphens: manual` on section ledes, a self-contained
+`LegalPage`, a neutral `Columns` block, corrected `check:launch` markers,
+and two test fixes.
+
+Skill learnings applied: fonts converge across sites too (both chose Sofia
+Sans), so design-theme now finds the face in the business's own lettering
+and the slop check warns on the converging picks; examples in the skills no
+longer point at the solar demo; the closing band is fine when it does the
+job; Statement and Index heroes keep the action above the fold on phones;
+variety is also checked across a site's pages; reviews never link to a map;
+site-specific labels live with the site, not in `ui-text.ts`; UK company
+details and fresh legal pages are covered; the "since [year]" budget skips
+"with us since 2021".
+
+Still open: one token serves links and button fills, so a deep brand color
+can't be a button on a dark band (a "button on dark" token would fix it);
+`site.legal` is shaped for German law.

@@ -11,6 +11,7 @@
 import { paths } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
 import { ui } from "../../config/ui-text.ts";
+import { addressOneLine, townLine } from "../../lib/address.ts";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
@@ -20,7 +21,7 @@ interface Props {
 
 const { details = true } = Astro.props;
 const { contact, maps } = site;
-const query = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
+const query = addressOneLine;
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 ---
 
@@ -31,7 +32,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(query)}&out
       <p class="map-address">
         {site.name}
         <br />
-        {contact.address.street}, {`${contact.address.postalCode} ${contact.address.city}`}
+        {contact.address.street}, {townLine}
       </p>
     )}
     <div class="map-actions">

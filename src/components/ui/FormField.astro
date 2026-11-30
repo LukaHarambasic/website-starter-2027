@@ -12,18 +12,22 @@ interface Props {
   label: string;
   name: string;
   /** "radio" for 2 to 5 choices (easier than a dropdown), "select" for longer lists. */
-  type?: "text" | "email" | "tel" | "url" | "number" | "textarea" | "select" | "radio";
+  type?: "text" | "email" | "tel" | "url" | "number" | "textarea" | "select" | "radio" | "checkbox" | "file";
   required?: boolean;
   autocomplete?: HTMLAttributes<"input">["autocomplete"];
   description?: string;
   placeholder?: string;
-  /** Options for `type="select"` and `type="radio"`. */
+  /** Options for `type="select"`, `type="radio"` and `type="checkbox"` (pick any). */
   options?: readonly { value: string; label: string }[];
   /** Shown when a required field is empty after a submit attempt. */
   missingMessage?: string;
   /** Shown when the value has the wrong format (e.g. an invalid email). */
   invalidMessage?: string;
   rows?: number;
+  /** For `type="file"`: accepted file types, e.g. "image/*". One file per field (Netlify Forms). */
+  accept?: string;
+  /** Hide "(optional)" when the surrounding group already says it. */
+  hideOptional?: boolean;
 }
 
 const {
@@ -38,10 +42,37 @@ const {
   missingMessage = ui.fieldMissing(label),
   invalidMessage = ui.fieldInvalid(label),
   rows = 5,
+  accept,
+  hideOptional = false,
 } = Astro.props;
+const fileId = `field-${name}`;
+// Linked in the HTML itself, so the field has its name before (or without) the
+// ui-sdk script; forms low on a long page load that script late.
+const labelId = `field-${name}-label`;
 ---
 
-{type === "radio" ? (
+{type === "file" ? (
+  <div class="field">
+    <label class="field-label" for={fileId}>
+      {label}
+      {!required && !hideOptional && <span class="field-optional"> {ui.optional}</span>}
+    </label>
+    <input
+      class="field-control field-file"
+      id={fileId}
+      type="file"
+      name={name}
+      accept={accept}
+      required={required}
+      aria-describedby={description ? `${fileId}-description` : undefined}
+    />
+    {description && (
+      <p class="field-description" id={`${fileId}-description`}>
+        {description}
+      </p>
+    )}
+  </div>
+) : type === "radio" || type === "checkbox" ? (
   <fieldset class="field field-choices">
     <legend class="field-label">
       {label}
@@ -50,23 +81,35 @@ const {
     {description && <p class="field-description">{description}</p>}
     {options.map((option) => (
       <label class="choice">
-        <input type="radio" name={name} value={option.value} required={required} />
+        <input
+          type={type}
+          name={type === "checkbox" ? `${name}[]` : name}
+          value={option.value}
+          required={type === "radio" && required}
+        />
         <span>{option.label}</span>
       </label>
     ))}
   </fieldset>
 ) : (
   <ui-field name={name} class="field">
-    <ui-field-label class="field-label">
+    <ui-field-label class="field-label" id={labelId}>
       {label}
       {!required && <span class="field-optional"> {ui.optional}</span>}
     </ui-field-label>
     {type === "textarea" ? (
       <ui-textarea>
-        <textarea class="field-control" name={name} required={required} rows={rows} placeholder={placeholder} />
+        <textarea
+          class="field-control"
+          name={name}
+          required={required}
+          rows={rows}
+          placeholder={placeholder}
+          aria-labelledby={labelId}
+        />
       </ui-textarea>
     ) : type === "select" ? (
-      <select class="field-control" name={name} required={required}>
+      <select class="field-control" name={name} required={required} aria-labelledby={labelId}>
         {options.map((option) => (
           <option value={option.value}>{option.label}</option>
         ))}
@@ -82,6 +125,7 @@ const {
           placeholder={placeholder}
           spellcheck={type === "email" || type === "url" ? "false" : undefined}
           inputmode={type === "tel" ? "tel" : undefined}
+          aria-labelledby={labelId}
         />
       </ui-input>
     )}
@@ -152,6 +196,23 @@ const {
     background: var(--color-surface);
     color: var(--color-text);
     font-size: max(1rem, 1em);
+  }
+
+  .field-file {
+    padding-block: var(--space-2);
+    cursor: pointer;
+  }
+
+  .field-file::file-selector-button {
+    min-height: 2rem;
+    margin-inline-end: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
   }
 
   textarea.field-control {

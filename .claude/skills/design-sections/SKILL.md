@@ -57,10 +57,11 @@ on most lines, change at least three decisions before building:
 5. Numbered steps "how it works".
 6. Three boxed testimonials.
 7. FAQ accordion.
-8. A colored closing band with two buttons.
+8. A colored closing band with two buttons and a restated slogan.
 
 Each item alone can be right. All of them, in this order, is the
-template look. **Mirror test:** would the same trade in the next town get
+template look. A colored band at the end is fine when it does the job (the
+request, the phone, today's hours) and is the site's one bold thing. **Mirror test:** would the same trade in the next town get
 this exact plan from you? If yes, change one decision and say which.
 
 ## 3. Hero postures
@@ -69,18 +70,19 @@ Pick by the job and by the strongest material, not by habit. Text beside a
 photo is the most generated hero there is: take it only when that photo is
 the strongest thing the business has.
 
-| Posture       | What it is                                                                                   | Fits                                                        |
-| ------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **Split**     | Text and one photo side by side (vary the ratio: 5/7, 7/5, 6/6; photo left or right)         | A strong photo of the work or the people                    |
-| **Poster**    | One full-width photo, the h1 and action below it (or on a calm part over a solid scrim)      | A place, a shop front, a striking finished job              |
-| **Statement** | A large h1 and one sentence across the width, no photo on the first screen; a fact set big   | No strong photo yet; a service whose difference is a fact   |
-| **Counter**   | The action is the visual: today's hours and address, the next free times, a short quote form | Visit and book jobs; trades that get called                 |
-| **Index**     | The list is the hero: the menu, the price list, the services with prices, set as the lead    | Cafés, bakeries, salons, practices with a public price list |
-| **Banner**    | A short hero (about half a screen) so the first real section shows above the fold            | Inner pages; sites whose content is the point               |
+| Posture       | What it is                                                                                                                                       | Fits                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| **Split**     | Text and one photo side by side (vary the ratio: 5/7, 7/5, 6/6; photo left or right)                                                             | A strong photo of the work or the people                    |
+| **Poster**    | One full-width photo, the h1 and action below it (or on a calm part over a solid scrim)                                                          | A place, a shop front, a striking finished job              |
+| **Statement** | A large h1 and one sentence across the width, no photo on the first screen; a fact set big (keep the main action above the fold at 390 px)       | No strong photo yet; a service whose difference is a fact   |
+| **Counter**   | The action is the visual: today's hours and address, the next free times, a short quote form                                                     | Visit and book jobs; trades that get called                 |
+| **Index**     | The list is the hero: the menu, the price list, the services with prices, set as the lead (on phones: h1 and action first, the list right after) | Cafés, bakeries, salons, practices with a public price list |
+| **Banner**    | A short hero (about half a screen) so the first real section shows above the fold; keep the main action or tap-to-call in it on phones           | Inner pages; sites whose content is the point               |
 
 Every hero: an h1 that says what and where (write-copy), one primary
 action, a tap-to-call link on phones, and the first big image with
-`priority`. One sentence of lede, not a paragraph.
+`priority`. A short lede: one or two sentences, about 30 words at most
+(write-copy).
 
 ## 4. Compositions
 
@@ -88,28 +90,28 @@ A section is one piece of the business's content shown at its best: the
 price list, the room, the team, the finished job, the hours. Decide the
 content, then the composition that shows it best.
 
-| Composition   | Shape                                                                                             | Good for                                        |
-| ------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Split**     | Text beside one visual; vary the ratio and side                                                   | A story, one service told properly              |
-| **Showcase**  | Heading, then one photo across the full width, at most two smaller photos below (not three equal) | A finished job, the room, the shop              |
-| **Pair**      | Two photos of the same ratio side by side, tops level, heading above                              | Before and after, inside and outside            |
-| **Trio**      | Three photos in three sizes of one subject family (the room, its table, a cup)                    | A place, a craft in detail                      |
-| **Strip**     | Four or more small photos in one row, each with its fact as a caption                             | Recent jobs, products, dishes                   |
-| **Grid**      | Two to four items across, each with its own photo, a big figure or a title that carries it        | Services that link, plans, rooms                |
-| **Rows**      | Full-width rows parted by hairlines: title on the left, line, price or figure on the right        | Price lists, FAQ, services, a timeline          |
-| **Table**     | A real table, tabular numbers, the naming column a step heavier                                   | Prices with options, opening hours, specs       |
-| **Index**     | A dense list of the business's own items with facts in columns (year, place, size)                | Projects, menus, a reference list               |
-| **Schedule**  | Times against days, today marked                                                                  | Hours, classes, market days                     |
-| **Steps**     | A real ordered list, three to five stages, a visual where there is one                            | Only a process the customer really goes through |
-| **Figures**   | Two to four real numbers set large, labels under them                                             | Only confirmed figures not shown elsewhere      |
-| **Statement** | One sentence set large across most of the width, with its attribution or one action               | The owner's line, one review that says it all   |
-| **Quote**     | One review large, or several as a plain list with name, place, date (no boxes)                    | Proof                                           |
-| **People**    | Portraits with name, role and one line; or names and roles in type until photos arrive            | Team, "who answers"                             |
-| **Visit**     | Address, today's hours, phone, how to get there, a map that loads on click                        | Anything people come to                         |
-| **Form**      | `ContactForm` beside the head and two to four facts (who answers, when)                           | Contact, quote request                          |
-| **Offer**     | The product or package with its options, price and the action                                     | A shop item, a fixed-price package              |
-| **Tabs**      | One area with two to four real states (`Tabs` block)                                              | Prices for homes / businesses, lunch / dinner   |
-| **Band**      | A change of background edge to edge, holding what the job needs at the end                        | The close: the action, hours, phone             |
+| Composition   | Shape                                                                                                                                                            | Good for                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Split**     | Text beside one visual; vary the ratio and side                                                                                                                  | A story, one service told properly                     |
+| **Showcase**  | Heading, then one photo across the full width, at most two smaller photos below (not three equal)                                                                | A finished job, the room, the shop                     |
+| **Pair**      | Two photos of the same ratio side by side, tops level, heading above                                                                                             | Before and after, inside and outside                   |
+| **Trio**      | Three photos in three sizes of one subject family (the room, its table, a cup)                                                                                   | A place, a craft in detail                             |
+| **Strip**     | Four or more small photos in one row, each with its fact as a caption                                                                                            | Recent jobs, products, dishes                          |
+| **Grid**      | Two to four items across, each with its own photo, a big figure or a title that carries it                                                                       | Services that link, plans, rooms                       |
+| **Rows**      | Full-width rows parted by hairlines: title on the left, line, price or figure on the right                                                                       | Price lists, FAQ, services, a timeline                 |
+| **Table**     | A real table, tabular numbers, the naming column a step heavier                                                                                                  | Prices with options, opening hours, specs              |
+| **Index**     | A dense list of the business's own items with facts in columns (year, place, size)                                                                               | Projects, menus, a reference list                      |
+| **Schedule**  | Times against days, today marked                                                                                                                                 | Hours, classes, market days                            |
+| **Steps**     | A real ordered list, three to five stages, a visual where there is one                                                                                           | Only a process the customer really goes through        |
+| **Figures**   | Two to four real numbers set large, labels under them                                                                                                            | Only confirmed figures not shown elsewhere on the page |
+| **Statement** | One sentence set large across most of the width, with its attribution or one action                                                                              | The owner's line, one review that says it all          |
+| **Quote**     | One review large, or several as a plain list with name, place, date (no boxes)                                                                                   | Proof                                                  |
+| **People**    | Portraits with name, role and one line; or names and roles in type until photos arrive                                                                           | Team, "who answers"                                    |
+| **Visit**     | Address, today's hours, phone, how to get there, a map that loads on click                                                                                       | Anything people come to                                |
+| **Form**      | `ContactForm` beside the head and two to four facts (who answers, when); it can ask for photos (`photos`), the address (`address`) or a postcode (`askPostcode`) | Contact, quote request, "send photos of the damage"    |
+| **Offer**     | The product or package with its options, price and the action                                                                                                    | A shop item, a fixed-price package                     |
+| **Tabs**      | One area with two to four real states (`Tabs` block)                                                                                                             | Prices for homes / businesses, lunch / dinner          |
+| **Band**      | A change of background edge to edge, holding what the job needs at the end                                                                                       | The close: the action, hours, phone                    |
 
 Not available here (they break the standard patterns): carousels, sideways
 rails, sticky scroll scenes, bento grids, auto-playing anything.
@@ -128,7 +130,8 @@ rails, sticky scroll scenes, bento grids, auto-playing anything.
   calmer one (statement, showcase, quote). The page ends on what the
   visitor came to do (design-pages, "how pages end").
 - **Separator language:** pick one main way for the site and vary it at
-  most once per page: space only; thin rules; alternating tones (`tone` on
+  most once per page: space only; thin rules (`rule` on `Section`; a list
+  that ends in its own border needs no extra rule); alternating tones (`tone` on
   `Section`); or one color band for the close. Never every section a
   different background.
 - **Heading blocks** sit left-aligned by default; center one only over a
@@ -137,7 +140,16 @@ rails, sticky scroll scenes, bento grids, auto-playing anything.
   upper `--text-*` steps), and the hero heading clearly bigger again. If the
   brand needs a larger display size, add a token to `src/styles/global.css`
   (typesetting skill); never a raw value in a section.
-- **One type moment** per site may carry the signature: the street name or
+- **Across pages too:** inner pages share the site's language but not one
+  identical shape. Vary at least the first section or the close between
+  them, by what each page holds.
+- **Thin material:** with few photos, carry sections with type, rows, a
+  table or a statement instead of a split with an off-subject picture. A
+  photo may appear on two pages when it is the best fit for both (never
+  twice on one page).
+- **Reviews link:** a "read all reviews" link goes to the real review
+  profile, never to a map search; without a profile URL, leave it out.
+- **One type moment** per site may carry the signature (`--text-display`): the street name or
   the price set very large, the owner's sentence as a statement.
 
 ## 6. Build
@@ -148,17 +160,29 @@ rails, sticky scroll scenes, bento grids, auto-playing anything.
   `FeatureGrid.astro`.
 - Sections take their content as props (or read `src/config/site.ts` and
   `src/data/`), so facts stay in one place. They own the layout and styling.
+  Visible labels that belong to this site (table headings, a "per year"
+  unit) come from the page or `src/data/`, in the site's language;
+  `src/config/ui-text.ts` is only for shared interface texts.
+- Give every section an `id` on `Section` when anything links to it
+  (`/prices/#batteries`), and check those links on the built page.
+- The first section of a page gets the class `hero` on its root, so the
+  `Section` that follows doesn't add a double gap.
+- A heading beside its content, text beside a photo: use `Columns` with a
+  ratio that suits this section; don't copy the same grid into every file.
+- Facts stay at body size in the full text color, including the line by
+  the main button and the labels under numbers (design standard C7).
 - Build only from the blocks in `src/components/ui/` (`Section`,
   `Container`, `SectionHeading`, `Grid`, `Media`, `Button`, `Icon`, `Prose`,
-  `Card`, `Badge`, `Accordion`, `Tabs`, `MapEmbed`, `ContactForm`,
-  `FormField`) and the styling rules in design-components: tokens only,
+  `Columns`, `Card`, `Badge`, `Accordion`, `Tabs`, `MapEmbed`,
+  `ContactForm`, `FormField`) and the styling rules in design-components: tokens only,
   container queries, the one-column phone layout first, accessible headings
   (`h2` per section, `h3` for items), 44 px touch targets, no inline styles.
   A missing block is added to `ui/` as a reusable block, never styled ad hoc.
 - Images through `Media`, each showing what its section is about, none twice
   on a page.
-- Delete every demo section the new site doesn't use; `npm run
-check:launch` lists the ones still marked `@demo-section`.
+- Delete every demo section; `npm run check:launch` lists the ones still
+  marked `@demo-section`. Then delete what only they used (for example
+  `src/data/instagram.ts`; `npm run knip` names unused files).
 
 ## 7. Check
 

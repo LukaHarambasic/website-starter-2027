@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { pages } from "../config/pages.ts";
 import { site } from "../config/site.ts";
 import { absoluteUrl } from "../lib/urls.ts";
+import { addressOneLine } from "../lib/address.ts";
 
 /**
  * llms.txt (https://llmstxt.org): a plain-text overview of the site for AI
@@ -17,7 +18,7 @@ export const GET: APIRoute = () => {
     "",
     `> ${site.description}`,
     "",
-    `- Location: ${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`,
+    `- Location: ${addressOneLine}`,
     `- Area served: ${site.areaServed.join(", ")}`,
     `- Phone: ${contact.phone}`,
     `- Email: ${contact.email}`,

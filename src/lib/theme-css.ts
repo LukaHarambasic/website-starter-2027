@@ -14,6 +14,8 @@ function derived(palette: Palette): Record<string, string> {
     primarySoft: mix(palette.surface, palette.primary, 0.12),
     accentHover: mix(palette.accent, palette.text, 0.12),
     inverseHover: mix(palette.onSurfaceInverse, palette.surfaceInverse, 0.12),
+    /* Hairlines inside the inverse band (decorative, like border). */
+    inverseBorder: mix(palette.surfaceInverse, palette.onSurfaceInverse, 0.22),
     overlay: alpha(palette.text, 0.45),
     shadow: alpha(palette.text, 0.08),
     shadowStrong: alpha(palette.text, 0.18),

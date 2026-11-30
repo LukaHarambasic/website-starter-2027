@@ -1,0 +1,81 @@
+---
+/**
+ * Two columns side by side on wide screens, stacked on phones: a heading
+ * beside its content, text beside a photo, a form beside its facts. Pick the
+ * ratio per section (design-sections: vary it, don't repeat one everywhere).
+ * Put the content in the `start` and `end` slots; on phones `start` comes
+ * first unless `endFirst` is set.
+ */
+interface Props {
+  /** Share of twelve columns: start / end. */
+  ratio?: "4/8" | "5/7" | "6/6" | "7/5" | "8/4";
+  /** Vertical alignment of the two columns. */
+  align?: "start" | "center";
+  /** On phones, show the end column first (e.g. the photo above the text). */
+  endFirst?: boolean;
+  class?: string;
+}
+
+const { ratio = "5/7", align = "start", endFirst = false, class: className } = Astro.props;
+const [start, end] = ratio.split("/");
+---
+
+<div
+  class:list={["columns", `columns--${start}-${end}`, `columns--${align}`, endFirst && "columns--end-first", className]}
+>
+  <div class="columns-start">
+    <slot name="start" />
+  </div>
+  <div class="columns-end">
+    <slot name="end" />
+  </div>
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .columns > * {
+    min-width: 0;
+  }
+
+  .columns--end-first .columns-end {
+    order: -1;
+  }
+
+  @container (min-width: 60rem) {
+    .columns {
+      column-gap: var(--space-8);
+    }
+
+    .columns--end-first .columns-end {
+      order: 0;
+    }
+
+    .columns--center {
+      align-items: center;
+    }
+
+    .columns--4-8 {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    .columns--5-7 {
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .columns--6-6 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .columns--7-5 {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    .columns--8-4 {
+      grid-template-columns: 8fr 4fr;
+    }
+  }
+</style>

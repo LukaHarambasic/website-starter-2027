@@ -180,7 +180,7 @@
       "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (negation runs, budget 1)"
     },
     {
-      "pattern": "\\bsince (?:19|20)\\d{2}\\b(?!,? there\\b)|\\b[\\wäöüß]*(?:betrieb|unternehmen|familienbetrieb) seit (?:19|20)\\d{2}\\b|\\b(?:für sie|für euch) da seit\\b",
+      "pattern": "(?<!\\b(?:with (?:us|me|the team)|here|member|joined) )\\bsince (?:19|20)\\d{2}\\b(?!,? there\\b)|\\b[\\wäöüß]*(?:betrieb|unternehmen|familienbetrieb) seit (?:19|20)\\d{2}\\b|\\b(?:für sie|für euch) da seit\\b",
       "message": "\"Since [year]\" used as a claim more than once on a page (\"since 2011\", \"Familienbetrieb seit 1987\"). Say it once, where it matters. Plain German \"seit 1987\" inside a story is not counted.",
       "severity": "warning",
       "max": 1,
@@ -348,6 +348,18 @@
       "message": "Frequent AI-tool pick (the default \"editorial\" display serif). Use only with a brand reason in BRAND.md.",
       "severity": "warning",
       "source": "impeccable skill/reference/new-work.md reflex fonts"
+    },
+    {
+      "name": "Sofia Sans Condensed",
+      "message": "Converging pick (picked by several sites built from this template on the same day). Choose a face from this business's own lettering and record why in BRAND.md.",
+      "severity": "warning",
+      "source": "Demo runs on 2026-11-30 (fresh solar and Maurer demos both chose Sofia Sans)"
+    },
+    {
+      "name": "Archivo",
+      "message": "Converging pick (the template's own default heading font). Choose a face from this business's own lettering and record why in BRAND.md.",
+      "severity": "warning",
+      "source": "Demo runs on 2026-11-30 (fresh solar and Maurer demos both chose Sofia Sans)"
     }
   ],
   "css": [

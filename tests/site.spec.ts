@@ -54,7 +54,7 @@ for (const path of paths) {
 
 test("404 page is served for unknown URLs", async ({ page }) => {
   await page.goto("/does-not-exist/");
-  await expect(page).toHaveTitle(new RegExp(getPage("/404/").title));
+  await expect(page).toHaveTitle(new RegExp(getPage("/404/").title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   await expect(page.locator("h1")).toHaveCount(1);
 });
 
@@ -109,7 +109,7 @@ test("tabs switch panels", async ({ page }) => {
 test("contact form explains what is missing", async ({ page }) => {
   test.skip(!(await firstPageWith(page, "form[data-netlify]")), "No page has a contact form.");
   const url = page.url();
-  await page.getByRole("button", { name: ui.formSend }).click();
+  await page.locator("form[data-netlify] button[type=submit]").click();
   await expect(page.getByText(ui.fieldMissing(ui.formName))).toBeVisible();
   await expect(page.getByRole("textbox", { name: ui.formName })).toBeFocused();
   expect(page.url()).toBe(url);

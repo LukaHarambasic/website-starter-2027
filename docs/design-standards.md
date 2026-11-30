@@ -31,8 +31,8 @@ Score each criterion **pass**, **partial** or **fail** per page, at 390 px and
 
 ## 3. Proof is specific, sourced and placed next to the decision
 
-- **Good:** numbers with units, sources and dates (“4.9 / 5 from 310
-  reviews, November 2026”, “612 jobs since 2005”), named reviewers with
+- **Good:** numbers with units, sources and dates (“4.8 / 5 from 96
+  reviews, October 2026”, “212 kitchens fitted since 2014”), named reviewers with
   place and date, a named person who answers. Proof sits beside the button
   at body-text size, not in 14 px grey. Each fact appears where it does its
   job; a stat row does not repeat the sentence above it (CXL credibility

@@ -14,17 +14,23 @@ interface Props {
   id?: string;
   /** Id of the heading that names this section (adds `aria-labelledby`). */
   labelledby?: string;
+  /**
+   * A thin rule above the content, for sites that part sections with lines
+   * instead of background tones. Use between sections of the same tone.
+   */
+  rule?: boolean;
 }
 
-const { tone = "default", width = "default", compact = false, id, labelledby } = Astro.props;
+const { tone = "default", width = "default", compact = false, id, labelledby, rule = false } = Astro.props;
 ---
 
 <section
   id={id}
   aria-labelledby={labelledby}
-  class:list={["section", `section--${tone}`, compact && "section--compact"]}
+  class:list={["section", `section--${tone}`, compact && "section--compact", rule && "section--rule"]}
 >
   <Container width={width}>
+    {rule && <div class="section-rule" aria-hidden="true" />}
     <slot />
   </Container>
 </section>
@@ -46,6 +52,16 @@ const { tone = "default", width = "default", compact = false, id, labelledby } =
   .section--default + .section--default,
   .section--muted + .section--muted {
     padding-block-start: 0;
+  }
+
+  /* The rule takes the place of the top padding: one even gap above it, one below. */
+  .section--rule {
+    padding-block-start: 0;
+  }
+
+  .section-rule {
+    margin-block-end: var(--section-space);
+    border-block-start: 1px solid var(--color-border);
   }
 
   .section--muted {

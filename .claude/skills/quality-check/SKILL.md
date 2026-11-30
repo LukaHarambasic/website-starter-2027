@@ -42,7 +42,10 @@ First run on a new machine: `npm run setup` (installs the test browser).
   components correctly (`hidden={x ? undefined : true}`), avoid inserting
   content above existing content.
 - **LCP:** the hero image needs `priority` and a sensible `sizes`; keep it
-  under ~200 KB; don't lazy-load it.
+  under ~200 KB; don't lazy-load it. A grid of photos right under a page's
+  heading can miss the 2 s budget even with `priority` on the first one:
+  put a short text or summary first, or fewer, smaller photos above the
+  fold.
 - **JS budget:** load ui-sdk modules with `loadWhenNear()`; never import
   heavy libraries site-wide.
 - **CSP console errors in tests:** something inline or third-party was

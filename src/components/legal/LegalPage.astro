@@ -1,8 +1,13 @@
 ---
-/** Frame for legal pages: header, draft notice and long-form typography. */
+/**
+ * Frame for legal pages: header, draft notice and long-form typography.
+ * Self-contained on purpose: it doesn't depend on any site's own sections,
+ * so a new site can delete the demo sections freely.
+ */
 import { site } from "../../config/site.ts";
 import { ui } from "../../config/ui-text.ts";
-import PageHeader from "../sections/PageHeader.astro";
+import { tidy } from "../../lib/typography.ts";
+import Container from "../ui/Container.astro";
 import Icon from "../ui/Icon.astro";
 import Prose from "../ui/Prose.astro";
 import Section from "../ui/Section.astro";
@@ -15,7 +20,11 @@ const { title } = Astro.props;
 const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.locale, { dateStyle: "long" });
 ---
 
-<PageHeader title={title} />
+<header class="legal-header">
+  <Container>
+    <h1>{tidy(title)}</h1>
+  </Container>
+</header>
 <Section width="narrow">
   {!site.legal.approved && (
     <p class="draft" role="note">
@@ -36,6 +45,15 @@ const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.local
 </Section>
 
 <style>
+  .legal-header {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .legal-header h1 {
+    max-width: var(--measure-display);
+    font-size: var(--text-4xl);
+  }
+
   .draft {
     display: flex;
     gap: var(--space-3);

@@ -14,9 +14,36 @@ import FormField from "./FormField.astro";
 interface Props {
   /** Options for the "What can we help with?" question. Leave out to hide it. */
   topics?: readonly { value: string; label: string }[];
+  /** Visitors may tick several topics (e.g. panels and a battery). */
+  multipleTopics?: boolean;
+  /** Ask for the postcode, e.g. when you only work within a service area. */
+  askPostcode?: boolean;
+  /** Hint under the message field: what to write. */
+  messageHelp?: string;
+  /** Make the message optional when name, contact and topic are enough. */
+  messageOptional?: boolean;
+  /** The send button, as a verb and the thing sent, e.g. "Send my survey request". */
+  submitLabel?: string;
+  /**
+   * One label per photo upload field, e.g. the shot you want ("Photo 1: the
+   * whole house"). Netlify Forms takes one file per field and 8 MB per
+   * submission, so each photo gets its own field. Leave out to hide them.
+   */
+  photos?: readonly string[];
+  /** Ask for the address of the building or site (required), e.g. for trades. */
+  address?: boolean;
 }
 
-const { topics = [] } = Astro.props;
+const {
+  topics = [],
+  multipleTopics = false,
+  askPostcode = false,
+  messageHelp,
+  messageOptional = false,
+  submitLabel = ui.formSend,
+  photos = [],
+  address = false,
+} = Astro.props;
 ---
 
 <form
@@ -25,6 +52,7 @@ const { topics = [] } = Astro.props;
   action={paths.thanks}
   data-netlify="true"
   netlify-honeypot="company-website"
+  enctype={photos.length > 0 ? "multipart/form-data" : undefined}
   class="form"
 >
   <input type="hidden" name="form-name" value="contact" />
@@ -45,14 +73,43 @@ const { topics = [] } = Astro.props;
     />
   </div>
   <FormField label={ui.formPhone} name="phone" type="tel" autocomplete="tel" description={ui.formPhoneHelp} />
-  {topics.length > 0 && <FormField label={ui.formTopic} name="topic" type="radio" options={topics} />}
-  <FormField label={ui.formMessage} name="message" type="textarea" required />
+  {askPostcode && (
+    <FormField
+      label={ui.formPostcode}
+      name="postcode"
+      required
+      autocomplete="postal-code"
+      description={ui.formPostcodeHelp}
+    />
+  )}
+  {topics.length > 0 && (
+    <FormField label={ui.formTopic} name="topic" type={multipleTopics ? "checkbox" : "radio"} options={topics} />
+  )}
+  {address && <FormField label={ui.formAddress} name="address" required autocomplete="address-line1" />}
+  {photos.length > 0 && (
+    <fieldset class="photos">
+      <legend class="photos-legend">
+        {ui.formPhotos} <span class="photos-optional">{ui.optional}</span>
+      </legend>
+      <p class="photos-help">{ui.formPhotosHelp}</p>
+      {photos.map((label, index) => (
+        <FormField label={label} name={`photo-${String(index + 1)}`} type="file" accept="image/*" hideOptional />
+      ))}
+    </fieldset>
+  )}
+  <FormField
+    label={ui.formMessage}
+    name="message"
+    type="textarea"
+    required={!messageOptional}
+    description={messageHelp}
+  />
   <p class="privacy-note">
     {ui.formPrivacyBefore} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
   </p>
   <div>
-    <Button type="submit" size="lg" iconEnd="paper-plane-right">
-      {ui.formSend}
+    <Button type="submit" size="lg" iconEnd="paper-plane-right" block>
+      {submitLabel}
     </Button>
   </div>
 </form>
@@ -67,6 +124,29 @@ const { topics = [] } = Astro.props;
   .form-row {
     display: grid;
     gap: var(--space-5);
+  }
+
+  .photos {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .photos-legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .photos-optional,
+  .photos-help {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .photos-help {
+    font-size: var(--text-sm);
   }
 
   .privacy-note {

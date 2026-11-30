@@ -43,8 +43,15 @@ click-to-load Google Maps, self-hosted Instagram images.
    - Switzerland: imprint per UWG Art. 3, revised FADP (nDSG) privacy.
    - Other EU: GDPR privacy policy + national company disclosure rules.
    - UK/US/elsewhere: privacy notice (UK GDPR / state laws like CCPA if
-     applicable), company details; no Impressum.
-     Translate the legal pages into the website's language. For German sites,
+     applicable), company details; no Impressum. UK company details: the
+     registered name, company number, registered office, VAT number if
+     registered, and the trade body or scheme (e.g. MCS, NICEIC) where it
+     applies; name the page "Company details" and its path in English.
+     `site.legal` is shaped for German law: leave the fields a country
+     doesn't use empty and adapt the pages, not the facts.
+     Write the legal pages for this business, in the website's language
+     (fresh when the demo's pages don't fit the country or what the site
+     does, e.g. photo uploads in the contact form). For German sites,
      use the German titles "Impressum" and "Datenschutzerklärung" and change
      the paths only if the owner wants (`/impressum/`, `/datenschutz/`; update
      `pages.ts` and `paths` in the same file).

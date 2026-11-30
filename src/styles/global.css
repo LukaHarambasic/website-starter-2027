@@ -35,6 +35,9 @@
   --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
   --text-3xl: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
   --text-4xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+
+  /* One type moment per site at most (design-sections): a figure or a price set very large. */
+  --text-display: clamp(3.5rem, 2.25rem + 5vw, 7rem);
   --leading-tight: 1.15;
   --leading-normal: 1.6;
 

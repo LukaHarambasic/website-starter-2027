@@ -71,7 +71,7 @@ sound like you?" Write in the website language from `BRAND.md`.
   that carries the business's real difference may need the extra words). Forms that work: category and place ("Bike repair on Ottenser
   Hauptstraße"), category, place and year ("Guesthouse on the lake shore
   since 1962"), category and buyer ("Tax advice for craftspeople in Kiel"),
-  the outcome ("Make your own electricity from your roof"), or a narrow
+  the outcome ("Hot water from your own heat pump by winter"), or a narrow
   superlative the next line proves ("The only bakery in Plagwitz open on
   Sundays"). Never a greeting, a question, a mood, "Welcome to …",
   "Excellence in …" or "Your partner for …".
@@ -140,13 +140,15 @@ sound like you?" Write in the website language from `BRAND.md`.
   repeats the lede above it or the first screen's proof, and a founding year is not a
   stat). Two places may repeat a fact on purpose, because they are read on
   their own: an **FAQ answer** states the fact again in its first sentence,
-  and the **closing band** repeats the main action. Nowhere else.
+  and the **closing band** repeats the main action. Nowhere else. This is
+  about proof only: how long each step of a process takes, or a price in a
+  price list, is information the reader expects in its place; keep it.
 - **Several named people:** name the one person who answers next to the main
   action (hero reassurance, contact page, closing band); name the others
   where their own work is (the team, the steps they lead). Don't put every
   name in every section.
-- The contact page names who replies ("Aylin Demir or one of our energy
-  consultants replies within one working day").
+- The contact page names who replies ("Sanne answers enquiries, usually
+  the same working day").
 - The same fact uses the same wording on every page and in `BRAND.md`
   (titles, prices, lead times and the reason for them). A lede that
   promises something must be true for every item below it. Prices for
@@ -189,7 +191,7 @@ Where a voice is most welcome, and most often left as a stock default.
 - Errors name the field and what to type, no apology, no blame: "Please add
   a phone number or an email, so we can answer you."
 - The thank-you page repeats the button's own words and says what happens
-  next and when: "Your request is in. Aylin calls you back before noon
+  next and when: "Your request is in. Sanne calls you back before noon
   tomorrow."
 - The 404 page points to the two pages people want: "This page moved. Our
   prices and the contact form are one click away."

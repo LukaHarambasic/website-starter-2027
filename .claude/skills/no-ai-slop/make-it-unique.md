@@ -18,7 +18,7 @@ unmistakably the owner's own.
    business (Nielsen 2023), and visitors who suspect AI images rate a site
    lower (NN/g 2026). Same crop ratios and a consistent light treatment.
 4. **Local detail.** Neighbourhoods, landmarks, local rules and authorities
-   (the demo names Stromnetz Hamburg), local customers in reviews.
+   (the grid operator, the city's building office), local customers in reviews.
 5. **The owner's voice.** Write how they talk on the phone; keep their
    phrases and the words their customers use (`BRAND.md`). The face-to-face
    test is in `AGENTS.md` section 0.

@@ -11,7 +11,21 @@ import { join } from "node:path";
 import { site } from "../src/config/site.ts";
 
 /** Words that only appear in the template's demo company. */
-const DEMO_MARKERS = ["Brightfield", "solar-roof.jpg", "solar-dusk.jpg", "solar-grid.jpg", "solar-morning.jpg"];
+const DEMO_MARKERS = [
+  "Brightfield",
+  ...[
+    "battery",
+    "consultation",
+    "family-home",
+    "founders",
+    "hero",
+    "small-business",
+    "team",
+    "visit",
+    "wallbox",
+    "why",
+  ].map((name) => `solar-${name}.jpg`),
+];
 
 const problems: string[] = [];
 const walk = (dir: string): string[] =>

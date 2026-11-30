@@ -12,7 +12,7 @@ const units = [
   // money
   "€|EUR|Euro",
   // time (English and German)
-  "years?|months?|weeks?|days?|hours?|minutes?|h|Jahren?|Monaten?|Wochen|Tagen?|Stunden|Std\\.|Minuten",
+  "miles?|years?|months?|weeks?|days?|hours?|minutes?|h|Jahren?|Monaten?|Wochen|Tagen?|Stunden|Std\\.|Minuten",
 ].join("|");
 const unitPattern = new RegExp(`(\\d) (${units})(?=[^\\p{L}\\p{N}]|$)`, "gu");
 

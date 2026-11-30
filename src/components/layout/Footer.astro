@@ -4,6 +4,7 @@ import { footerPages } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
 import { theme } from "../../config/theme.ts";
 import { ui } from "../../config/ui-text.ts";
+import { townLine } from "../../lib/address.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import Icon, { type IconName } from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
@@ -28,6 +29,7 @@ const socialLabels: Record<string, string> = {
   github: "GitHub",
 };
 const { contact } = site;
+const socialLinks = Object.entries(site.social);
 const year = new Date().getFullYear();
 const mainPages = footerPages.filter((page) => page.kind === "content");
 const legalPages = footerPages.filter((page) => page.kind === "legal");
@@ -38,19 +40,21 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
     <div class="footer-brand">
       <Logo linked={false} />
       <p>{site.tagline}</p>
-      <ul class="social" aria-label={ui.socialMedia}>
-        {Object.entries(site.social).map(([network, url]) => (
-          <li>
-            <a href={url} rel="me noopener" target="_blank">
-              <Icon
-                name={socialIcons[network] ?? "link"}
-                size="1.25rem"
-                label={ui.onNetwork(site.name, socialLabels[network] ?? network)}
-              />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {socialLinks.length > 0 && (
+        <ul class="social" aria-label={ui.socialMedia}>
+          {socialLinks.map(([network, url]) => (
+            <li>
+              <a href={url} rel="me noopener" target="_blank">
+                <Icon
+                  name={socialIcons[network] ?? "link"}
+                  size="1.25rem"
+                  label={ui.onNetwork(site.name, socialLabels[network] ?? network)}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
 
     <nav aria-label={ui.footerNav} class="footer-nav">
@@ -71,7 +75,7 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
         <br />
         {contact.address.street}
         <br />
-        {`${contact.address.postalCode} ${contact.address.city}`}
+        {townLine}
         <br />
         <a href={phoneHref}>{phoneLabel}</a>
         <br />

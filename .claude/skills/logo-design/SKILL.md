@@ -44,9 +44,11 @@ that one file and everything updates.
 
 - Business, audience, the feeling (3 adjectives), brand colors.
 - One idea that is characteristic of the business: an object of the trade, a
-  place, a letter, a shape from their work (a sun over a field for solar, a
-  loaf profile for a bakery, a tooth-shaped smile for a dentist, a roof line
-  for a roofer).
+  place, a letter, a shape from their work (the profile of the
+  shop's own building, a tool only this trade uses, the initial cut the way
+  their sign is cut). Avoid the trade's first idea (a sun for solar, a
+  loaf for a bakery, a tooth for a dentist, a roof line for a roofer):
+  every competitor has it.
 
 ### 2. Draw three directions (you do this, silently)
 

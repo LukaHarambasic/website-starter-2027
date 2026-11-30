@@ -81,7 +81,7 @@ Use a multiple-choice tool when available. Always offer a default.
    AI people (why, and the EU label for AI images: no-ai-slop skill, "Icons
    and imagery"). Until
    real photos arrive, make honest placeholders with
-   `node scripts/placeholder-image.ts "Photo coming: the team on site" --icon=hard-hat`
+   `node scripts/placeholder-image.ts "Photo coming: the team on site" --icon=camera`
    (brand colors, a label saying which photo goes there) and list "photos" under
    open questions in BRAND.md; remind them once the site is otherwise
    ready. When photos arrive, pick the best, crop to the needed ratio,
@@ -125,6 +125,10 @@ voices convince more and keep trust.
    `HomeAndConstructionBusiness`, `ProfessionalService`), areaServed,
    foundingYear. `legal.profession` describes the demo's master
    electrician: rewrite it for a regulated trade or delete it.
+   Leave legal fields the business doesn't have empty (a sole trader
+   has no register number); type an empty value as `"" as string` so
+   lint accepts it, and keep `social` empty if they use none (the footer
+   then shows no social row).
    Interface texts (menu, form labels, map notice) follow `locale`
    automatically for English and German; for any other language add a
    translated block to `src/config/ui-text.ts`.

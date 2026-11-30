@@ -97,7 +97,7 @@ machine-checkable versions; "error" there means fix before showing anyone.
 - **Colored left or top border on cards or stats.** Plain cards; structure
   from spacing and headings. (A neutral rule beside a long quote is fine.)
 - **Stat banner row of round numbers** under the hero. Put specific,
-  sourced numbers where they prove a claim ("1,812 systems since 2016").
+  sourced numbers where they prove a claim ("212 kitchens fitted since 2014").
   A row of numbers is fine once, with real figures not shown elsewhere.
 - **Numbered "01 / 02 / 03" for things that are not a sequence.** Numbers
   only for real steps the customer goes through.
