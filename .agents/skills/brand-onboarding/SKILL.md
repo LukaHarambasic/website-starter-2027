@@ -129,6 +129,10 @@ voices convince more and keep trust.
    has no register number); type an empty value as `"" as string` so
    lint accepts it, and keep `social` empty if they use none (the footer
    then shows no social row).
+   For a demo site (no real owner), use phone numbers from the official
+   ranges for fiction (Germany: the Bundesnetzagentur's drama numbers; UK:
+   Ofcom's drama numbers), `.example` email addresses, and keep
+   `site.demoNotice` on.
    Interface texts (menu, form labels, map notice) follow `locale`
    automatically for English and German; for any other language add a
    translated block to `src/config/ui-text.ts`.

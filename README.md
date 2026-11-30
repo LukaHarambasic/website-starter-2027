@@ -2,7 +2,8 @@
 
 A starter kit for a small, fast, professional website (1 to 10 pages) that
 you can build **without technical knowledge**: you talk to an AI coding
-assistant (Claude Code or Codex) about your business, and it builds the site
+assistant (Claude Code, Codex, Cursor, Copilot, Gemini CLI or another
+agent) about your business, and it builds the site
 in your colors, your words and with your photos.
 
 The demo inside is a made-up solar installer, "Brightfield Solar". Your
@@ -36,8 +37,8 @@ template, set up for a different trade and language.
    account? Click **"Code" → "Download ZIP"** and unzip it.
 2. **Install two things** (one time):
    - [Node.js](https://nodejs.org) (the "LTS" version)
-   - an AI coding assistant: [Claude Code](https://claude.com/claude-code) or
-     [Codex](https://openai.com/codex)
+   - an AI coding assistant: [Claude Code](https://claude.com/claude-code),
+     [Codex](https://openai.com/codex) or any agent that reads `AGENTS.md`
 3. **Open the folder in your assistant** and write, in your own language:
 
    > Let's build my website.
@@ -73,8 +74,8 @@ Phosphor icons inlined at build time, fonts self-hosted via Astro's font API
 from Fontsource, OG images and favicons generated at build time with Satori
 and resvg, Netlify Forms, CSP with hashes.
 
-Agent instructions live in [AGENTS.md](AGENTS.md) (also loaded by Claude Code
-through [CLAUDE.md](CLAUDE.md)), the brand memory in [BRAND.md](BRAND.md), and
+Agent instructions live in one file, [AGENTS.md](AGENTS.md), for every agent
+([CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) only import it), the brand memory in [BRAND.md](BRAND.md), and
 the skills in [.agents/skills](.agents/skills) (mirrored to `.claude/skills`
 by `npm run skills:sync`). The design rubric both demos are reviewed against
 is [docs/design-standards.md](docs/design-standards.md). Ideas adopted from

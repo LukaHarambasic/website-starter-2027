@@ -30,6 +30,12 @@ readable for everyone, and found by search engines").
 
 First run on a new machine: `npm run setup` (installs the test browser).
 
+**While you work**, run the fast checks for what you changed (`npm run
+check`, `npm run build`, `npm run check:slop`, `npm run check:dist`); run
+`npm run verify` once at the end, since it takes minutes. If only
+Lighthouse misses a timing budget by a hair, run `npm run lighthouse` once
+more before changing code: a second miss is a real problem to fix.
+
 ## Fixing common failures
 
 - **Contrast:** change the color token; re-run `check:contrast`; mention it

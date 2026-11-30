@@ -2,8 +2,12 @@
 
 You are building a small business website (1 to 10 pages) for someone who is
 probably **not technical**. They know their business; you know websites. This
-file tells you how to work with them and how this project is built. Claude
-Code reads it through `CLAUDE.md`; Codex and other agents read it directly.
+file tells you how to work with them and how this project is built.
+
+**This is the one instruction file for every coding agent.** Codex, Cursor,
+GitHub Copilot and other agents read `AGENTS.md` directly; Claude Code loads
+it through `CLAUDE.md` and Gemini CLI through `GEMINI.md`, which only import
+this file. Change instructions here, never in those pointer files.
 
 ## 0. The core principle: authentic and human
 
@@ -79,6 +83,13 @@ skill). Changes go straight to `main`; Netlify publishes `main`
 automatically. No branches or pull requests for the owner, never a force
 push.
 
+**Building a new site**, in this order (each step is a skill below):
+brand-onboarding (the interview, `BRAND.md`), logo-design, design-theme,
+design-sections (this site's own sections; the demo's are deleted),
+design-pages with write-copy (every page and every word), legal-documents,
+design-critique (one review with fresh eyes), quality-check. Then show the
+owner and publish with save-and-publish once they say yes.
+
 **Always apply the no-ai-slop skill** to any change that touches design,
 layout, components, colors, fonts, images, icons or text, and run its final
 checklist before you show work to the owner. The yardstick for a design
@@ -102,8 +113,11 @@ review is `docs/design-standards.md` (12 criteria, each with a test).
 | Finished page or site, design review, "looks boring / busy / not us"     | **design-critique** skill                                                          |
 | Before saying "done", or when a check fails                              | **quality-check** skill                                                            |
 
-Skills live in `.agents/skills/<name>/SKILL.md` (Claude Code reads the copy in
-`.claude/skills`; run `npm run skills:sync` after editing a skill). Read
+Skills live in `.agents/skills/<name>/SKILL.md`. Agents that load skills
+find them there (Codex) or in the copy in `.claude/skills` (Claude Code; run
+`npm run skills:sync` after editing a skill, and edit only
+`.agents/skills`). **If your tool doesn't load skills by itself, open the
+`SKILL.md` the table names and follow it before you start that task.** Read
 `BRAND.md` before any design or copy work: it is the brand's memory between
 sessions. Keep it up to date whenever the owner tells you something new.
 
@@ -133,6 +147,15 @@ scripts/                    Project checks (contrast, pages, built output, slop,
                             (logo wordmark and preview, placeholder photos)
 tests/                      Playwright end-to-end and accessibility tests
 ```
+
+**Shared files and this site's files.** The template's shared part is
+`src/components/ui`, `src/components/layout`, `src/layouts`, `src/lib`,
+`src/styles`, `scripts`, `tests`, the skills and this file: fix bugs there
+at the root, keep them free of one business's content, and mention every
+change to them in your summary (on the template's own demos they go back to
+`main`). This site's part is `BRAND.md`, the values in `src/config`,
+`src/pages`, `src/components/sections`, `src/data`, `src/assets` and the
+legal texts.
 
 ### Hard rules (the checks enforce most of them)
 
@@ -180,6 +203,8 @@ tests/                      Playwright end-to-end and accessibility tests
    Each image shows what its section is about, and no image appears twice
    on a page (`check:dist` fails). No fitting photo yet? Use a labelled
    placeholder (`scripts/placeholder-image.ts`), not an unrelated picture.
+   Never change a fact (who is on the team, what a job was, where it was)
+   to fit a photo: choose another photo or a placeholder.
 10. **Copy is real.** No lorem ipsum, no invented facts, reviews, numbers or
     certifications.
     If you don't know a fact, ask, or leave a clearly marked `TODO:` in a
