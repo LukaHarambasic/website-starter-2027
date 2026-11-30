@@ -21,7 +21,7 @@ Propose a structure and let the owner adjust. Typical sets:
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | Very small / single offer    | One page: Home (with services, about, FAQ, contact sections) + Imprint + Privacy |
 | Local service, practice      | Home, Services, About, Contact (+ Pricing if prices are public)                  |
-| Trade, builder, craftsperson | Home, Services, Projects (`ProjectGrid` with real photos), About, Contact        |
+| Trade, builder, craftsperson | Home, Services, Projects (real photos with place and year), About, Contact       |
 | Studio, agency, freelancer   | Home, Work, Services, About, Contact                                             |
 | Restaurant, café, shop       | Home, Menu/Products, About, Visit (hours, map, contact)                          |
 
@@ -67,43 +67,53 @@ The header button (`site.primaryCta`) carries the job's own verb. A
 newsletter sign-up is never the closing section unless the job is
 subscribing; end on what the visitor came to do.
 
-**Home page order** (small business version; drop what doesn't apply):
+**What a page needs, not a fixed order.** The job's row above decides which
+sections the page is built around; the design-sections skill decides how
+each one looks. Don't fall back on the generated skeleton (hero, three
+cards, split, numbers, steps, three reviews, FAQ, band in that order;
+design-sections lists it as "the rut").
 
-1. `Hero`: what you do, for whom, where; a lede of at most about 30 words
-   (4 lines at 1440 px); one primary CTA + at most one lighter secondary; a
-   `reassurance` line under the button ("Free visit, no obligation. Reply
-   within one working day."); 2 to 3 short proof points that don't repeat
-   the lede (a rating with its count, a count of jobs, a guarantee); a real
-   photo of the work, place or people.
-2. `Stats` only on a page whose hero has no proof list, or with figures the
-   hero doesn't show (otherwise skip it: the same number twice is padding),
-   and only with real numbers that matter to customers; or a short
-   proof strip.
-3. `FeatureGrid`: services/products, each card linking to its detail.
-4. `Split`: why choose you, with a real photo; the owner's story in one
-   paragraph if strong.
-5. `Steps`: how it works (only if it's a real sequence).
-6. `Testimonials`: real, attributable, specific, recent.
-7. `Faq`: the 4 to 6 questions customers actually ask (cost, time,
-   process, guarantees, area).
-8. `CtaBand`: the main action again, plus phone.
+The **home page** must have:
 
-**Inner pages:** `PageHeader` (h1 + one-sentence lede), then content
-sections, then `CtaBand`.
+- **A first screen** that says what, for whom and where (h1 plus a lede of
+  at most about 30 words), one primary action and at most one lighter
+  secondary, a risk reducer by the button ("Free visit, no obligation. Reply
+  within one working day."), tap-to-call on phones, and the strongest real
+  thing the business can show (design-sections, "Hero postures").
+- **The offer in the trade's own form**: services with a price signal, the
+  menu, the range, the timetable. Each linking to its detail page if there
+  is one.
+- **Proof** where it does its job: real, attributable reviews; specific
+  numbers only when confirmed and not already in the first screen; recent
+  work with place and year.
+- **The people**: the owner's story in a few lines or the person who
+  answers, with a real photo or in type.
+- **Questions customers really ask** (4 to 6: cost, time, process,
+  guarantees, area), when there are real answers.
+- **A close** that does the job: the main action again, plus the phone (and
+  hours and address for places people visit).
 
-- Services: one `Split` per service (who it's for, what's included, price
-  signal, proof), alternating `reverse`, then FAQ or CTA.
-- About: the story first (`Split`), then values/facts, team, recent work
-  (`InstagramGallery`), CTA.
-- Pricing: `PricingPlans` (3 options, exactly one highlighted, all prices
-  stated with what's included), pricing FAQ, CTA.
-- Contact: `ContactSection` (form with 3 to 5 fields, phone, email, address,
-  hours, response time, map). Never a form as the only channel.
+Steps only for a process the customer really goes through; a row of numbers
+only for confirmed figures not shown elsewhere on the page.
 
-**Hierarchy:** alternate section `tone` (default / muted) for rhythm; one
-inverse band at most (the closing CTA). Every section starts with a heading
-that says what it contains, followed by one summary sentence. The page
-must pass the squint test (no-ai-slop final review).
+**Inner pages:** a first section with the page's h1 and a one-sentence lede
+(a short "Banner" posture usually fits), then the content, then the close.
+
+- Services: each service told properly (who it's for, what's included, a
+  price signal, proof). Vary how: rows with prices, one split per main
+  service, or a table, depending on how many there are and what customers
+  compare.
+- About: the story first, then the people, facts and recent work.
+- Pricing: every price with what's included, one option marked only when
+  the owner really recommends it, pricing FAQ, the close.
+- Contact: the shared `ContactForm` (3 to 5 fields), phone, email, address,
+  hours, the reply time and who answers, a map that loads on click. Never
+  a form as the only channel.
+
+**Hierarchy:** one way of separating sections across the site (design-
+sections, "Separator language"); one inverse band at most (usually the
+close). Every section starts with a heading that says what it contains. The
+page must pass the squint test (no-ai-slop final review).
 
 **Images:** each image shows what its section is about: the battery in the
 battery section, the people in the "who you deal with" section. Never the
@@ -111,12 +121,12 @@ same image twice on a page (`npm run check:dist` fails on it), and avoid
 repeating the home page's images on inner pages. Without the right photo,
 use a labelled placeholder (`node scripts/placeholder-image.ts "Photo: …"`)
 and tell the owner. A pretty but unrelated picture is filler, and filler
-makes zigzag layouts slower to scan (NN/g). Use at most three `Split` rows
-in a row. Yardstick: `docs/design-standards.md` C4.
+makes zigzag layouts slower to scan (NN/g). Never more than two image-and-
+text rows in a row. Yardstick: `docs/design-standards.md` C4.
 
 **Calls to action:** one primary action per section, the same primary
 action across the page (repeated in hero, mid-page and final band), with
-a risk reducer next to the main button (like the Hero `reassurance`). Label =
+a risk reducer next to the main button (like the first screen's). Label =
 verb + object in the customer's words: "Get a free quote", "Book a table",
 "See prices", "Send message", "Call 040 123 45 67". Never a generic label
 alone (the list is in no-ai-slop, Copy).

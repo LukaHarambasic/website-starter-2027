@@ -1,15 +1,16 @@
 ---
 /**
+ * @demo-section This section belongs to the demo site. For a new business,
+ * delete it and design that site's own sections (design-sections skill).
+ *
  * Contact form plus contact details. The form is handled by Netlify Forms:
  * no server code, spam filtering included, submissions show up in the Netlify
  * dashboard and can be emailed to you (see the `deploy-netlify` skill).
  */
-import { paths } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
 import { ui } from "../../config/ui-text.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
-import Button from "../ui/Button.astro";
-import FormField from "../ui/FormField.astro";
+import ContactForm from "../ui/ContactForm.astro";
 import Icon from "../ui/Icon.astro";
 import MapEmbed from "../ui/MapEmbed.astro";
 import Section from "../ui/Section.astro";
@@ -28,43 +29,7 @@ const { contact } = site;
   <div class="contact">
     <div class="form-panel">
       <h2 id="contact-title">{title}</h2>
-      <form
-        name="contact"
-        method="POST"
-        action={paths.thanks}
-        data-netlify="true"
-        netlify-honeypot="company-website"
-        class="form"
-      >
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="visually-hidden" aria-hidden="true">
-          <label>
-            {ui.honeypot} <input type="text" name="company-website" tabindex="-1" autocomplete="off" />
-          </label>
-        </p>
-        <div class="form-row">
-          <FormField label={ui.formName} name="name" required autocomplete="name" />
-          <FormField
-            label={ui.formEmail}
-            name="email"
-            type="email"
-            required
-            autocomplete="email"
-            invalidMessage={ui.formEmailInvalid}
-          />
-        </div>
-        <FormField label={ui.formPhone} name="phone" type="tel" autocomplete="tel" description={ui.formPhoneHelp} />
-        {topics.length > 0 && <FormField label={ui.formTopic} name="topic" type="radio" options={topics} />}
-        <FormField label={ui.formMessage} name="message" type="textarea" required />
-        <p class="privacy-note">
-          {ui.formPrivacyBefore} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
-        </p>
-        <div>
-          <Button type="submit" size="lg" iconEnd="paper-plane-right">
-            {ui.formSend}
-          </Button>
-        </div>
-      </form>
+      <ContactForm topics={topics} />
     </div>
 
     <aside class="details" aria-labelledby="details-title">
@@ -113,21 +78,6 @@ const { contact } = site;
     font-size: var(--text-2xl);
   }
 
-  .form {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .form-row {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .privacy-note {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
   .details {
     display: grid;
     gap: var(--space-6);
@@ -160,12 +110,6 @@ const { contact } = site;
   small {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-  }
-
-  @container (min-width: 40rem) {
-    .form-row {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   @container (min-width: 60rem) {

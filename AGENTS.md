@@ -90,8 +90,9 @@ review is `docs/design-standards.md` (12 criteria, each with a test).
 | They want a logo                                                         | **logo-design** skill                                                              |
 | Colors, fonts, overall look                                              | **design-theme** skill                                                             |
 | Text styles, line length, line breaks, readability                       | **typesetting** skill                                                              |
-| New or changed building block (button, card, section)                    | **design-components** skill                                                        |
-| New page, page structure, sections                                       | **design-pages** skill                                                             |
+| New or changed building block (button, card, form field, map)            | **design-components** skill                                                        |
+| A new site's sections and layout, a new section, "looks like the others" | **design-sections** skill                                                          |
+| New page, page structure, which sections a page needs                    | **design-pages** skill                                                             |
 | Any website text: headlines, About story, FAQ, buttons, form messages    | **write-copy** skill                                                               |
 | Imprint, privacy policy, terms                                           | **legal-documents** skill                                                          |
 | Search engines, Google, ChatGPT/AI answers                               | **seo-geo** skill                                                                  |
@@ -118,8 +119,8 @@ src/config/theme.ts         Colors (light + dark), fonts, radius: the only place
 src/config/pages.ts         Page registry: titles, descriptions, navigation, footer; `paths` for linked pages
 src/config/ui-text.ts       Interface texts (menu, form labels, map notice) in English and German, by site.locale
 src/styles/global.css       Spacing scale, type scale, base element styles
-src/components/ui/          Small building blocks (Button, Card, Icon, FormField, Tabs, MapEmbed...)
-src/components/sections/    Page sections built from ui/ (Hero, FeatureGrid, ProjectGrid, Faq, CtaBand...)
+src/components/ui/          Shared building blocks (Button, Media, Icon, FormField, ContactForm, Tabs, MapEmbed...)
+src/components/sections/    This site's own sections, designed for it from ui/ (demo ones are marked @demo-section)
 src/data/                   Content lists (e.g. hand-picked Instagram posts)
 src/components/layout/      Header and footer
 src/layouts/BaseLayout.astro  The one layout: SEO tags, fonts, theme, header, footer
@@ -138,13 +139,14 @@ tests/                      Playwright end-to-end and accessibility tests
 0. **Standard UX and UI patterns only, nothing exotic:** only what every
    visitor already knows. The list of patterns to keep and to avoid is in the
    design-components skill ("Standard patterns only"). The site becomes
-   unique through content and brand, never through unusual layouts
-   (no-ai-slop skill).
-1. **Reuse, don't reinvent.** Pages are made only of sections from
+   unique through content, brand and its own sections built from familiar
+   compositions, never through unusual interaction (no-ai-slop skill).
+1. **Shared blocks, own sections.** Pages are made only of sections from
    `src/components/sections`, and sections only of blocks from
-   `src/components/ui`. Need something new? Extend an existing component with
-   a prop or add a new reusable one (design-components skill). Never style a
-   one-off element inside a page.
+   `src/components/ui`. The blocks are shared and reused (design-components
+   skill). The sections are this site's own: every new site gets sections
+   designed for its content (design-sections skill), never the demo's, which
+   are deleted. Never style a one-off element inside a page.
 2. **No raw values in CSS.** Colors only via `var(--color-*)` from
    `theme.ts`; spacing via `var(--space-*)`; font sizes via `var(--text-*)`;
    fonts via `var(--font-family-*)`. No inline `style=""`. Stylelint and
@@ -158,7 +160,7 @@ tests/                      Playwright end-to-end and accessibility tests
    scripts or tracking. Third-party content (maps, videos) only through a
    click-to-load facade like `MapEmbed`, an allowed frame in the CSP, and a
    privacy policy section. Social media: self-hosted images that link out
-   (`InstagramGallery`), no embed widgets.
+   (like the demo's `InstagramGallery`), no embed widgets.
 5. **Icons:** only Phosphor via `<Icon name="..." />` (names at
    phosphoricons.com, type-checked). Never emoji as icons.
 6. **Interactive components** (accordion, tabs, menu drawer, form fields,

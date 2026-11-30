@@ -134,14 +134,19 @@ voices convince more and keep trust.
      `src/assets/brand/logo-mark.svg` (square, simple; see logo-design for
      how to prepare a supplied logo).
    - **design-theme** to set colors and fonts from BRAND.md.
+   - **design-sections** to design this site's own sections (the demo's
+     are deleted, never reused).
    - **design-pages** to replace every demo page, with **write-copy** for
      every word.
    - **legal-documents** for imprint and privacy policy.
    - **quality-check**, then show them the result.
 4. Remove the demo: delete pages they don't need (and their `pages.ts`
-   entries), replace or delete the demo images in `src/assets/images`, and
-   run `npm run check:launch`: it lists every file that still mentions the
-   demo, every demo image and every open `TODO:`. The tests and Lighthouse
+   entries), delete every demo section in `src/components/sections` once
+   the new ones are built (all of them, even ones that look close enough),
+   replace or delete the demo images in `src/assets/images`, and run `npm
+run check:launch`: it lists every file that still mentions the demo,
+   every section still marked `@demo-section`, every demo image and every
+   open `TODO:`. The tests and Lighthouse
    find pages and components on their own, so they need no edits.
 
 ## 4. Show and iterate

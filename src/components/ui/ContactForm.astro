@@ -1,0 +1,82 @@
+---
+/**
+ * The contact form, handled by Netlify Forms: no server code, spam filtering
+ * (honeypot) included, submissions show up in the Netlify dashboard and can be
+ * emailed to the owner (see the `deploy-netlify` skill). Labels, errors and the
+ * button come from `src/config/ui-text.ts`; the thank-you page is `paths.thanks`.
+ * Place it inside a section of your own design (design-sections skill).
+ */
+import { paths } from "../../config/pages.ts";
+import { ui } from "../../config/ui-text.ts";
+import Button from "./Button.astro";
+import FormField from "./FormField.astro";
+
+interface Props {
+  /** Options for the "What can we help with?" question. Leave out to hide it. */
+  topics?: readonly { value: string; label: string }[];
+}
+
+const { topics = [] } = Astro.props;
+---
+
+<form
+  name="contact"
+  method="POST"
+  action={paths.thanks}
+  data-netlify="true"
+  netlify-honeypot="company-website"
+  class="form"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="visually-hidden" aria-hidden="true">
+    <label>
+      {ui.honeypot} <input type="text" name="company-website" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  <div class="form-row">
+    <FormField label={ui.formName} name="name" required autocomplete="name" />
+    <FormField
+      label={ui.formEmail}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      invalidMessage={ui.formEmailInvalid}
+    />
+  </div>
+  <FormField label={ui.formPhone} name="phone" type="tel" autocomplete="tel" description={ui.formPhoneHelp} />
+  {topics.length > 0 && <FormField label={ui.formTopic} name="topic" type="radio" options={topics} />}
+  <FormField label={ui.formMessage} name="message" type="textarea" required />
+  <p class="privacy-note">
+    {ui.formPrivacyBefore} <a href={paths.privacy}>{ui.privacyPolicy}</a>.
+  </p>
+  <div>
+    <Button type="submit" size="lg" iconEnd="paper-plane-right">
+      {ui.formSend}
+    </Button>
+  </div>
+</form>
+
+<style>
+  .form {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .form-row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .privacy-note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @container (min-width: 36rem) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

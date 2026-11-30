@@ -75,8 +75,8 @@ Sources: [no-ai-slop/references.md](../no-ai-slop/references.md).
 - **No hyphenation in English, and never in ledes.** In practice browsers
   still split ordinary English words ("busi-nesses", "elec-tricians"), so
   `global.css` turns hyphenation off for `:lang(en)` running text. Ledes
-  and other large intro text use `hyphens: manual` in every language (see
-  `Hero`, `PageHeader`): a broken word in the first paragraph looks sloppy.
+  and other large intro text use `hyphens: manual` in every language (set
+  it in every section that holds a lede): a broken word in the first paragraph looks sloppy.
   German body text keeps `hyphens: auto`. Check the hero lede at 390 px.
 
 ## Line height and spacing

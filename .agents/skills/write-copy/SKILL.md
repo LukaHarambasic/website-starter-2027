@@ -136,8 +136,8 @@ sound like you?" Write in the website language from `BRAND.md`.
 - No testimonials yet is fine: photos and facts carry the page. Never fake
   them (no-ai-slop, "Fake proof").
 - **Proof** appears where it does its job, once per page: a number, a
-  rating or a claim is not repeated as padding (a `Stats` row never repeats
-  the lede above it or the hero's proof list, and a founding year is not a
+  rating or a claim is not repeated as padding (a row of numbers never
+  repeats the lede above it or the first screen's proof, and a founding year is not a
   stat). Two places may repeat a fact on purpose, because they are read on
   their own: an **FAQ answer** states the fact again in its first sentence,
   and the **closing band** repeats the main action. Nowhere else.

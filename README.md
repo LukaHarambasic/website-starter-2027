@@ -83,9 +83,12 @@ impeccable, taste-skill and hallmark (with credits) are listed in
 
 **Two demos.** `main` holds Brightfield Solar (English). The
 `demo/construction` branch holds Holtkamp Bau (German, `/leistungen/`,
-Impressum, Datenschutz). It differs from `main` only in content: config,
-pages, `BRAND.md`, images, fonts and legal texts. Shared code (components,
-scripts, tests, skills) is changed on `main` and merged into the branch:
+Impressum, Datenschutz). It differs from `main` in content: config,
+pages, sections, `BRAND.md`, images, fonts and legal texts. Each site,
+demos included, has its own sections in `src/components/sections` (the
+demo's are marked `@demo-section` and get replaced for a new business).
+Shared code (the blocks in `src/components/ui`, layout, scripts, tests,
+skills) is changed on `main` and merged into the branch:
 
 ```bash
 git worktree add ../website-demo-construction demo/construction

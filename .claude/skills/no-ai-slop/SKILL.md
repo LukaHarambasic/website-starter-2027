@@ -82,10 +82,15 @@ machine-checkable versions; "error" there means fix before showing anyone.
 
 ### Layout and components
 
-- **Centered hero, everything stacked, generic sans.** Use the `Hero`
-  section: clear h1 saying what and where, one primary action, a real photo.
+- **Centered hero, everything stacked, generic sans.** A hero posture
+  chosen for this business (design-sections): clear h1 saying what and
+  where, one primary action, the strongest real thing it can show.
+- **The generated skeleton**: hero with text left and photo right, three
+  icon cards, a split with check marks, a number row, steps, three boxed
+  reviews, FAQ, closing band, in that order. The design-sections skill
+  calls it "the rut"; build the site's own sections instead.
 - **Pill badge above the h1** ("New", "Trusted by 500+", sparkles). Put
-  proof next to the button as specific facts (the Hero `proof` list).
+  proof next to the button as specific facts.
 - **Three identical cards, each with an icon tile on top**, by default.
   Vary by content: photos of the real service, a price per item, a short
   list, or two items told properly instead of three thin ones.
@@ -93,9 +98,9 @@ machine-checkable versions; "error" there means fix before showing anyone.
   from spacing and headings. (A neutral rule beside a long quote is fine.)
 - **Stat banner row of round numbers** under the hero. Put specific,
   sourced numbers where they prove a claim ("1,812 systems since 2016").
-  The Stats section is fine once, with real figures.
+  A row of numbers is fine once, with real figures not shown elsewhere.
 - **Numbered "01 / 02 / 03" for things that are not a sequence.** Numbers
-  only for real steps (the Steps section).
+  only for real steps the customer goes through.
 - **Bento grids, cards inside cards, everything in a card**, one radius and
   one shadow on everything. Use the grid and spacing scale; cards only for
   clickable or comparable items.

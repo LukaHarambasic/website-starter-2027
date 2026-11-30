@@ -1,12 +1,14 @@
 ---
 name: design-components
-description: Rules for the reusable building blocks (src/components/ui and src/components/sections): reuse, extend or create, token styling, container queries, accessibility, ui-sdk for anything interactive, and the standard UX patterns. Use before creating or changing any component, button, card, form field, navigation, section layout or interactive element.
+description: Rules for the shared building blocks (src/components/ui) and for how every component is built - reuse, extend or create, token styling, container queries, accessibility, ui-sdk for anything interactive - plus the one list of standard UX patterns. Use before creating or changing any block, button, card, form field, navigation or interactive element, and alongside design-sections when building a site's own sections.
 ---
 
 # Design components
 
-The site stays consistent because **every page is assembled from the same
-small set of components**. You own this set. The owner never sees the word
+The site stays consistent and accessible because **every section is built
+from the same small set of shared blocks**. The blocks are shared by every
+site made from the template; the sections on top of them are each site's
+own (design-sections skill). You own both. The owner never sees the word
 "component"; for them you "add a section with customer quotes" or "make the
 buttons rounder everywhere".
 
@@ -14,13 +16,15 @@ Always also apply the **no-ai-slop** skill.
 
 ## The inventory
 
-**Blocks** (`src/components/ui/`): `Button`, `Icon`, `Container`, `Section`,
-`SectionHeading`, `Grid`, `Card`, `Badge`, `Media`, `Prose`, `Logo`,
-`FormField`, `Accordion`, `Tabs`, `ThemeSwitch`, `MapEmbed`.
+**Blocks** (`src/components/ui/`, shared): `Button`, `Icon`, `Container`,
+`Section`, `SectionHeading`, `Grid`, `Card`, `Badge`, `Media`, `Prose`,
+`Logo`, `FormField`, `ContactForm`, `Accordion`, `Tabs`, `ThemeSwitch`,
+`MapEmbed`.
 
-**Sections** (`src/components/sections/`): `Hero`, `PageHeader`,
-`FeatureGrid`, `Split`, `Stats`, `Steps`, `Testimonials`, `Faq`,
-`PricingPlans`, `Team`, `InstagramGallery`, `ContactSection`, `CtaBand`.
+**Sections** (`src/components/sections/`, this site's own): designed per
+site with the design-sections skill. The demo's sections are marked
+`@demo-section`; read them as examples of how blocks are combined, never
+reuse them for a new business.
 
 **Layout** (`src/components/layout/`): `Header` (with the mobile menu
 drawer), `Footer`.
@@ -30,14 +34,21 @@ top of each file.
 
 ## Decision order
 
-1. **Reuse** an existing section with different content.
-2. **Extend** it with a small, well-named prop (`reverse`, `tone`, `cols`,
-   an optional slot) when the need is a variation of the same thing.
-3. **Create** a new section only for a genuinely new content type (e.g. a
-   timetable, a menu card, a service-area list). Build it from existing
-   blocks. Create a new block only if no block fits.
-4. Never style one-off markup inside a page file. If a page needs it, it's a
-   component.
+**Blocks:**
+
+1. **Reuse** an existing block.
+2. **Extend** it with a small, well-named prop (`tone`, `plain`, `size`, an
+   optional slot) when the need is a variation of the same thing.
+3. **Create** a new block only when several sections would need the same
+   markup and behaviour (an opening-hours table, a price row). Blocks hold
+   no site content and no site-specific look beyond the theme tokens.
+
+**Sections:** design them for this site's content (design-sections skill).
+Within one site, reuse a section on several pages when the content is the
+same kind; give it a prop for the variation.
+
+Never style one-off markup inside a page file. If a page needs it, it's a
+section.
 
 ## Standard patterns only
 
@@ -91,8 +102,7 @@ how this site works. Use the patterns they know from every good website:
   reads as the end of the page.
 - Boxes only for things that are clickable or compared side by side (a
   linked service, a price plan, a quote). Everything else is a plain item
-  (`Card plain`, which `FeatureGrid` uses automatically when no item has
-  `href`), not a grid of identical tiles (design standard C8).
+  (`Card plain`), not a grid of identical tiles (design standard C8).
 - Never give a box that holds text a fixed `aspect-ratio` or `height` with
   `overflow: hidden`. Text grows with zoom, translation and narrow columns,
   and gets clipped (this broke `MapEmbed` once). Use `min-height` or apply
@@ -111,7 +121,7 @@ how this site works. Use the patterns they know from every good website:
 - Semantic elements first: `section` with `aria-labelledby` its heading,
   lists for lists (`Grid as="ul"`), `dl` for label/value pairs, `figure` +
   `blockquote` for quotes, `address` for addresses.
-- Exactly one `h1` per page (Hero or PageHeader). Headings never skip a
+- Exactly one `h1` per page (in the page's first section). Headings never skip a
   level; sections use `h2`, items inside them `h3`.
 - Every interactive element: visible focus (`:focus-visible` uses
   `var(--focus-ring)` plus `outline: 2px solid transparent` so it also shows
@@ -159,8 +169,9 @@ the existing `Button` is a native `<a>`/`<button>`.
 The rule is `AGENTS.md` hard rule 4. In practice: build a click-to-load
 facade like `MapEmbed.astro` (nothing loads until the visitor clicks),
 allow only that frame in the CSP in `astro.config.ts`, and add the service
-to the privacy policy (legal-documents skill). Social media works like
-`InstagramGallery.astro`.
+to the privacy policy (legal-documents skill). Social media: hand-picked,
+self-hosted images that link out to the profile (the demo's
+`InstagramGallery.astro` shows how).
 
 ## Finish
 

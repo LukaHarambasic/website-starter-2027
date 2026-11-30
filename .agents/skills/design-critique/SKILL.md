@@ -105,14 +105,15 @@ Match the problem (or the owner's words) to one move. Do one move per pass,
 show it, then decide the next. **Scope is sovereign:** touch only what the
 move targets; everything else stays exactly as it is.
 
-| The owner says / you found                           | Move                                                      |
-| ---------------------------------------------------- | --------------------------------------------------------- |
-| "Almost there", before launch, small inconsistencies | **Polish**                                                |
-| "Too much", "loud", "busy", "overwhelming"           | **Quieter**                                               |
-| "Boring", "flat", "could be anyone", "generic"       | **Bolder**, then **back to brand** if it's about material |
-| "Cluttered", "too long", "what am I supposed to do?" | **Distill**                                               |
-| "I don't get it", "people keep asking us about …"    | **Clarify**                                               |
-| "Doesn't feel like us", "not my business"            | **Back to brand**                                         |
+| The owner says / you found                                  | Move                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------- |
+| "Almost there", before launch, small inconsistencies        | **Polish**                                                |
+| "Too much", "loud", "busy", "overwhelming"                  | **Quieter**                                               |
+| "Boring", "flat", "could be anyone", "generic"              | **Bolder**, then **back to brand** if it's about material |
+| "Cluttered", "too long", "what am I supposed to do?"        | **Distill**                                               |
+| "I don't get it", "people keep asking us about …"           | **Clarify**                                               |
+| "Doesn't feel like us", "not my business"                   | **Back to brand**                                         |
+| "Looks like every other site", the rut from design-sections | **Rebuild sections**                                      |
 
 ### Polish
 
@@ -183,6 +184,15 @@ needed now, the next action, the context that changes the decision, the
 right tone. Say each idea once. Button labels name what happens. Errors say
 what failed and how to fix it. Ask before changing a price, a legal
 statement or a trade term.
+
+### Rebuild sections
+
+When the shape is the problem (the page follows the generated skeleton, or
+looks like the demo or another site from this template), words won't fix
+it. Re-plan the affected sections with the design-sections skill: a
+different hero posture, different compositions for the offer and the
+proof, one signature section. Keep the content and the facts; change how
+they are shown. Then compare before and after.
 
 ### Back to brand
 

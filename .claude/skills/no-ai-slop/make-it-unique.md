@@ -9,7 +9,7 @@ unmistakably the owner's own.
    anecdotes: why they started, the first job, a customer they remember, a
    mistake that changed how they work, what they refuse to do. Use their own
    words (short quotes), their name and their face on the About page and in
-   a Split section on the home page.
+   a section of the home page.
 2. **Specific facts everywhere.** Prices or price ranges, lead times,
    response times, years, counts, service area by district or town,
    certifications with the issuer. Numbers with units.

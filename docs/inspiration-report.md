@@ -245,3 +245,21 @@ Still open: boxed testimonials that nobody can click (component), a
 dedicated reviews link instead of the map URL, the "Most chosen" pricing
 label (fixed on the Brightfield branch), and letting a critique change
 structure rather than only words.
+
+## 7. Own sections per site (2026-11-30)
+
+A fresh solar demo built from scratch with the updated skills still looked
+like the first demo: the words were new, the page was not. The cause was
+the template, not the copy skills: every site was assembled from the same
+14 prebuilt sections, each with one layout, in an order design-pages fixed.
+
+Now the blocks in `src/components/ui` stay shared (with the contact form
+moved into a `ContactForm` block), and the sections are each site's own.
+The new **design-sections** skill takes hallmark's hero postures,
+compositions and variety rules, taste-skill's photo compositions for
+places, and impeccable's squint and skeleton tests, limited to familiar
+patterns. It names the generated skeleton ("the rut") so agents can avoid
+it. The demo's sections are marked `@demo-section`; `npm run check:launch`
+lists them until a new site has replaced them. design-pages no longer
+prescribes a home-page order, and design-critique gained a "rebuild
+sections" move.

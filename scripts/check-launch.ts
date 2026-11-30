@@ -40,6 +40,8 @@ for (const file of sources) {
   const text = readFileSync(file, "utf8");
   const demo = DEMO_MARKERS.find((marker) => text.includes(marker));
   if (demo) problems.push(`${file} still contains demo content ("${demo}").`);
+  if (text.includes("@demo-section"))
+    problems.push(`${file} is a demo section. Design this site's own sections (design-sections skill) and delete it.`);
   const todos = text.split("\n").filter((line) => /\bTODO:/.test(line)).length;
   if (todos > 0) problems.push(`${file} has ${String(todos)} open TODO note(s). Resolve them with the owner.`);
 }
