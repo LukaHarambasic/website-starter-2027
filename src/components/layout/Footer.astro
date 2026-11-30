@@ -95,6 +95,11 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
       ))}
     </ul>
   </div>
+  {site.demoNotice && (
+    <p class="demo-notice">
+      <span>{site.demoNotice}</span>
+    </p>
+  )}
 </footer>
 
 <style>
@@ -164,6 +169,18 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
     height: 2.75rem;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-full);
+  }
+
+  .demo-notice {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 0 clamp(var(--space-4), 4vw, var(--space-6)) var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .demo-notice span {
+    display: block;
+    max-width: var(--measure);
   }
 
   .footer-bottom {
