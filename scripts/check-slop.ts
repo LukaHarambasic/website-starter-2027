@@ -17,6 +17,15 @@ interface Rule {
   name?: string;
   message: string;
   severity: "error" | "warning";
+  /**
+   * Budget per file: a device that is fine once becomes a tell when
+   * repeated, so the rule only reports when it matches more than `max`
+   * times on one page. Idea from taste-skill's device budget
+   * (github.com/Leonxlnx/taste-skill, MIT, references/copy-voice.md).
+   */
+  max?: number;
+  /** Where the rule's idea comes from (credit only, not used by the check). */
+  source?: string;
 }
 
 interface Rules {
@@ -55,7 +64,9 @@ const scan = (text: string, where: string, list: Rule[] | undefined) => {
     if (!rule.pattern) continue;
     // No "u" flag: the emoji rules use surrogate-pair ranges.
     const regex = new RegExp(rule.pattern, "gi");
-    for (const match of text.matchAll(regex)) {
+    const matches = [...text.matchAll(regex)];
+    if (rule.max !== undefined && matches.length <= rule.max) continue;
+    for (const match of matches) {
       findings.push({ severity: rule.severity, where, message: rule.message, match: match[0].slice(0, 60) });
     }
   }

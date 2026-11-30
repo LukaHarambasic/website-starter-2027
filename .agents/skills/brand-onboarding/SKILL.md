@@ -57,8 +57,10 @@ Use a multiple-choice tool when available. Always offer a default.
 5. **Main goal of the website:** call, book, request a quote, visit the shop,
    buy, sign up. Pick one primary action and at most one secondary.
 6. **Tone of voice:** offer 3 to 4 short sample sentences written for _their_
-   business in different tones (for example warm and personal / calm expert /
-   bold and confident / playful) and let them pick or mix. Also ask: "you"
+   business, each in a different register from
+   [voice-registers.md](../write-copy/voice-registers.md) (start with the ones its trade
+   table suggests), and let them pick or mix. Don't name the registers; show
+   the sentences. Also ask: "you"
    formal or informal (for languages with that distinction)? Any words to
    avoid?
 7. **Look and feel:** 3 adjectives for how the site should feel. Existing
@@ -107,6 +109,12 @@ voices convince more and keep trust.
    headings, and add a "Story" section with the owner's story in a few
    sentences. Set "Onboarding: done" and record their conversation language.
    List anything unknown under "Open questions for the owner".
+   Add a **"Material on hand"** section with three lines: _real_ (facts,
+   numbers, reviews, certificates the owner confirmed), _pictures_ (which
+   photos exist and what they show) and _absent_ (proof we do not have: no
+   reviews yet, no team photos, no prices published). Later sessions read
+   "absent" as "do not fill this with something invented".
+   <!-- Source: impeccable (pbakaus/impeccable, Apache-2.0) PRODUCT.md "Evidence on Hand" with stated absences (skill/reference/init.md); hallmark (nutlope/hallmark, MIT) SKILL.md Step 2 "real / pictures / absent"; taste-skill (Leonxlnx/taste-skill, MIT) fact sheet (references/copy-voice.md). -->
 2. Update `src/config/site.ts`: name, tagline, description (one factual
    sentence: who, what, where), url (keep the netlify.app placeholder until
    the domain is known), locale and ogLocale, contact, opening hours, legal,
@@ -126,7 +134,8 @@ voices convince more and keep trust.
      `src/assets/brand/logo-mark.svg` (square, simple; see logo-design for
      how to prepare a supplied logo).
    - **design-theme** to set colors and fonts from BRAND.md.
-   - **design-pages** to replace every demo page and write the copy.
+   - **design-pages** to replace every demo page, with **write-copy** for
+     every word.
    - **legal-documents** for imprint and privacy policy.
    - **quality-check**, then show them the result.
 4. Remove the demo: delete pages they don't need (and their `pages.ts`

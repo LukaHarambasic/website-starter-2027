@@ -41,6 +41,25 @@ included because they show what designers currently read as "AI-made".
   purple-to-blue gradients, cyan on dark, cards in cards, gray text on color,
   icon tile above every heading, every button primary, bounce easing,
   modals by default.
+- **Impeccable, re-read 2026-11-30** (commit `e133001`, Apache-2.0).
+  Adopted: color strategy before colors, "the rut" and the spent warm look
+  (cream, serif italic, terracotta), "Evidence on hand" with stated
+  absences, the isolated fresh reviewer, hard offset shadows and SVG grain
+  as tells, four more reflex fonts. Full analysis:
+  `docs/inspiration-report.md`.
+- **taste-skill (tasteskill 2.5)**. Leonxlnx, GitHub Leonxlnx/taste-skill
+  (commit `952435f`, MIT, read 2026-11-30).
+  https://github.com/Leonxlnx/taste-skill
+  Second-generation copy tells (virtue words, invented specifics, origin
+  template, process talk, contrast-frame substitutes), the over-correction
+  table, per-page device budgets, twelve copy registers with a trade table,
+  copy moves for heroes and About pages, an owner's photo shot list.
+- **Hallmark**. nutlope, GitHub nutlope/hallmark (v2.0.0, commit
+  `04977e1`, MIT, read 2026-11-30). https://github.com/nutlope/hallmark
+  Page anatomy by visitor job (book, visit, buy, hire, join), "the stock
+  close", themes described as materials, the mirror test, imagery rules
+  (deletion test, a photo never stands in for a customer), numbered gates
+  for a lint (`100vw`, the named look, the echo).
 - **Spot the Slop: A UI Designer's Guide to Fixing AI Defaults**. Kosta
   Canatselis, 2026-07-23.
   https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c
@@ -161,6 +180,14 @@ These skills link here instead of citing sources inline.
   Martians' landing page study, Web Anatomy's 2026 hero analysis, Vercel's
   writing guidelines (2026), Unbounce conversion benchmarks, Google's and
   Bing's 2026 guidance on AI search.
+- **write-copy:** taste-skill's copy system (fact sheet, voice card,
+  registers, moves, rival test), hallmark's "three tests a line", impeccable's
+  clarify reference, plus the design-pages sources above (it took over that
+  skill's copy section).
+- **design-critique:** impeccable's critique, audit, polish, bolder,
+  quieter, distill and clarify references, hallmark's pre-emit critique,
+  fresh-context reviews and closing material ask, taste-skill's capped
+  gate rounds; scored against `docs/design-standards.md`.
 - **typesetting:** Chrome Modern Web Guidance (typography, text layout,
   2026), web.dev "Responsive typography" (2025), Vercel Web Interface
   Guidelines (2026), Bringhurst's "Elements of Typographic Style", WCAG 2.2
@@ -197,5 +224,15 @@ These skills link here instead of citing sources inline.
   allows numbers for true sequences. This template keeps the Steps section
   for real processes and the Stats section for confirmed figures, without
   colored side borders.
+- **impeccable, taste-skill and hallmark vs this template.** taste-skill
+  requires hover lifts, image zoom and hero entrances; we keep state
+  feedback only. hallmark and taste-skill deal themes at random and fill
+  pages with stock photos; we derive variety from the owner's real business
+  and use labelled placeholders. hallmark flags the standard header as
+  "chrome by reflex" and fails every en dash; we keep the standard header
+  (AGENTS.md rule 0) and correct German dashes. taste-skill pairs Fraunces
+  with bakeries while impeccable lists it as a reflex font; we keep it as a
+  warning that needs a reason in `BRAND.md`. Details:
+  `docs/inspiration-report.md`.
 - **Not found:** no Smashing Magazine or Developers Digest article on this
   topic turned up in the searches; they are not cited.

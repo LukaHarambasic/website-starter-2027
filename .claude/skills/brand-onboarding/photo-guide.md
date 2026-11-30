@@ -23,6 +23,16 @@ make the site unmistakably yours. A good phone is all you need.
    products. 3 to 6 of these.
 5. **Before and after**, if your work changes something visibly.
 
+<!-- Source: taste-skill (Leonxlnx/taste-skill, MIT) references/photos.md (shot list, one light, trade clichés); hallmark (nutlope/hallmark, MIT) references/imagery.md (one subject per frame). -->
+
+A quick shot list that works for almost any place: the shop front straight
+on, the room seen from the door, the counter or workbench, three products on
+one surface, hands at work, one close detail. One subject per photo.
+
+Skip the photos every business in your trade already has (coffee art from
+above, beans filling the frame, a hard hat on plans): show what only your
+place looks like.
+
 ## How to take them with a phone
 
 - **Hold the phone sideways** (landscape) for most photos; portraits of people
@@ -31,8 +41,10 @@ make the site unmistakably yours. A good phone is all you need.
   never behind the person. Overcast days are perfect outdoors.
 - **Clean lens, steady hands.** Wipe the lens; tap the screen on the subject
   to focus.
-- **No zoom, no filters, no flash.** Walk closer instead of zooming. We'll
-  adjust colors gently if needed.
+- **No zoom, no filters, no flash.** Use the normal (1×) lens and walk
+  closer instead of zooming. We'll adjust colors gently if needed.
+- **Same light for the set.** Take them on the same day or in similar light,
+  so the photos look like they belong together.
 - **Tidy the background.** Remove clutter, bins, cables, other brands' logos.
 - **Take many.** 10 shots of the same scene, we'll pick the best one.
 - **People:** natural poses, looking at their work or at each other; ask

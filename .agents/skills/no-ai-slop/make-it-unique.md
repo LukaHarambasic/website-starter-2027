@@ -25,9 +25,9 @@ unmistakably the owner's own.
 6. **Brand-grounded color and type.** Colors taken from something real in
    the business; a typeface that fits the trade (sturdy grotesk for a
    workshop, bookish serif for a bookshop). How: design-theme skill.
-7. **Real reviews**, set up as the design-pages skill describes ("Proof and
+7. **Real reviews**, set up as the write-copy skill describes ("Proof and
    trust").
-8. **Helpful microcopy**, as in the design-pages skill ("Microcopy").
+8. **Helpful microcopy**, as in the write-copy skill ("Microcopy").
 9. **Craft details.** The typesetting skill covers numerals, quotes,
    ellipses, non-breaking spaces and local formats. Also: the same term for
    the same thing everywhere (Vercel guidelines).

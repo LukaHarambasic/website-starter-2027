@@ -33,6 +33,22 @@ brand will be remembered for. Then review the plan: anything that "could
 apply to any similar business" gets replaced with a choice grounded in this
 business (its materials, place, trade, customers).
 
+<!-- Source: hallmark (nutlope/hallmark, MIT) theme "material" lines and "It is not…" (references/themes/*.md), mirror test (SKILL.md Step 2); impeccable (pbakaus/impeccable, Apache-2.0) "the rut" (skill/reference/new-work-world.md). -->
+
+Add two lines to the plan:
+
+- **The material sentence:** the palette and type in words taken from the
+  trade's own objects, then what it is not. "Bread-crust brown on flour-sack
+  white, the blue of the bakery's enamel sign for buttons; set in a sturdy
+  grotesk like the price boards. Not a rustic farmhouse page, not a café
+  chain." If you can't name a real object behind a color, the color is a
+  guess.
+- **The rut:** the look this trade always gets (green and leaves for
+  gardeners, blue and white for dentists, black and gold for barbers) and
+  its predictable opposite. Neither is banned, but if your plan is one of
+  them, it needs a reason from this business. Then run the mirror test from
+  the no-ai-slop skill: would the same trade next door get these tokens?
+
 ### 2. Colors
 
 - Start from the owner's 1 to 2 brand colors (or propose 2 to 3 directions
@@ -40,8 +56,21 @@ business (its materials, place, trade, customers).
   of swatches: page background, surfaces (`surface`, `surfaceMuted`), text and
   muted text, `primary` (actions, links, focus), `accent` (sparse highlights,
   the bold moment), borders, `danger`/`success`, and an `surfaceInverse` band.
+- **Pick a color strategy before the colors** (impeccable): _restrained_
+  (tinted neutrals and one accent, the default for most small businesses),
+  _committed_ (one strong brand color owns whole regions, like a shop front
+  or a van livery), _full palette_ (three or four named roles, for playful
+  or children's brands) or _drenched_ (the surface is the color; rarely
+  right here). Write the choice in `BRAND.md`.
+  <!-- Source: impeccable skill/reference/new-work.md step 4 and colorize.md (color strategy). -->
 - The strongest color owns **one deliberate role or region**. Don't spend the
   action color on decoration; don't scatter tiny accents everywhere.
+- **The warm default is spent.** For warm, family, food or bookish
+  businesses, models reach for cream paper, a high-contrast serif with
+  italic accents and a terracotta or clay accent. If your plan lands there
+  and the brand didn't bring it, move one axis: the accent first, then the
+  background, then the display face.
+  <!-- Source: impeccable skill/reference/new-work.md ("Treat that first palette as already spent"); hallmark references/gates.md gate 65 ("the named look"). -->
 - Neutrals: tint them slightly toward the brand hue only when it adds
   cohesion; plain warm or cool grays are fine. Never washed-out gray text on
   colored surfaces.

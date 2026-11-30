@@ -27,12 +27,17 @@ Use it **before** any visual or copy change, **while** building, and as the
 - **The swap test:** put a competitor's name in place of the business name.
   Anything that still reads as true is generic: rewrite it with a fact, a
   photo or the owner's own words.
+  <!-- Source: hallmark (nutlope/hallmark, MIT) "mirror test", impeccable (pbakaus/impeccable, Apache-2.0) "could an unrelated product use it unchanged?", taste-skill (Leonxlnx/taste-skill, MIT) "nine other trades". -->
+- **The mirror test, for design too:** would the same business two streets
+  away (another bakery, another electrician) get these exact colors, fonts
+  and page shape from you? If yes, change one decision and ground it in
+  something only this business has (its shop front, van, materials, street).
 - **Spend boldness in one place** (Anthropic frontend-design skill): the one
   bold thing recorded in `BRAND.md` (a color band, a photo treatment, a
   recurring detail), used consistently and once per page at most.
   Everything else stays calm and precise.
 - **Authentic, not salesy.** Overselling is slop too. The rule is
-  `AGENTS.md` section 0; the design-pages skill applies it to copy.
+  `AGENTS.md` section 0; the write-copy skill applies it to copy.
 - **Make it unique** with the owner's story, real facts, photos, voice and
   local detail: [make-it-unique.md](make-it-unique.md).
 
@@ -118,6 +123,20 @@ machine-checkable versions; "error" there means fix before showing anyone.
   "AI-generated" label for EU visitors (EU AI Act Art. 50, from 2 Aug 2026).
 - **Decorative hero image that says nothing.** The hero photo shows the
   product, the work, the place or the people.
+  <!-- Source: hallmark references/imagery.md (deletion test, one subject a frame, F9, gate 68); taste-skill references/photos.md (one light across the set, trade clichés). -->
+- **A picture that fails the deletion test:** take it away in your head; if
+  the section says the same thing, the picture is too weak, too small or off
+  subject. One subject per frame, cropped tight, one light and color
+  treatment across the whole set.
+- **A photo standing in for a person it isn't**: a stock face next to a
+  review, a model as "our team". A review stands on its words and name.
+- **A row of empty frames** for things there are no photos of yet (six team
+  portraits, ten products): one labelled placeholder is honest, a grid of
+  them is a wireframe. Set the team in type (names, roles, one line each)
+  until the photos arrive.
+- **The trade's stock shot**: latte art from above, coffee beans filling the
+  frame, flour thrown on black, a hard hat on blueprints, a stethoscope on a
+  desk. Show this café's counter, this workshop's bench.
 
 ### Motion
 
@@ -164,6 +183,65 @@ machine-checkable versions; "error" there means fix before showing anyone.
 - **Headline restated by the paragraph under it**, Title Case headings (in
   English), "A · B · C" meta strings, placeholder names (John Doe, Acme).
 
+### Copy: the newer tells
+
+<!-- Source: taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md "Second generation" and "Over-correction", references/copy-voice.md device budget. Rewritten for small-business sites. -->
+
+These look like good copy, which is why they survive review. One proves
+little; clusters and repeats are the signal. Several are machine rules with
+a per-page budget (`max` in `banned-patterns.json`).
+
+- **Virtue words about yourself**: "we're honest", "genuinely", "truly",
+  "transparent", "reliable", "caring". The site never calls itself honest;
+  it shows it with a fact or an admission ("We don't do flat roofs").
+  Literal uses stay ("a quiet room", "calm water"). This is the trap of
+  `AGENTS.md` section 0: be authentic, never say it.
+- **Invented specifics**: "Batch No. 047", "6:12 a.m. from the window of
+  Room 9", a customer's first name. Detail persuades, so models invent it.
+  Only details from the owner or `BRAND.md`; without them, a plainer line.
+- **The origin template**: "In [year], [two first names] found [an old
+  workshop] and kept [one original detail]." Use the owner's real story with
+  its odd specifics; with no story, no story section.
+- **Process talk**: "Below you'll find", "In this section", "Here are 3
+  reasons", "Scroll down". The page never talks about itself.
+- **The reveal**: "The result? Three hours saved." "One thing changed:
+  everything." State it.
+- **The -ing rider**: ", ensuring a smooth start", ", giving you peace of
+  mind". End the sentence at the fact.
+- **Contrast frames and their substitutes**: "not X but Y" comes back as
+  "rather than", "instead of", "without the". At most two per page; state
+  the positive fact.
+- **Negation runs**: "No forms, no waiting, no surprises." Once per page at
+  most, and only when each item is a refusal the customer can check.
+- **Two-fragment headings**: "Twelve rooms. Three ways to stay." Once per
+  page at most. Name what the section holds instead.
+- **The stat strip**: three or four numbers over one-word labels under the
+  hero. Each number goes into the sentence it proves.
+- **Repeats of the same line**: "since 2011", "reply within one working
+  day" on every section. Once, where it does its job, worded the same.
+- **Footer sign-offs and puns on the name**: "Baked with love in Leipzig",
+  a brand called Kiln that "fires" every section. The footer is facts.
+- **Perfect evenness**: every card the same length, every paragraph the
+  same arc. Spend words where the owner knows the most.
+- **Exclamation marks** in body copy. One per page at most.
+
+**Over-correction.** Every ban breeds a new habit. Check for these too:
+
+| Rule applied         | Habit it breeds                      | Counter                                 |
+| -------------------- | ------------------------------------ | --------------------------------------- |
+| No em dashes         | Comma splices, only full stops       | Colons and brackets where natural       |
+| No "not X but Y"     | "rather than", "instead of"          | State the positive fact alone           |
+| No buzzwords         | "quietly", "honest", "carefully"     | A fact in place of any adjective        |
+| Avoid lists of three | Everything in pairs                  | As many items as are true               |
+| Be specific          | Invented numbers and anecdotes       | Facts from the owner, or a plainer line |
+| Short sentences      | A drumbeat of fragments              | One sentence per section may run long   |
+| Add personality      | A joke at the end of every paragraph | End on information; humour in microcopy |
+
+**Not tells** (leave them): plain "is" and "has", a list of three when there
+are three things, a narrow superlative the owner can prove ("the only
+bakery on our street that opens at six"), the owner's own words, a refrain
+used on purpose.
+
 ## Final review: the slop score
 
 Run this before you show the owner anything. Each "yes" is one point.
@@ -191,6 +269,10 @@ Run this before you show the owner anything. Each "yes" is one point.
    - [ ] A buzzword, a template phrase, an em dash, a rhetorical question?
    - [ ] A generic button or link label ("Learn more", "Submit")?
    - [ ] A sentence that passes the swap test (true for any competitor)?
+   - [ ] A design the same trade next door would get too (mirror test)?
+   - [ ] A virtue word about the business, an invented detail, process
+         talk, or a device used more often than its budget (newer tells)?
+   - [ ] A picture that fails the deletion test, or a stock trade shot?
    - [ ] A section without one specific fact, photo or quote from this
          business?
    - [ ] An image that doesn't show what its section is about, or the
@@ -203,6 +285,12 @@ Run this before you show the owner anything. Each "yes" is one point.
    groups still read in that order.
 4. **Owner test:** would the owner recognise their business in every
    section, and say every sentence out loud?
+5. **Fresh eyes** (when your tools can start a subagent): give a new
+   reviewer with no conversation history the screenshots at 390 px and
+   1440 px, `BRAND.md` and `docs/design-standards.md`, and ask for the
+   three weakest points. A reviewer that has read your conversation shares
+   your optimism. Fix what it finds that holds up; don't argue it away.
+   <!-- Source: impeccable reference/critique.md (isolated reviewer) and hallmark references/gates.md § 6 (fresh-context finish review). -->
 
 ## Explaining changes to the owner
 

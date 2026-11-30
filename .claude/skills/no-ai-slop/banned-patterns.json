@@ -134,6 +134,64 @@
       "pattern": "\\b(?:limited time|act now|hurry (?:up|now)|don['\\u2019]t miss out|only \\d+ (?:spots|slots|places) left|last chance|book now before|nur noch \\d+ (?:pl\\u00E4tze|termine)|jetzt zuschlagen|nicht verpassen)\\b",
       "message": "Pressure or fake urgency. Use a calm, friendly invitation instead (\"Call us, we're happy to advise\").",
       "severity": "warning"
+    },
+    {
+      "pattern": "\\b(?:we(?:['’]re| are)|i(?:['’]m| am)|our (?:team|company|business|prices?|work) (?:is|are)) (?:(?:always|very|completely|totally) )?(?:honest|transparent|genuine|authentic|reliable|dependable|trustworthy|thoughtful|caring|dedicated|committed)\\b|\\b(?:genuinely|truly)\\b|\\bwir sind (?:(?:immer|absolut|völlig) )?(?:ehrlich|transparent|zuverlässig|authentisch|engagiert)\\b",
+      "message": "Virtue word about the business (\"we're honest\", \"genuinely\"). A site that calls itself honest sounds like AI copy; show it with a fact or an admission instead (\"We don't do flat roofs\").",
+      "severity": "warning",
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (virtue words)"
+    },
+    {
+      "pattern": "\\b(?:below,? you(?:['’]ll| will) find|here are (?:\\d+|three|four|five|six) (?:reasons|things|ways|tips)|scroll down|this (?:section|page) (?:shows|explains|covers)|unten finden sie|auf dieser seite finden sie|in diesem abschnitt)\\b",
+      "message": "Process talk: the page talks about itself. Delete the sentence and start with the content.",
+      "severity": "warning",
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (process talk)"
+    },
+    {
+      "pattern": "\\b(?:the (?:result|answer|secret|catch|best part|difference|outcome)|das ergebnis|der unterschied)\\?",
+      "message": "Reveal question (\"The result? …\"). State the fact directly.",
+      "severity": "warning",
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-reveal)"
+    },
+    {
+      "pattern": ",\\s+(?:ensuring|enabling|allowing|giving you|helping you|making sure)\\b",
+      "message": "\"-ing rider\" tacked onto a fact (\", ensuring a smooth start\"). End the sentence at the fact, or say the benefit as its own concrete sentence.",
+      "severity": "warning",
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-ing-rider)"
+    },
+    {
+      "pattern": "\\b(?:in the heart of|at the heart of|serves? as an?|where [a-z]+ meets [a-z]+|im herzen (?:von|der|des))\\b",
+      "message": "Puffery (\"in the heart of\", \"serves as\", \"where X meets Y\"). Name the street, use \"is\".",
+      "severity": "warning",
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-puffery)"
+    },
+    {
+      "pattern": "\\b(?:rather than|instead of|without the|anstatt|statt)\\b",
+      "message": "More than two contrast frames on one page (\"rather than\", \"instead of\"), the substitute for \"not X but Y\". State the positive fact alone.",
+      "severity": "warning",
+      "max": 2,
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (contrast frames, budget 2)"
+    },
+    {
+      "pattern": "\\bno [a-z][a-z-]*(?: [a-z][a-z-]*)?, no [a-z]|\\bkein(?:e|en)? [a-zäöü][\\wäöüß-]*, kein",
+      "message": "More than one negation run (\"No forms, no waiting\") on a page. Keep one at most, and only with refusals the customer can check.",
+      "severity": "warning",
+      "max": 1,
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (negation runs, budget 1)"
+    },
+    {
+      "pattern": "\\b(?:since|seit) (?:19|20)\\d{2}\\b(?!,? (?:there|gibt|gilt|ist|sind)\\b)",
+      "message": "\"Since [year]\" repeated on one page. Say it once, where it matters.",
+      "severity": "warning",
+      "max": 1,
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-since)"
+    },
+    {
+      "pattern": "[^\\s!]!(?=[\\s\\\"'“”)]|$)",
+      "message": "More than one exclamation mark on a page. Calm statements read as more trustworthy.",
+      "severity": "warning",
+      "max": 1,
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-exclaim)"
     }
   ],
   "fonts": [
@@ -266,6 +324,30 @@
       "name": "Fraunces",
       "message": "Frequent \"warm serif\" AI pick. Use only with a brand reason in BRAND.md.",
       "severity": "warning"
+    },
+    {
+      "name": "Recoleta",
+      "message": "Frequent AI-tool pick (the warm \"friendly serif\" default). Use only with a brand reason in BRAND.md.",
+      "severity": "warning",
+      "source": "impeccable crates/foundation/src/constants.rs overused-font"
+    },
+    {
+      "name": "Mona Sans",
+      "message": "Frequent AI-tool pick (a developer-site default). Use only with a brand reason in BRAND.md.",
+      "severity": "warning",
+      "source": "impeccable crates/foundation/src/constants.rs overused-font"
+    },
+    {
+      "name": "Cormorant Garamond",
+      "message": "Frequent AI-tool pick (the default \"elegant\" display serif). Use only with a brand reason in BRAND.md.",
+      "severity": "warning",
+      "source": "impeccable skill/reference/new-work.md reflex fonts"
+    },
+    {
+      "name": "DM Serif Display",
+      "message": "Frequent AI-tool pick (the default \"editorial\" display serif). Use only with a brand reason in BRAND.md.",
+      "severity": "warning",
+      "source": "impeccable skill/reference/new-work.md reflex fonts"
     }
   ],
   "css": [
@@ -378,6 +460,18 @@
       "pattern": "filter\\s*:\\s*blur\\(\\s*(?:[4-9]\\d|\\d{3,})px",
       "message": "Heavily blurred shape, the gradient-blob tell. Remove decorative blobs.",
       "severity": "warning"
+    },
+    {
+      "pattern": "box-shadow\\s*:\\s*(?:inset\\s+)?-?(?:[3-9]|[1-9]\\d)px\\s+-?(?:[3-9]|[1-9]\\d)px\\s+0(?:px)?(?=[\\s;,]|$)",
+      "message": "Hard offset shadow (neobrutalist block shadow). A costume unless the brand truly is neobrutalist; use the theme's soft shadow or none.",
+      "severity": "warning",
+      "source": "impeccable skill/reference/craft-floor.md (hard offset shadows); hallmark (nutlope/hallmark, MIT) design rules"
+    },
+    {
+      "pattern": "(?:^|[;{\\s])(?:width|min-width|max-width)\\s*:\\s*100vw\\b",
+      "message": "100vw width causes horizontal scrolling when the page has a scrollbar. Use 100% (or the Container component).",
+      "severity": "warning",
+      "source": "hallmark skills/hallmark/references/gates.md gate 34"
     }
   ],
   "html": [
@@ -490,6 +584,19 @@
       "pattern": "widget\\.intercom\\.io|js\\.driftt\\.com|embed\\.tawk\\.to|client\\.crisp\\.chat|static\\.zdassets\\.com",
       "message": "Floating chat widget. Not a standard part of these sites; offer phone, email and the contact form.",
       "severity": "warning"
+    },
+    {
+      "pattern": "<h[2-4]\\b[^>]*>\\s*[^<.?!]{2,48}\\.\\s+[^<.?!]{2,55}\\.?\\s*</h[2-4]>",
+      "message": "More than one two-fragment heading (\"Twelve rooms. Three ways to stay.\") on a page. Name what the section holds in one plain heading.",
+      "severity": "warning",
+      "max": 1,
+      "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-two-fragment, budget 1)"
+    },
+    {
+      "pattern": "<feTurbulence\\b",
+      "message": "SVG noise or grain texture. Decoration standing in for a real surface; use flat theme colors and real photos.",
+      "severity": "warning",
+      "source": "impeccable (pbakaus/impeccable, Apache-2.0) skill/reference/craft-floor.md (no feTurbulence grain)"
     }
   ]
 }

@@ -53,6 +53,19 @@ polished; I'll turn it into a few good sentences, and you approve everything."
 - Year you started, number of customers/projects, qualifications, awards,
   memberships, notable projects.
 
+**Six questions that sharpen the copy** (ask the ones the answers so far
+haven't covered)
+
+<!-- Source: taste-skill (Leonxlnx/taste-skill, MIT) references/copy-voice.md, the questions to ask an owner who can answer. -->
+
+- Who came to you from somewhere else, from what, and why?
+- If you could bet on one number about your business, which would it be?
+- What do people most often hesitate about before they call you?
+- What are you not good at, or what do you send elsewhere?
+- What's a small, odd, true detail about your place or your work?
+- Could you forward two or three real messages from customers (thank-yous,
+  questions)? Their words are often better than ours.
+
 ## What to do with the answers
 
 1. Play back a short summary and ask what you got wrong.

@@ -91,12 +91,14 @@ review is `docs/design-standards.md` (12 criteria, each with a test).
 | Colors, fonts, overall look                                              | **design-theme** skill                                                             |
 | Text styles, line length, line breaks, readability                       | **typesetting** skill                                                              |
 | New or changed building block (button, card, section)                    | **design-components** skill                                                        |
-| New page, page structure or copy                                         | **design-pages** skill                                                             |
+| New page, page structure, sections                                       | **design-pages** skill                                                             |
+| Any website text: headlines, About story, FAQ, buttons, form messages    | **write-copy** skill                                                               |
 | Imprint, privacy policy, terms                                           | **legal-documents** skill                                                          |
 | Search engines, Google, ChatGPT/AI answers                               | **seo-geo** skill                                                                  |
 | Putting the site online, domain, contact form emails                     | **deploy-netlify** skill                                                           |
 | Start of every session, publishing changes, undo, anything git or GitHub | **save-and-publish** skill                                                         |
 | Any visual or copy change, and before showing anything                   | **no-ai-slop** skill (always)                                                      |
+| Finished page or site, design review, "looks boring / busy / not us"     | **design-critique** skill                                                          |
 | Before saying "done", or when a check fails                              | **quality-check** skill                                                            |
 
 Skills live in `.agents/skills/<name>/SKILL.md` (Claude Code reads the copy in

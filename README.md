@@ -77,7 +77,9 @@ Agent instructions live in [AGENTS.md](AGENTS.md) (also loaded by Claude Code
 through [CLAUDE.md](CLAUDE.md)), the brand memory in [BRAND.md](BRAND.md), and
 the skills in [.agents/skills](.agents/skills) (mirrored to `.claude/skills`
 by `npm run skills:sync`). The design rubric both demos are reviewed against
-is [docs/design-standards.md](docs/design-standards.md).
+is [docs/design-standards.md](docs/design-standards.md). Ideas adopted from
+impeccable, taste-skill and hallmark (with credits) are listed in
+[docs/inspiration-report.md](docs/inspiration-report.md).
 
 **Two demos.** `main` holds Brightfield Solar (English). The
 `demo/construction` branch holds Holtkamp Bau (German, `/leistungen/`,
