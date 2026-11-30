@@ -14,6 +14,13 @@ export const site = {
   name: "Holtkamp Bau",
   /** Short line under the name, used in the footer and social images. */
   tagline: "Anbau, Umbau und Rohbau in Lüneburg und Umgebung",
+  /**
+   * Shown at the bottom of every page, for demo and example sites only.
+   * Delete it for a real business (`npm run check:launch` reminds you).
+   */
+  demoNotice:
+    "Dies ist eine Demo-Website. Holtkamp Bau, die Personen, Bewertungen und Zahlen sind erfunden, die Fotos sind KI-generiert." as
+      string | undefined,
   /** One or two sentences. Default meta description and llms.txt summary. */
   description:
     "Holtkamp Bau ist ein Maurer- und Betonbaubetrieb in Lüneburg. Seit 1987 bauen wir Anbauten, Aufstockungen und Rohbauten und sanieren Häuser im Bestand, im Umkreis von 35 km.",

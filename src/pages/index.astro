@@ -1,10 +1,10 @@
 ---
-// Demo illustrations; replace with real photos of Holtkamp sites and the team.
-import heroImage from "../assets/images/bau-anbau.jpg";
-import contactImage from "../assets/images/placeholder-ansprechpartner.jpg";
+// Demo photos (see the demo notice in src/config/site.ts).
 import storeyImage from "../assets/images/bau-aufstockung.jpg";
-import gardenImage from "../assets/images/bau-garten.jpg";
-import openingImage from "../assets/images/bau-umbau.jpg";
+import openingImage from "../assets/images/bau-durchbruch.jpg";
+import heroImage from "../assets/images/bau-hero.jpg";
+import basementImage from "../assets/images/bau-keller.jpg";
+import contactImage from "../assets/images/bau-team-site.jpg";
 import CtaBand from "../components/sections/CtaBand.astro";
 import Faq from "../components/sections/Faq.astro";
 import FeatureGrid from "../components/sections/FeatureGrid.astro";
@@ -71,7 +71,7 @@ const faq = [
       { icon: "users-three", text: "Eigene Maurer, keine Subunternehmer" },
     ]}
     image={heroImage}
-    imageAlt="Illustration: weißes Einfamilienhaus, daneben ein neuer Anbau aus rotem Klinker hinter einem Gerüst"
+    imageAlt="Ein Maurer auf dem Gerüst mauert einen Anbau aus rotem Klinker an ein weißes Einfamilienhaus, davor Schubkarre und eine Palette Steine"
   />
 
   <FeatureGrid
@@ -124,7 +124,7 @@ const faq = [
       "Höchstens vier Baustellen gleichzeitig, damit auf Ihrer jeden Tag jemand ist",
     ]}
     image={contactImage}
-    imageAlt="Platzhalter für ein Foto von Mareike Holtkamp und Jonas Weber auf einer Baustelle"
+    imageAlt="Mareike Holtkamp und Jonas Weber mit Schutzhelmen beim Planlesen an der offenen Heckklappe ihres Transporters, dahinter ein Rohbau"
     cta={{ label: "Wer wir sind", href: "/ueber-uns/" }}
     tone="muted"
   />
@@ -132,28 +132,30 @@ const faq = [
   <ProjectGrid
     id="projekte"
     title="Zuletzt fertig geworden"
-    lede="Drei Baustellen aus diesem Jahr. Mehr Projekte, mit Bauzeit und dem, was schwierig war, finden Sie auf der Projektseite."
+    lede="Drei Baustellen aus den letzten zwölf Monaten. Mehr Projekte, mit Bauzeit und dem, was schwierig war, finden Sie auf der Projektseite."
     items={[
       {
         title: "Küche mit Durchbruch zum Wohnzimmer",
         meta: "Lüneburg-Rotes Feld, 2026, 3,2 m Öffnung",
         text: "Tragende Wand aus den 1960ern geöffnet, Stahlträger eingesetzt. Die Familie hat in der Zeit im Haus gewohnt.",
         image: openingImage,
-        imageAlt: "Illustration: Raum mit neuer Wandöffnung, darüber ein Stahlträger, darunter gelbe Baustützen",
+        imageAlt:
+          "Wohnzimmer mit frisch geöffneter Wand zur Küche: oben ein Stahlträger, darunter drei gelbe Baustützen, zwei Maurer bei der Arbeit",
       },
       {
         title: "Obergeschoss auf einen Bungalow",
         meta: "Adendorf, 2026, 74 m², 11 Wochen Rohbau",
         text: "Neue Betondecke und Mauerwerk auf einem Bungalow von 1972. Zuerst haben wir die alten Wände prüfen lassen.",
         image: storeyImage,
-        imageAlt: "Illustration: Bungalow mit aufgesetztem Obergeschoss aus rotem Klinker",
+        imageAlt: "Weiß verputztes Haus mit neuem Obergeschoss aus rotem Klinker, an der Seite noch das Gerüst",
       },
       {
-        title: "Garage und Gartenmauer",
-        meta: "Reppenstedt, 2026, 6 Wochen",
-        text: "Klinkergarage mit Satteldach und eine Gartenmauer mit Tor, im selben Stein wie das Wohnhaus von 1994.",
-        image: gardenImage,
-        imageAlt: "Illustration: Klinkergarage mit rotem Dach und eine niedrige Gartenmauer mit Eisentor",
+        title: "Nasser Keller, von außen abgedichtet",
+        meta: "Bardowick, 2025, 31 laufende Meter, 3 Wochen",
+        text: "Kellerwand eines Hauses von 1958 freigelegt, mit Bitumen beschichtet, Noppenbahn und neue Drainage. Der Keller ist seitdem trocken.",
+        image: basementImage,
+        imageAlt:
+          "Ausgehobener Graben an einer Hauswand, ein Maurer streicht die Kellerwand schwarz mit Bitumen, davor eine Noppenbahn",
       },
     ]}
   />

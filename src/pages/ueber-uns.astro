@@ -1,6 +1,7 @@
 ---
-// Demo illustration; replace with a real photo of Mareike and Heinrich in the yard.
-import yardImage from "../assets/images/bau-werkstatt.jpg";
+// Demo photos (see the demo notice in src/config/site.ts).
+import apprenticeImage from "../assets/images/bau-azubi.jpg";
+import yardImage from "../assets/images/bau-familie.jpg";
 import CtaBand from "../components/sections/CtaBand.astro";
 import InstagramGallery from "../components/sections/InstagramGallery.astro";
 import PageHeader from "../components/sections/PageHeader.astro";
@@ -26,7 +27,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       "„Die meisten unserer Kunden bauen einmal im Leben“, sagt Mareike. „Sie sollen wissen, wer auf ihrer Baustelle steht, und einen Termin bekommen, mit dem sie planen können.“",
     ]}
     image={yardImage}
-    imageAlt="Illustration: Paletten mit roten Ziegeln, eine Wasserwaage und eine Kelle auf dem Betriebshof"
+    imageAlt="Heinrich und Mareike Holtkamp in Arbeitskleidung auf dem Betriebshof, neben gestapelten Ziegeln und dem Firmentransporter"
   />
 
   <Team
@@ -55,6 +56,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         bio: "Nimmt Ihren Anruf an, plant die Termine und schreibt die Rechnungen.",
       },
     ]}
+  />
+
+  <Split
+    id="ausbildung"
+    title="Wir bilden selbst aus"
+    text={[
+      "Mareike hat auf diesem Hof gelernt, und so soll es bleiben: Zurzeit lernen zwei Azubis bei uns den Maurerberuf.",
+      "Auf der Baustelle arbeiten sie von Anfang an mit, immer neben jemandem, der seit Jahren mauert. Heinrich nimmt sich die Zeit, die im Alltag oft fehlt, und zeigt, wie man eine Ecke anlegt und warum man die Wasserwaage lieber zweimal ansetzt.",
+    ]}
+    image={apprenticeImage}
+    imageAlt="Ein erfahrener Maurer zeigt einem Azubi, wie er einen Ziegel mit der Wasserwaage ausrichtet"
+    reverse
   />
 
   <Stats

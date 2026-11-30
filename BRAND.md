@@ -90,7 +90,8 @@ all employed, no subcontracted bricklayers.
 - **Shapes:** small corners (0.375rem), like cut stone; no shadows to speak
   of; generous spacing.
 - **Imagery:** real photos of finished extensions, sites in progress and the
-  team. The demo uses flat placeholder illustrations of the same subjects.
+  team. The demo uses AI-generated demo photos of the same subjects; the
+  footer says so (`site.demoNotice`).
 - **Icons:** Phosphor, duotone in cards, bold in buttons.
 - **The one bold thing:** the dark closing band with the sand-colored
   button, once per page.
@@ -108,8 +109,8 @@ See `src/config/site.ts` for name, address, phone, hours and legal details.
 
 ## Open questions for the owner
 
-- Real photos: team on site, Mareike and Heinrich in the yard, finished
-  projects (before/after where possible).
+- Real photos (the demo photos are AI-generated): before/after pairs for
+  the projects page.
 - Link to the Google Business Profile for `site.maps.url` and the reviews
   button.
 - Price examples on the services page: confirm the 2026 ranges.

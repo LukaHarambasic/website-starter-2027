@@ -1,9 +1,9 @@
 ---
-// Demo illustrations; replace with real photos of each kind of job.
-import extensionImage from "../assets/images/bau-anbau.jpg";
-import gardenImage from "../assets/images/bau-garten.jpg";
+// Demo photos (see the demo notice in src/config/site.ts).
+import openingImage from "../assets/images/bau-durchbruch.jpg";
+import extensionImage from "../assets/images/bau-hero.jpg";
+import basementImage from "../assets/images/bau-keller.jpg";
 import shellImage from "../assets/images/bau-rohbau.jpg";
-import openingImage from "../assets/images/bau-umbau.jpg";
 import CtaBand from "../components/sections/CtaBand.astro";
 import FeatureGrid from "../components/sections/FeatureGrid.astro";
 import PageHeader from "../components/sections/PageHeader.astro";
@@ -52,7 +52,7 @@ import { service } from "../lib/schema.ts";
       "Bauzeit für den Rohbau meist 6 bis 10 Wochen",
     ]}
     image={extensionImage}
-    imageAlt="Illustration: weißes Einfamilienhaus mit neuem Anbau aus rotem Klinker hinter einem Gerüst"
+    imageAlt="Anbau aus rotem Klinker an einem weißen Einfamilienhaus, ein Maurer arbeitet auf dem Gerüst"
   />
 
   <Split
@@ -68,7 +68,7 @@ import { service } from "../lib/schema.ts";
       "Die meisten Durchbrüche dauern 3 bis 5 Arbeitstage",
     ]}
     image={openingImage}
-    imageAlt="Illustration: neue Wandöffnung mit Stahlträger, darunter gelbe Baustützen"
+    imageAlt="Geöffnete Wand zwischen Wohnzimmer und Küche mit Stahlträger und drei gelben Baustützen, der Boden mit Folie abgedeckt"
     reverse
     tone="muted"
   />
@@ -85,7 +85,7 @@ import { service } from "../lib/schema.ts";
       "Abstimmung direkt mit Architekt, Statiker und Zimmerei",
     ]}
     image={shellImage}
-    imageAlt="Illustration: zweigeschossiger Rohbau aus hellem Kalksandstein mit Gerüst und Baukran"
+    imageAlt="Zweigeschossiger Rohbau aus hellem Kalksandstein mit Gerüst, daneben Baukran und Betonmischer"
   />
 
   <Split
@@ -99,8 +99,8 @@ import { service } from "../lib/schema.ts";
       "Garagen und Carports mit Fundament",
       "Gartenmauern und Treppen in Klinker oder Naturstein",
     ]}
-    image={gardenImage}
-    imageAlt="Illustration: Klinkergarage und eine niedrige Gartenmauer mit Eisentor"
+    image={basementImage}
+    imageAlt="Freigelegte Kellerwand in einem Graben, ein Maurer trägt Bitumen-Abdichtung auf"
     reverse
     tone="muted"
   />
