@@ -1,8 +1,8 @@
 ---
-// TODO: replace these placeholder images with real photos of each service.
-import batteryImage from "../assets/images/placeholder-battery.jpg";
-import wallboxImage from "../assets/images/placeholder-wallbox.jpg";
-import heroImage from "../assets/images/solar-morning.jpg";
+// Demo photos (see the demo notice in src/config/site.ts).
+import batteryImage from "../assets/images/solar-battery.jpg";
+import heroImage from "../assets/images/solar-family-home.jpg";
+import wallboxImage from "../assets/images/solar-wallbox.jpg";
 import CtaBand from "../components/sections/CtaBand.astro";
 import FeatureGrid from "../components/sections/FeatureGrid.astro";
 import PageHeader from "../components/sections/PageHeader.astro";
@@ -47,7 +47,7 @@ import { service } from "../lib/schema.ts";
       "Typical family home (8 kWp): €11,000 to €15,000 including installation",
     ]}
     image={heroImage}
-    imageAlt="Solar modules on a tiled roof under a pale morning sky"
+    imageAlt="Yellow brick family home with black solar modules covering one side of its tiled roof"
   />
 
   <Split
@@ -63,7 +63,7 @@ import { service } from "../lib/schema.ts";
       "Solar with a 10 kWh battery from €16,900",
     ]}
     image={batteryImage}
-    imageAlt="Placeholder for a photo of a home battery and inverter in a utility room"
+    imageAlt="An electrician checking the inverter display above a wall-mounted home battery in a utility room"
     reverse
     tone="muted"
   />
@@ -81,7 +81,7 @@ import { service } from "../lib/schema.ts";
       "Solar, battery and wallbox together from €21,900",
     ]}
     image={wallboxImage}
-    imageAlt="Placeholder for a photo of a wallbox charging a car in a driveway"
+    imageAlt="An installer plugging an electric car into a wallbox under a carport while the owner watches"
   />
 
   <FeatureGrid

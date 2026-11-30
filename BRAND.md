@@ -76,7 +76,7 @@ work with them, all employed and based in Hamburg.
   readability).
 - **Shapes:** soft corners (0.75rem), few shadows, generous spacing.
 - **Imagery:** real photos of the team on real Hamburg roofs (the demo uses
-  placeholder illustrations). No stock photos of smiling models.
+  AI-generated demo photos; the footer says so via `site.demoNotice`, as the EU AI Act requires). No stock photos of smiling models.
 - **Icons:** Phosphor, duotone in cards, bold in buttons.
 - **The one bold thing:** the deep green closing band with the sun-amber
   button, once per page. Everywhere else amber stays out of the way (no amber
@@ -93,7 +93,7 @@ See `src/config/site.ts` for name, address, phone, hours and legal details.
 
 ## Open questions for the owner
 
-- Real photos: team on a roof, portrait of Jana and Tom, finished systems
-  (the demo uses placeholder artwork).
+- Real photos (the demo photos are AI-generated): portraits for the team
+  section.
 - Link to the Google Business Profile for `site.maps.url` and the reviews
   button.

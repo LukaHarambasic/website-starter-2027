@@ -14,6 +14,13 @@ export const site = {
   name: "Brightfield Solar",
   /** Short line under the name, used in the footer and social images. */
   tagline: "Solar power for homes and small businesses in Hamburg",
+  /**
+   * Shown at the bottom of every page, for demo and example sites only.
+   * Delete it for a real business (`npm run check:launch` reminds you).
+   */
+  demoNotice:
+    "This is a demo website. Brightfield Solar, its people, reviews and figures are invented, and the photos are AI-generated." as
+      string | undefined,
   /** One or two sentences. Default meta description and llms.txt summary. */
   description:
     "Brightfield Solar plans, installs and maintains rooftop solar systems and home batteries for homeowners and small businesses in Hamburg and Schleswig-Holstein.",

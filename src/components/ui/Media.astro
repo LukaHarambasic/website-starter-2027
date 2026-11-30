@@ -20,6 +20,13 @@ interface Props {
   class?: string;
 }
 
+/*
+ * AVIF at 42 looks the same as the default 50 at display size but is about a
+ * third smaller, which keeps photo-led pages (projects, galleries) inside the
+ * 2 s LCP budget on phones. Raise it only for images with fine detail.
+ */
+const MEDIA_QUALITY = 42;
+
 const {
   src,
   alt,
@@ -34,6 +41,7 @@ const {
   src={src}
   alt={alt}
   formats={["avif", "webp"]}
+  quality={MEDIA_QUALITY}
   widths={[480, 800, 1200, 1600].filter((width) => width <= src.width)}
   sizes={sizes}
   loading={priority ? "eager" : "lazy"}

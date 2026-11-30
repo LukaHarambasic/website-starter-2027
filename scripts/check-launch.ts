@@ -25,6 +25,8 @@ const sources = walk("src").filter((file) => /\.(astro|ts|md|mdx|css)$/.test(fil
 
 if (site.url.endsWith(".netlify.app"))
   problems.push("site.url still points to a netlify.app address. Set your own domain in src/config/site.ts.");
+if (site.demoNotice)
+  problems.push("site.demoNotice is set: the footer says this is a demo. Delete it in src/config/site.ts.");
 if (!site.legal.approved)
   problems.push(
     "The legal pages are not approved yet (site.legal.approved is false). Have them checked, then set it to true.",

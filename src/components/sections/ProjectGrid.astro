@@ -30,9 +30,14 @@ interface Props {
   items: readonly Project[];
   cols?: 2 | 3;
   tone?: "default" | "muted";
+  /**
+   * Set when the grid sits right under the page header, so its first photo
+   * is the page's main image and loads first (AGENTS.md rule 9).
+   */
+  priority?: boolean;
 }
 
-const { id, eyebrow, title, lede, items, cols = 3, tone = "default" } = Astro.props;
+const { id, eyebrow, title, lede, items, cols = 3, tone = "default", priority = false } = Astro.props;
 const sizes =
   cols === 2 ? "(min-width: 64rem) 36rem, 100vw" : "(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw";
 ---
@@ -40,9 +45,9 @@ const sizes =
 <Section tone={tone} labelledby={`${id}-title`}>
   <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lede={lede} />
   <Grid cols={cols} as="ul">
-    {items.map((item) => (
+    {items.map((item, index) => (
       <li class="project">
-        <Media src={item.image} alt={item.imageAlt} ratio="4/3" sizes={sizes} />
+        <Media src={item.image} alt={item.imageAlt} ratio="4/3" sizes={sizes} priority={priority && index === 0} />
         <h3>{tidy(item.title)}</h3>
         {item.meta && <p class="meta">{tidy(item.meta)}</p>}
         <p>{tidy(item.text)}</p>

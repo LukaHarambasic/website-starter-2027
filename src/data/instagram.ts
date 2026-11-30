@@ -6,20 +6,26 @@
  * To add a post: save the photo to src/assets/images, import it below, and
  * paste the post's link (… > Copy link in the Instagram app).
  * The `deploy-netlify` skill describes an optional automatic version.
- *
- * TODO: the demo uses placeholder images; replace them with real posts.
  */
-import dusk from "../assets/images/solar-dusk.jpg";
-import grid from "../assets/images/solar-grid.jpg";
-import morning from "../assets/images/solar-morning.jpg";
-import roof from "../assets/images/solar-roof.jpg";
+import smallBusiness from "../assets/images/solar-small-business.jpg";
+import team from "../assets/images/solar-team.jpg";
+import visit from "../assets/images/solar-visit.jpg";
+import consultation from "../assets/images/solar-consultation.jpg";
 import { site } from "../config/site.ts";
 
 const profile = site.social.instagram ?? "";
 
 export const instagramPosts = [
-  { image: roof, alt: "Finished 9.6 kWp system on a tiled roof in Volksdorf", url: profile },
-  { image: dusk, alt: "Solar modules at sunset after a long installation day", url: profile },
-  { image: morning, alt: "Morning light on a new system in Norderstedt", url: profile },
-  { image: grid, alt: "Close-up of modules on a bakery roof in Altona", url: profile },
+  { image: team, alt: "Four of our team passing a module up the scaffolding to the roof", url: profile },
+  { image: smallBusiness, alt: "Mounting modules on the flat roof of a bakery in Altona at dusk", url: profile },
+  {
+    image: visit,
+    alt: "On-site visit: checking the roof edge from a ladder while the owner points out the shade",
+    url: profile,
+  },
+  {
+    image: consultation,
+    alt: "Planning a system on the phone in our office, with the Hamburg map on the wall",
+    url: profile,
+  },
 ] as const;
