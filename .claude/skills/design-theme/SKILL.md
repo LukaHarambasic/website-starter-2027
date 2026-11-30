@@ -26,7 +26,12 @@ Always also apply the **no-ai-slop** skill. Sources:
 
 ### 1. Write a token plan first (in your head or a scratch note)
 
-Before touching files, write 6 to 10 lines: the audience and the page's main
+Before touching files, read the **Vibe** section of `BRAND.md` (identity
+sentence, "it is not", references, principles) and make the tokens serve it:
+if a color or font would not fit the identity sentence, it is wrong. If the
+section is missing, run the vibe brief first (brand-onboarding,
+[vibe-brief.md](../brand-onboarding/vibe-brief.md)). Then write 6 to 10
+lines: the audience and the page's main
 job; 3 adjectives; the base colors (4 to 6 hex values) with their roles; the
 two fonts and why; radius and shadow approach; **the one bold thing** the
 brand will be remembered for. Then review the plan: anything that "could

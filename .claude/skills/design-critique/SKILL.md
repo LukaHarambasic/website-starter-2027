@@ -35,6 +35,13 @@ unchanged**, with only the name swapped? Answer in one sentence and name the
 most generic element. A page can pass every check and still fail here; that
 is the most important finding there is.
 
+Then the two **Vibe tests** from `BRAND.md` (format in
+[vibe-brief.md](../brand-onboarding/vibe-brief.md)): the logo-covered test on
+the first screen, and the identity test (does anything on the page belong to
+"It is not"?). Every element that fails either one is a P1 at least. If
+`BRAND.md` has no Vibe section, say so and run the vibe brief before
+judging taste.
+
 ### The 12 criteria: the only score
 
 Score each criterion of `docs/design-standards.md` pass, partial or fail,
