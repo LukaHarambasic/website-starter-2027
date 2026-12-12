@@ -99,12 +99,14 @@ story section until the owner tells it.
 
 ## Layout
 
-- **Hero posture:** Poster: the h1 and facts, then the team photo across the
-  width (the strongest real thing the firm has).
+- **Hero posture:** Split: h1, lede and the two actions beside the team
+  photo (the strongest real thing the firm has), three facts in one row
+  underneath. A full-width headline with the photo below left half the first
+  screen empty and pushed the photo out of view.
 - **Separator language:** thin rules, one muted section per page, the red
   band to close.
 - **Signature section:** the reference list (who, what, where).
-- **Avoided:** text-and-photo split hero, three icon cards, a fake stat row.
+- **Avoided:** three icon cards, a fake stat row, boxed reviews.
 
 ## Open questions for the owner
 
