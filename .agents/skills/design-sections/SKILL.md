@@ -84,6 +84,28 @@ action, a tap-to-call link on phones, and the first big image with
 `priority`. A short lede: one or two sentences, about 30 words at most
 (write-copy).
 
+**The first screen at 1440 × 900 is one picture.** Judge it as a screenshot,
+not part by part. A hero can pass every rule above and still look empty and
+dull:
+
+- **The strongest photo is on it.** When the business has a strong photo,
+  it shows on the first screen at 1440 px, not under the headline and a
+  fact list. `npm run test:e2e` fails when a page's `priority` image starts
+  below the first screen at 1440 × 900.
+- **Pick the posture again when the material changes.** Statement is for a
+  business without a strong photo yet. When photos arrive, choose again
+  (usually Split or Poster); never append the photo under a Statement hero.
+- **No empty quarter.** A heading in one column with nothing beside it, or
+  a small block alone in a corner, leaves part of the screen blank and
+  reads as unfinished. Fill the width (a photo, a list, a fact set large)
+  or let the heading run across it.
+- **Very large type only for short headlines.** `--text-display` suits two
+  or three short lines. A what-and-where h1 (often 40 to 60 characters) at
+  that size breaks into four or five lines and pushes the rest off the
+  screen: set it at `--text-4xl`.
+- **Each fact once.** A phone number in the hero button does not appear
+  again in a fact list beside it.
+
 ## 4. Compositions
 
 A section is one piece of the business's content shown at its best: the
@@ -188,10 +210,13 @@ rails, sticky scroll scenes, bento grids, auto-playing anything.
 
 1. `npm run check`, `npm run build`, `npm run check:dist`, then look at
    every page at 390 px and 1440 px, light and dark.
-2. **Squint test:** blur your eyes. Each section still has a shape, and the
+2. **First-screen test:** a screenshot of each page at 1440 × 900 and at
+   390 × 844. Is the strongest photo on the desktop one, is no quarter of
+   it empty, and does the main action show on both?
+3. **Squint test:** blur your eyes. Each section still has a shape, and the
    page a rhythm of heavy and light.
-3. **Skeleton test:** blur the words away. Does each section's shape say
+4. **Skeleton test:** blur the words away. Does each section's shape say
    what it holds (a price list looks like a price list, the team looks like
    people)?
-4. **The rut and the mirror test** from step 2, against the finished pages.
-5. The design-critique skill for the finished site.
+5. **The rut and the mirror test** from step 2, against the finished pages.
+6. The design-critique skill for the finished site.
