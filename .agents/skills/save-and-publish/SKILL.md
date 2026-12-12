@@ -54,7 +54,9 @@ yes.** Netlify deploys `main` automatically.
    the owner something broken.
 4. **Show it in the preview.** Start `npm run dev`. Tell them exactly where
    to look ("Open the Prices page and scroll to the packages"). If you can,
-   send a screenshot as well.
+   send a screenshot as well. For anything they want different, remind them
+   of the **Pick** button at the bottom of the preview (brand-onboarding,
+   "Show and iterate").
 5. **Ask for a clear yes**, for example: "Does this look right? If yes, I'll
    publish it." Wait for an explicit confirmation like "yes", "publish",
    "looks good, go". Silence, a question, or "nice" with more wishes is
