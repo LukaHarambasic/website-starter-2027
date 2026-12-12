@@ -41,6 +41,44 @@ Use it **before** any visual or copy change, **while** building, and as the
 - **Make it unique** with the owner's story, real facts, photos, voice and
   local detail: [make-it-unique.md](make-it-unique.md).
 
+## The 20 signs: forbidden on every site
+
+<!-- Source: Jonah West (jonahwest.ai), "20 Signs a Design Is AI Slop", Instagram reel, 2026. -->
+
+A widely shared list of the signs that give an AI-made design away. None
+is terrible alone; the pile-up is what visitors recognise. On these sites
+**every one of them is forbidden**, not only the pile-up. Each is described
+with its alternative in the sections below, and most are blocked by
+`npm run check:slop` (errors) or by the type check.
+
+| #   | Sign                            | What blocks it                                           |
+| --- | ------------------------------- | -------------------------------------------------------- |
+| 1   | Arrows on every button          | `Button` accepts no arrow icon; check:slop (icon, "→")   |
+| 2   | Little dots between words       | check:slop ("·", "•" in text and CSS `content`)          |
+| 3   | Overusing eyebrows              | check:slop (at most one eyebrow per page, no all caps)   |
+| 4   | Cream backgrounds               | check:slop (warm off-white `bg`/`surface` in `theme.ts`) |
+| 5   | One italic word in the headline | check:slop (`<em>`, `<i>`, accent span, italic CSS)      |
+| 6   | Sparkle icons                   | `Icon` has no sparkle names; check:slop (✨ ✦ ✧)         |
+| 7   | Everything in a card            | check:slop (at most six boxed cards per page)            |
+| 8   | The word "quiet"                | check:slop (quiet, quietly, unaufgeregt)                 |
+| 9   | Numbered sections               | check:slop ("01", "02 /" markers and headings)           |
+| 10  | Pulsing green dots              | check:slop (status-dot classes, pulse keyframes)         |
+| 11  | Blurry glows behind the hero    | check:slop (blur, radial gradients, glow shadows)        |
+| 12  | Instrument Serif                | check:slop (font ban in `theme.ts`)                      |
+| 13  | Colored left borders            | check:slop (thick one-sided borders)                     |
+| 14  | Three icon cards in a row       | check:slop (at most two icon-topped cards per page)      |
+| 15  | Pills above the headline        | check:slop (badge right before any h1 to h3)             |
+| 16  | The word "real"                 | check:slop (real, really, echt)                          |
+| 17  | Made-up stats                   | You: only owner-confirmed figures; check:slop flags      |
+|     |                                 | "500+", "99%" and counting animations                    |
+| 18  | Two-word sentences              | check:slop (at most one per page)                        |
+| 19  | Sections fading in on scroll    | check:slop (reveal keyframes, classes, scroll timelines) |
+| 20  | Dithering                       | check:slop (pixelated images, dither and halftone)       |
+
+Don't work around a check (a renamed class, a dot drawn with a border, a
+synonym like "calm" used the way "quiet" was): the sign is banned, not the
+spelling.
+
 ## Forbidden
 
 Each line: the tell, then what to do instead. `banned-patterns.json` holds the
@@ -55,12 +93,13 @@ machine-checkable versions; "error" there means fix before showing anyone.
 - **Other reflex picks** (Roboto, Open Sans, Lato, Poppins, Montserrat, DM
   Sans, Manrope, Outfit, Satoshi, Syne, Playfair Display, Fraunces, Plus
   Jakarta Sans): only with a reason written in `BRAND.md`.
-- **Serif-italic or colored "accent word" in a headline.** Let the whole
-  headline carry the meaning; emphasis comes from size and weight.
+- **One italic, serif or colored "accent word" in a headline.** Let the
+  whole headline carry the meaning; emphasis comes from size and weight.
 - **Gradient text** (`background-clip: text`). Solid text color, always.
-- **Tracked ALL-CAPS eyebrow above every heading**, all-caps headings.
-  Sentence case (typesetting skill); add a small label only where it adds
-  information.
+- **Eyebrows** (a small label above a heading), tracked ALL-CAPS labels,
+  all-caps headings. At most one eyebrow per page, in sentence case, and
+  only where it adds information the heading doesn't (typesetting skill).
+  Usually the heading alone is better.
 - **Monospace for non-code text** as a "tech" look. Use the body face.
 
 ### Color
@@ -68,13 +107,18 @@ machine-checkable versions; "error" there means fix before showing anyone.
 - **"VibeCode purple"**: indigo, violet or lavender accents, Tailwind's
   default indigo, purple-to-blue or blue-to-cyan gradients. Derive color
   from the business (van, sign, shop front, materials, product).
+- **Cream backgrounds**: warm off-white, beige, ivory, "paper" or sand as
+  the page or surface color. Use white, a light neutral, or a light tint of
+  the brand's own color that isn't warm yellow or orange. (`check:slop`
+  tests the light `bg`, `surface` and `surfaceMuted` in `theme.ts`.)
 - **The 2026 stock palettes**: warm cream with terracotta, near-black with
   acid green or vermilion, cyan on dark (Anthropic skill). Only if the brand
   truly owns them.
 - **Gradients as decoration** (backgrounds, buttons, borders, blobs). Flat
   brand colors with clear roles; a photo provides depth.
-- **Glows, colored shadows, neon text shadows.** Elevation by surface color,
-  at most one soft neutral shadow.
+- **Glows, colored shadows, neon text shadows, a blurry glow or light blob
+  behind the hero.** Elevation by surface color, at most one soft neutral
+  shadow; the hero stands on its photo or a flat surface.
 - **Glassmorphism** (blurred translucent panels). Opaque surfaces.
 - **Permanent dark mode with mid-gray text**, barely passing contrast. Light
   and dark both composed, contrast checked (`npm run check:contrast`).
@@ -89,21 +133,30 @@ machine-checkable versions; "error" there means fix before showing anyone.
   icon cards, a split with check marks, a number row, steps, three boxed
   reviews, FAQ, closing band, in that order. The design-sections skill
   calls it "the rut"; build the site's own sections instead.
-- **Pill badge above the h1** ("New", "Trusted by 500+", sparkles). Put
-  proof next to the button as specific facts.
-- **Three identical cards, each with an icon tile on top**, by default.
-  Vary by content: photos of the real service, a price per item, a short
-  list, or two items told properly instead of three thin ones.
-- **Colored left or top border on cards or stats.** Plain cards; structure
-  from spacing and headings. (A neutral rule beside a long quote is fine.)
+- **Pill badge above a headline** ("New", "Trusted by 500+", sparkles), on
+  the hero or any section. Put proof next to the button as specific facts.
+- **Three cards in a row, each with an icon on top.** Never, not even
+  with different text (`check:slop` allows two icon cards per page). Vary
+  by content: photos of the actual service, a price per item, a short list,
+  or two items told properly instead of three thin ones.
+- **Colored left or top border on cards, stats, notes or callouts.** Plain
+  cards; structure from spacing and headings. (A thin neutral rule beside a
+  long quote is fine.)
 - **Stat banner row of round numbers** under the hero. Put specific,
   sourced numbers where they prove a claim ("212 kitchens fitted since 2014").
   A row of numbers is fine once, with real figures not shown elsewhere.
-- **Numbered "01 / 02 / 03" for things that are not a sequence.** Numbers
-  only for real steps the customer goes through.
-- **Bento grids, cards inside cards, everything in a card**, one radius and
-  one shadow on everything. Use the grid and spacing scale; cards only for
-  clickable or comparable items.
+- **Numbered sections**: "01 / 02 / 03" markers, "01 Services" headings,
+  zero-padded counters. Numbers only for actual steps the customer goes
+  through, as plain numbers in an ordered list (legal texts keep their
+  usual "1." numbering).
+- **Made-up stats**: a number nobody gave you, "500+", "99%", "10 years of
+  experience" guessed from a founding date, counters that count up. Every
+  figure comes from the owner, is recorded with its source in `BRAND.md`
+  and sits in the sentence it proves. No figures yet: no stats.
+- **Everything in a card**: bento grids, cards inside cards, every text
+  block boxed, one radius and one shadow on everything. Use the grid and
+  spacing scale; boxed cards only for clickable or compared items (at most
+  six per page), the rest as `Card plain` or plain text.
 - **Fake proof**: logo walls, "as seen in", invented reviews, initials-only
   avatars, round "10,000+ happy customers". Only real, verifiable proof with
   permission, or nothing yet (add a `TODO:` and tell the owner).
@@ -117,8 +170,16 @@ machine-checkable versions; "error" there means fix before showing anyone.
 
 - **Emoji as icons**, in headings, buttons or navigation. Phosphor via
   `<Icon>`, one weight per context (AGENTS.md rule 5).
-- **"→" appended to every link and button.** Clear label text; an icon only
-  where it adds meaning (phone, download, external).
+- **Sparkle icons** (✨, sparkle, star-four, magic wand, shooting star):
+  the "AI magic" symbol. The `Icon` type doesn't offer them. Use an icon
+  that names the thing, or none.
+- **Arrows on buttons and links**: "→", an arrow or caret icon after the
+  label. `Button` accepts no arrow icons. Clear label text; an icon only
+  where it adds meaning (phone, download, `arrow-square-out` for another
+  site).
+- **Little dots between words**: "Repairs · Service · Sales", "Open •
+  Mon to Fri", dots drawn with CSS between nav or footer items. Write a
+  short sentence, a comma list or a real list; separate items with space.
 - **Stock people**: smiling teams, handshakes, headset agents, "diverse team
   in office". Real photos of the owner, team, premises and work.
 - **AI-generated people, places or products standing in for the real
@@ -139,18 +200,23 @@ machine-checkable versions; "error" there means fix before showing anyone.
   portraits, ten products): one labelled placeholder is honest, a grid of
   them is a wireframe. Set the team in type (names, roles, one line each)
   until the photos arrive.
+- **Dithering, halftone, pixel or ASCII effects** on photos or as
+  backgrounds, film grain and noise overlays. Show the photos as they are.
 - **The trade's stock shot**: latte art from above, coffee beans filling the
   frame, flour thrown on black, a hard hat on blueprints, a stethoscope on a
   desk. Show this café's counter, this workshop's bench.
 
 ### Motion
 
-- **Fade-up or slide-in on every section**, staggered reveals. Content is
-  simply there.
+- **Sections fading or sliding in on scroll**, on any section, staggered
+  reveals, counters that count up. Content is simply there.
+- **Pulsing dots**: a green "open now" or "available" dot, ping rings, a
+  blinking status light. Write the opening hours as text.
 - **Hover lift or scale on every card**, the same zoom on every image. Hover
   feedback is a color or border change on things that are clickable.
 - **Animated gradients, shimmer, pulsing, floating, bounce or elastic
-  easing.** No looping decoration.
+  easing.** No looping decoration (a spinner while a form sends is the
+  only loop).
 - **Page-level scroll snapping, typewriter headlines, logo marquees.**
   Parallax, scroll-jacking, custom cursors and autoplay are already out by
   the standard patterns (design-components skill).
@@ -196,10 +262,19 @@ These look like good copy, which is why they survive review. One proves
 little; clusters and repeats are the signal. Several are machine rules with
 a per-page budget (`max` in `banned-patterns.json`).
 
+- **"Quiet" and "real"**: "quiet confidence", "quietly good", "real
+  people, real results", "real craftsmanship", "echte Handarbeit". Both
+  claim a feeling instead of showing it, and both are signature AI words.
+  Banned outright, also literally (a "quiet room" becomes "rooms face the
+  courtyard"; "real wood" becomes "solid oak"). Don't swap in a synonym
+  ("calm", "authentic", "genuine"): say the fact.
+- **Two-word sentences**: "Built to last." "Simple. Honest." "No fuss."
+  At most one per page; write the full sentence with the fact in it. (A
+  "Yes." or "No." opening an FAQ answer is fine.)
 - **Virtue words about yourself**: "we're honest", "genuinely", "truly",
   "transparent", "reliable", "caring". The site never calls itself honest;
   it shows it with a fact or an admission ("We don't do flat roofs").
-  Literal uses stay ("a quiet room", "calm water"). This is the trap of
+  Literal uses stay ("calm water"). This is the trap of
   `AGENTS.md` section 0: be authentic, never say it.
 - **Invented specifics**: "Batch No. 047", "6:12 a.m. from the window of
   Room 9", a customer's first name. Detail persuades, so models invent it.
@@ -237,7 +312,8 @@ a per-page budget (`max` in `banned-patterns.json`).
 | -------------------- | ------------------------------------ | --------------------------------------- |
 | No em dashes         | Comma splices, only full stops       | Colons and brackets where natural       |
 | No "not X but Y"     | "rather than", "instead of"          | State the positive fact alone           |
-| No buzzwords         | "quietly", "honest", "carefully"     | A fact in place of any adjective        |
+| No buzzwords         | "calm", "honest", "carefully"        | A fact in place of any adjective        |
+| No "real", "quiet"   | "genuine", "authentic", "calm"       | Name the material, the person, the fact |
 | Avoid lists of three | Everything in pairs                  | As many items as are true               |
 | Be specific          | Invented numbers and anecdotes       | Facts from the owner, or a plainer line |
 | Short sentences      | A drumbeat of fragments              | One sentence per section may run long   |
@@ -258,6 +334,7 @@ Run this before you show the owner anything. Each "yes" is one point.
    or, if the word is literally true for this business (a locksmith
    "unlocks" doors), added to `slop-allow.json` with the reason.
 2. Then answer, page by page:
+   - [ ] Any of the 20 signs in the table at the top of this skill?
    - [ ] A banned or reflex font without a reason in `BRAND.md`?
    - [ ] Purple, a decorative gradient, a glow or a blurred glass panel?
    - [ ] Gradient text, an italic or colored accent word in a headline?

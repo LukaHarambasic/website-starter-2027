@@ -39,14 +39,14 @@ export interface Palette {
 export const theme = {
   colors: {
     light: {
-      bg: "#fbfaf6",
+      bg: "#f9faf8",
       surface: "#ffffff",
-      surfaceMuted: "#f2f0e8",
+      surfaceMuted: "#edf2ee",
       surfaceInverse: "#13281c",
       onSurfaceInverse: "#f4f7f2",
       text: "#17201b",
       textMuted: "#4a5550",
-      border: "#e0ddd2",
+      border: "#dce2dd",
       borderStrong: "#7a837e",
       primary: "#1b5e3b",
       onPrimary: "#ffffff",

@@ -128,7 +128,7 @@
     {
       "pattern": "\\S \\u00B7 \\S[^\\u00B7\\n]{0,40} \\u00B7 \\S",
       "message": "\"A · B · C\" meta string, a common AI layout tell. Write a short sentence or a real list.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "\\b(?:limited time|act now|hurry (?:up|now)|don['\\u2019]t miss out|only \\d+ (?:spots|slots|places) left|last chance|book now before|nur noch \\d+ (?:pl\\u00E4tze|termine)|jetzt zuschlagen|nicht verpassen)\\b",
@@ -192,6 +192,44 @@
       "severity": "warning",
       "max": 1,
       "source": "taste-skill (Leonxlnx/taste-skill, MIT) references/copy-tells.md (copy-exclaim)"
+    },
+    {
+      "pattern": "\\bquiet(?:ly|ness|er|est)?\\b|\\bunaufgeregt\\w*",
+      "message": "The word \"quiet\" (quietly, quietness), a signature word of AI copy (\"quiet confidence\", \"quietly good\"). Say the fact that makes it calm: \"rooms face the courtyard\", \"35 dB at night\".",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\breal(?:ly|ness)?\\b(?! estate)|\\becht(?:e|er|es|en|em)?\\b",
+      "message": "The word \"real\" (\"real people, real results\", \"real craftsmanship\", \"echte Handarbeit\"), an AI tell that claims authenticity instead of showing it. Show the thing itself: a name, a photo, a fact.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\S[ \u00A0]+[\u00B7\u2022\u2219\u22C5\u2027\u2981\u25CF\u25E6]\\s+\\S|\\S[\u00B7\u2022\u2219\u22C5][^\\s\\d]",
+      "message": "Little dot between words (\"Repairs \u00B7 Service \u00B7 Sales\", \"Open \u2022 Mon to Fri\"), a common AI layout tell. Write a short sentence, a comma list or a real list.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "[\u2728\u2726\u2727\u2747\u2734\u2733\u2735\u2736\u2737\u2738\u2739\u273A\u273B\u273C\u273D\u273E\u2742\u2743\u2749\u274A\u274B\u2055]",
+      "message": "Sparkle character (\u2728 \u2726 \u2727). The \"magic AI\" symbol; never on these sites.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "(?<=(?:^|\\n)[ \\t]*|[.!?][ \\t]+)(?!(?:Dr|Prof|Str|Nr|Tel|Mo|Di|Mi|Do|Fr|Sa|So|St|Mr|Mrs|Ms|Inc|Ltd|Co|Fax|Hr|Fr|Jr|Sr|Abs|Art|Bd|Kap|vs|ca|bzw|usw|etc|ggf|inkl|zzgl|evtl)\\.|(?:Yes|No|Ja|Nein|Okay|OK|Sure|Klar|Doch)[.!])[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF][A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF'\u2019-]+(?:\\s[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF][A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF'\u2019-]+)?[.!](?=[ \u00A0]+[A-Z\u00C0-\u00D6\u00D8-\u00DE]|[ \\t]*(?=\\n|$))",
+      "message": "Two-word sentences (\"Built to last.\", \"Simple. Honest.\") used as a device: the drumbeat of AI copy. One per page at most; write the full sentence with the fact.",
+      "severity": "error",
+      "max": 1,
+      "caseSensitive": true,
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\b\\d{1,3}(?:[,.]\\d{3})*\\s?(?:k|K|Mio\\.?)?\\s?\\+(?=\\s|$|[.,)])|\\b(?:99|98|100)[,.]?\\d?\\s?%",
+      "message": "A \"500+\" or \"99%\" style figure, the classic made-up stat. Use the exact figure the owner confirmed (\"212 kitchens since 2014\"), recorded with its source in BRAND.md, inside the sentence it proves.",
+      "severity": "warning",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
     }
   ],
   "fonts": [
@@ -391,7 +429,7 @@
     {
       "pattern": "(?<!blockquote[^{}]*\\{[^{}]*)border-(?:left|right|top|inline-start|inline-end|block-start)(?:-width)?\\s*:\\s*(?:(?:[3-9]|[1-9]\\d)(?:\\.\\d+)?px|0?\\.(?:1[89]|[2-9])\\d*r?em)(?:\\s|;|$)",
       "message": "Thick one-sided border, the colored-edge card/stat tell. Use a plain card or spacing; reserve thick edges for real state (active tab). Blockquotes are exempt.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": ":hover[^{}]*\\{[^{}]*(?:transform\\s*:[^;{}]*(?:translateY\\(\\s*-|translate\\(\\s*[^,()]+,\\s*-|translate3d\\(\\s*[^,()]+,\\s*-|scale\\(\\s*1\\.\\d*[1-9])|\\btranslate\\s*:\\s*\\S+\\s+-|\\bscale\\s*:\\s*1\\.\\d*[1-9])",
@@ -401,17 +439,17 @@
     {
       "pattern": "@keyframes\\s+[\\w-]*(?:fade|slide|reveal|rise|float|pulse|shimmer|glow|blob|gradient|bounce|wiggle)[\\w-]*",
       "message": "Decorative or entrance animation (fade-up, float, shimmer, pulse). Content is simply there; animate only state changes.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "animation-timeline\\s*:\\s*(?:view|scroll)\\s*\\(",
       "message": "Scroll-driven reveal animation. Remove it; normal scrolling, content visible immediately.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "box-shadow\\s*:[^;{}]*\\b0(?:px)?\\s+0(?:px)?\\s+(?:[2-9]\\d|\\d{3,})px",
       "message": "Large glow shadow. Elevation comes from surface color, at most one soft neutral shadow token.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "text-shadow\\s*:\\s*(?!none\\b)",
@@ -456,7 +494,7 @@
     {
       "pattern": "content\\s*:\\s*[\"'][^\"']*(?:(?:\\u2192|\\u279C|\\u2794|\\u27F6|&rarr;|&#8594;|&#x2192;)|\\\\2192|\\\\279c|\\\\2794|(?:[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]|[\\u2600-\\u27BF]|[\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55]))",
       "message": "Arrow or emoji injected via CSS content. Use a clear label or a Phosphor icon.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "font-family\\s*:[^;{}]*(?:monospace|\\bmono\\b|[\\w-]+[ -]mono\\b)",
@@ -469,9 +507,9 @@
       "severity": "warning"
     },
     {
-      "pattern": "filter\\s*:\\s*blur\\(\\s*(?:[4-9]\\d|\\d{3,})px",
-      "message": "Heavily blurred shape, the gradient-blob tell. Remove decorative blobs.",
-      "severity": "warning"
+      "pattern": "(?<![\\w-])filter\\s*:\\s*blur\\(\\s*(?:1[2-9]|[2-9]\\d|\\d{3,})(?:\\.\\d+)?px",
+      "message": "Heavily blurred shape: the blurry glow or blob behind the hero. Remove it; a real photo or a flat surface carries the hero.",
+      "severity": "error"
     },
     {
       "pattern": "box-shadow\\s*:\\s*(?:inset\\s+)?-?(?:[3-9]|[1-9]\\d)px\\s+-?(?:[3-9]|[1-9]\\d)px\\s+0(?:px)?(?=[\\s;,]|$)",
@@ -484,6 +522,48 @@
       "message": "100vw width causes horizontal scrolling when the page has a scrollbar. Use 100% (or the Container component).",
       "severity": "warning",
       "source": "hallmark skills/hallmark/references/gates.md gate 34"
+    },
+    {
+      "pattern": "(?:radial|conic)-gradient\\s*\\(",
+      "message": "Radial or conic gradient: the blurry glow or spotlight behind the hero. Use flat surfaces; a real photo gives depth.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "content\\s*:\\s*[\"'][^\"']*(?:[\u00B7\u2022\u2219\u22C5\u2027\u25CF\u25E6]|\\\\00b7|\\\\b7|\\\\2022|\\\\2219|\\\\22c5|\\\\25cf)",
+      "message": "Little dot injected between words via CSS content (\"A \u00B7 B \u00B7 C\"). Separate items with spacing, a comma or a real list.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "content\\s*:\\s*[\"'][^\"']*(?:[\u2728\u2726\u2727\u2747\u2734]|\\\\2728|\\\\2726|\\\\2727)",
+      "message": "Sparkle character injected via CSS content. Never on these sites.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "decimal-leading-zero|counter\\([^)]*\\)\\s*,\\s*decimal-leading-zero",
+      "message": "Zero-padded numbering (01, 02, 03) on sections or items. Number only real steps the customer goes through, with plain numbers.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "animation(?:-iteration-count)?\\s*:[^;{}]*\\binfinite\\b",
+      "message": "Looping animation (the pulsing dot, the shimmer). Nothing on the page moves on its own; a loading spinner during a form submit is the only exception.",
+      "severity": "warning",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "image-rendering\\s*:\\s*(?:pixelated|crisp-edges|optimizeSpeed)|\\b(?:dither|halftone|bayer)[\\w-]*",
+      "message": "Dithering, halftone or pixel effect, a 2026 AI design tell. Show real photos as they are.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "h[1-6][^{}]*\\b(?:em|i)\\b[^{}]*\\{[^{}]*font-style\\s*:\\s*italic",
+      "message": "Italic accent word in a headline styled on purpose. Let the whole headline carry the meaning; emphasis comes from size and weight.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
     }
   ],
   "html": [
@@ -525,17 +605,17 @@
     {
       "pattern": "<(?:a|button)\\b[^>]*>(?:(?!</(?:a|button)>)[\\s\\S]){0,300}?(?:\\u2192|\\u279C|\\u2794|\\u27F6|&rarr;|&#8594;|&#x2192;)\\s*(?:<[^>]*>\\s*)*</(?:a|button)>",
       "message": "Arrow appended to a link or button label. Remove it; the label carries the meaning.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
-      "pattern": "<(?:span|p|div|a)\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:badge|pill|chip|tag)\\b[^\"']*[\"'][^>]*>(?:(?!<h1\\b|<\\/header>|<section\\b)[\\s\\S]){0,300}?<h1\\b",
-      "message": "Pill badge right above the h1. Put specific proof next to the button instead (Hero proof list).",
-      "severity": "warning"
+      "pattern": "<(?:span|p|div|a)\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:badge|pill|chip|tag)\\b[^\"']*[\"'][^>]*>(?:(?!<h[1-3]\\b|<\\/header>|<section\\b|<\\/li>)[\\s\\S]){0,300}?<h[1-3]\\b",
+      "message": "Pill badge right above a headline. Put specific proof next to the button instead (Hero proof list).",
+      "severity": "error"
     },
     {
       "pattern": "<h[12]\\b[^>]*>(?:(?!<\\/h[12]>)[\\s\\S]){0,300}?(?:<(?:em|i)\\b|<span\\b[^>]*\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:accent|highlight|gradient|text-gradient|italic|serif)\\b)",
       "message": "Accent word styled differently in a headline (italic, serif or colored). Let the whole headline carry the meaning.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "<h1\\b[^>]*>[^<]{0,200}\\?\\s*<\\/h1>",
@@ -545,7 +625,7 @@
     {
       "pattern": ">\\s*\\(?0[1-9]\\)?\\s*[./]?\\s*<",
       "message": "Zero-padded \"01 / 02 / 03\" marker. Number only real sequences, with plain numbers (Steps section).",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "\\balt\\s*=\\s*[\"'][^\"']*\\b(?:diverse (?:team|group|people)|business (?:people|team|meeting|handshake)|happy (?:customers?|clients?|family|team)|smiling (?:team|woman|man|people|customer)|stock (?:photo|image)|team of professionals|people working together|handshake)\\b",
@@ -560,7 +640,7 @@
     {
       "pattern": "\\bdata-(?:aos|sal|scroll-reveal|animate|animation)\\s*=",
       "message": "Scroll or entrance animation library attribute. Remove it; content is simply there.",
-      "severity": "warning"
+      "severity": "error"
     },
     {
       "pattern": "<video\\b[^>]*\\bautoplay\\b",
@@ -607,8 +687,71 @@
     {
       "pattern": "<feTurbulence\\b",
       "message": "SVG noise or grain texture. Decoration standing in for a real surface; use flat theme colors and real photos.",
-      "severity": "warning",
+      "severity": "error",
       "source": "impeccable (pbakaus/impeccable, Apache-2.0) skill/reference/craft-floor.md (no feTurbulence grain)"
+    },
+    {
+      "pattern": "<(?:a|button)\\b[^>]*>(?:(?!</(?:a|button)>)[\\s\\S]){0,600}?data-icon\\s*=\\s*[\"'](?:arrow|caret)-[\\w-]*right[\\w-]*[\"']",
+      "message": "Arrow icon on a link or button. The label carries the meaning; use an icon only where it adds information (phone, download, external link: arrow-square-out).",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "data-icon\\s*=\\s*[\"'](?:sparkle|star-four|magic-wand|shooting-star)[\"']",
+      "message": "Sparkle or magic icon, the \"AI magic\" symbol. Never on these sites; use an icon that names the thing, or none.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\bcard-icon\\b",
+      "message": "Three or more cards with an icon on top on one page (\"three icon cards in a row\"). Vary by content: photos of the work, prices, a short list, or two items told properly.",
+      "severity": "error",
+      "max": 2,
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:eyebrow|kicker|overline|pre-?title|pretitle|super-?title|section-label|tagline)\\b",
+      "message": "More than one eyebrow (a small label above a heading) on a page. Keep at most one, and only where it adds information; the heading says what the section is.",
+      "severity": "error",
+      "max": 1,
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'](?:card|card card--emphasis)[\"']",
+      "message": "More than six boxed cards on one page (\"everything in a card\"). Box only items that are clickable or compared side by side; the rest sits on the page with spacing and a hairline (Card plain).",
+      "severity": "error",
+      "max": 6,
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:pulse|pulsing|ping|blink|live-dot|status-dot|online-dot|online-indicator|dot-pulse|indicator-dot)\\b",
+      "message": "Pulsing or live status dot (\"open now\" with a green dot). Write the opening hours as text; nothing pulses.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:reveal|fade-in|fade-up|fade-in-up|slide-up|slide-in|in-view|is-visible|animate-on-scroll|scroll-animate|appear)\\b",
+      "message": "Section that fades or slides in on scroll. Content is simply there when the visitor arrives.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\bclass\\s*=\\s*[\"'][^\"']*\\b(?:count-?up|counter-animate|odometer)\\b|\\bdata-(?:count|countup|count-to|target-number)\\s*=",
+      "message": "Counting-up number animation, the stage set for made-up stats. Numbers sit still, each one confirmed by the owner.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "<h[1-4]\\b[^>]*>\\s*(?:<[^>]+>\\s*)*(?:\\(?0\\d\\)?[.)/]?|\\d{1,2}\\s*[/|\u2013\u2014])\\s",
+      "message": "Numbered section heading (\"01 Services\", \"2 / About us\"). Number only real steps the customer goes through (Steps section, an ordered list).",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
+    },
+    {
+      "pattern": "\\b(?:class|src|srcset)\\s*=\\s*[\"'][^\"']*\\b(?:dither|dithered|halftone|bayer|pixelated)\\b",
+      "message": "Dithering, halftone or pixel effect on an image. Show real photos as they are.",
+      "severity": "error",
+      "source": "Jonah West, \"20 Signs a Design Is AI Slop\" (Instagram reel, 2026)"
     }
   ]
 }

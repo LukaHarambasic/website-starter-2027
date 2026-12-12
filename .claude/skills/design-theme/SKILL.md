@@ -69,7 +69,10 @@ Add two lines to the plan:
   businesses, models reach for cream paper, a high-contrast serif with
   italic accents and a terracotta or clay accent. If your plan lands there
   and the brand didn't bring it, move one axis: the accent first, then the
-  background, then the display face.
+  background, then the display face. Cream, beige, ivory and "paper"
+  backgrounds are forbidden outright (no-ai-slop skill, the 20 signs;
+  `check:slop` fails on them): use white, a light neutral or a light tint
+  of the brand color that isn't warm yellow or orange.
   <!-- Source: impeccable skill/reference/new-work.md ("Treat that first palette as already spent"); hallmark references/gates.md gate 65 ("the named look"). -->
 - Neutrals: tint them slightly toward the brand hue only when it adds
   cohesion; plain warm or cool grays are fine. Never washed-out gray text on

@@ -69,8 +69,8 @@ work with them, all employed and based in Hamburg.
 
 - **Feeling:** warm, trustworthy, grounded. Sunlight on a northern roof.
 - **Colors:** deep field green (primary, trust) and sun amber (accent, used
-  sparingly for highlights and the closing call to action). Warm off-white
-  background. Dark mode uses a deep green-black.
+  sparingly for highlights and the closing call to action). A near-white
+  background with a faint green tint (never cream). Dark mode uses a deep green-black.
 - **Type:** Archivo for headings (sturdy, technical, a grotesque with roots
   in engineering signage), Atkinson Hyperlegible Next for text (built for
   readability).

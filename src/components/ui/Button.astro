@@ -9,12 +9,17 @@ import Icon, { type IconName } from "./Icon.astro";
 
 type Variant = "primary" | "secondary" | "accent" | "ghost" | "inverse";
 type Size = "md" | "lg";
+/**
+ * No arrows or carets on buttons: "an arrow on every button" is a sign of an
+ * AI-made design (no-ai-slop skill). The label says where the button leads.
+ */
+type ButtonIcon = Exclude<IconName, `arrow-${string}` | `caret-${string}`>;
 
 type Props = {
   variant?: Variant;
   size?: Size;
-  iconStart?: IconName;
-  iconEnd?: IconName;
+  iconStart?: ButtonIcon;
+  iconEnd?: ButtonIcon;
   /** Full width on small screens. */
   block?: boolean;
   class?: string;
