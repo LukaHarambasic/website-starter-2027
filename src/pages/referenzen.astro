@@ -1,0 +1,30 @@
+---
+import CallBand from "../components/sections/CallBand.astro";
+import PageIntro from "../components/sections/PageIntro.astro";
+import ReferenceBoard from "../components/sections/ReferenceBoard.astro";
+import { cityReferences, otherReferences } from "../data/work.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout path="/referenzen/">
+  <PageIntro
+    title="Referenzen"
+    lede="Eine kleine Auswahl unserer bisherigen Arbeiten: für die Stadt Ludwigshafen und für Unternehmen und Einrichtungen in der Region."
+  />
+
+  <ReferenceBoard
+    id="auftraggeber"
+    title="Für wen wir gearbeitet haben"
+    groups={[
+      { title: "Stadt Ludwigshafen", items: cityReferences },
+      { title: "Unternehmen und Einrichtungen", items: otherReferences },
+    ]}
+    labels={{ client: "Auftraggeber", work: "Arbeiten", place: "Ort" }}
+  />
+
+  <CallBand
+    title="Ihr Vorhaben könnte das nächste sein"
+    text="Ob Wohnung, Haus, Büro oder Filiale: Beschreiben Sie uns kurz, was gemacht werden soll."
+    phoneLabelText="Direkt anrufen"
+  />
+</BaseLayout>

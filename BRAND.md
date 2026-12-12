@@ -1,119 +1,118 @@
 # Brand brief
 
 > The brand's memory. Agents read this before any design or copy work and
-> update it whenever the owner shares something new. The `brand-onboarding`
-> skill fills it in. **This copy describes the demo company, Brightfield
-> Solar; replace it for a real business.**
+> update it whenever the owner shares something new.
+>
+> **Local demo:** an unsolicited redesign proposal for IVO-BAU, built only
+> from the facts on the current site ivo-bau.de (read 2026-12-12). No
+> interview with the owner has happened. Lives on the branch `demo/ivo-bau`
+> and is never merged to `main`.
 
 ## Status
 
-- Onboarding: demo (replace with the real business)
-- Website language: English
-- Owner's language for conversations: (detected from their messages)
+- Onboarding: demo proposal from public facts (no owner interview yet)
+- Website language: German (Sie)
+- Owner's language for conversations: German (assumed)
 
 ## The business in one sentence
 
-Brightfield Solar plans, installs and maintains rooftop solar systems and home
-batteries for homeowners and small businesses in Hamburg.
+IVO-BAU aus Ludwigshafen am Rhein baut seit 2003 Altbauten um und saniert
+sie von innen, und macht den Innenausbau im Neubau: Trockenbau,
+Altbausanierung, Fliesen und venezianische Spachteltechnik.
 
 ## Story
 
-Jana Petersen and Tom Albers, both master electricians, met while wiring
-solar systems for a company that sold from a call centre and subcontracted
-the work; customers rarely knew who was on their roof. In 2016 they started
-Brightfield with one rule: the people who plan a system install it and stay
-reachable for as long as it runs. Jana: "I wanted customers to know who is on
-their roof, and to be able to call that person a year later." Today 24 people
-work with them, all employed and based in Hamburg.
+Only fact on hand: established 2003, based in Ludwigshafen, owner and
+contact person Ivo Harambasic. No story yet. Do not invent one; there is no
+story section until the owner tells it.
+
+## Material on hand
+
+- **Facts:** since 2003; focus on Kernsanierung and Umbau of old buildings;
+  also all interior finishing in new buildings; "termin- und fachgerecht".
+- **Services (bullets only on the old site):** Trockenbau (Deckensysteme,
+  Trennwände, Dachausbau), Altbausanierung (Renovierung, Planung und
+  Beratung), Fliesenarbeiten (Badsanierung, Terrassensanierung),
+  Venezianische Spachteltechnik (no details).
+- **References (names, work, place; no years, no photos):** Fa. Böhn
+  (Trockenbau, Ludwigshafen), Fa. Wedig (Renovierung, Frankenthal),
+  Kolpinghaus Mannheim (Renovierung), Sparkasse Worms-Alzey-Ried (several
+  projects in branches, Lampertheim and others); for the Stadt Ludwigshafen:
+  Carl-Bosch-Gymnasium (Deckenausbau), Wilhelm-von-Humboldt-Gymnasium
+  (Trockenbau), BBS W1 Wirtschaftsgymnasium (Deckenausbau),
+  Goethe-Mozart-Grundschule (Deckenausbau).
+- **Absent:** photos of any kind, logo file, team, reviews, opening hours,
+  legal form, story, prices, service area statement.
 
 ## Audience
 
-- **Primary:** homeowners in Hamburg and nearby Schleswig-Holstein, 35 to 65,
-  who own a detached or terraced house and want lower, more predictable
-  electricity bills.
-- **Secondary:** owners of small businesses with large roofs and daytime
-  power use (bakeries, workshops, practices).
-- **Their worries:** hidden costs, pushy sales, cowboy installers, paperwork
-  with the grid operator, whether solar pays off in northern Germany.
-- **Their words:** "electricity bill", "own power", "battery", "how long until
-  it pays off", "who do I call if it breaks".
+- **Primary:** private owners of old flats and houses in Ludwigshafen,
+  Mannheim and around who want to renovate or gut and rebuild.
+- **Secondary:** companies, banks and public bodies (the city of
+  Ludwigshafen) who need ceilings, partitions and renovation done on time.
+- **Their worries:** will the dates hold, who is my contact, mess in an
+  occupied building, surprises in an old building.
 
 ## Positioning
 
-- **Category:** local solar installer.
-- **Different because:** own employed electricians (no subcontractors), fixed
-  itemised prices, all paperwork done, monitoring for life.
-- **Proof we can show:** 1,812 systems since 2016, 4.9/5 from 310 reviews
-  on Google and ProvenExpert (November 2026), 25-year performance guarantee,
-  named team, master electricians registered with the Handwerkskammer.
-- **Honest limits:** no ground-mounted systems, nothing above 30 kWp; we
-  advise against solar when a roof doesn't pay off.
-- **Main action we want visitors to take:** book a free consultation / get a
-  quote. Secondary: call.
+- **Category:** local interior finishing and renovation firm (Trockenbau).
+- **Different because:** focus on old buildings; one contact person, the
+  owner; public clients (four schools for the city) trust them.
+- **Proof we can show:** since 2003; the eight named references.
+- **Main action:** describe your project / ask for an appointment.
+  Secondary: call Ivo Harambasic.
 
 ## Voice and tone
 
-- **Principle:** authentic and personal before selling. Modest, true,
-  specific. Never oversell.
-
-- **Sounds like:** a calm, competent master electrician explaining things at
-  the kitchen table. Friendly, direct, specific.
-- **We say:** "your roof", "fixed price", "we handle the paperwork", real
-  numbers (kWp, kWh, weeks, euros).
-- **We never say:** "revolutionary", "unlock", "empower", "seamless",
-  "cutting-edge", "easy", "just", vague claims without numbers.
-- **Address:** "you" (informal but respectful). Sentence case headings.
-- **Reading level:** short sentences (under 20 words), everyday words.
+- Plain, factual, like a site meeting with the owner. "Sie". Short
+  sentences. No superlatives, no "Ihr kompetenter Partner".
+- We say: "Altbau", "Decke", "Wand", "Termin", real places and names.
+- We never say: "Premium", "Rundum-sorglos", "Qualität" without a fact,
+  "innovativ", "maßgeschneidert".
 
 ## Vibe
 
-- **It is:** a calm master electrician explaining things at your kitchen
-  table, with the quote on a printed sheet in front of you.
-- **It is not:** a showroom, a sales call or a glossy energy brand.
-- **References:**
-  - Stiftung Warentest reports. Take: itemised plain facts and an honest
-    verdict, including "not worth it". Leave: the dryness.
-  - Hamburg harbour signage. Take: big, plain, sturdy lettering that is
-    readable from far away. Leave: the nostalgia.
-  - A family doctor's practice (outside the trade). Take: a named person who
-    explains and does not hurry you. Leave: the clinical white.
-- **Principles:** facts before flourish; photos of people on real roofs, not
-  of panels; the page never raises its voice.
-- **Tests:** logo-covered test (cover logo and name on the first screen: still
-  recognisably a local, person-run solar installer?); identity test (nothing
-  on the page belongs to "It is not").
-- **The owner's words:** (demo: none; for a real business, quote the owner's
-  reaction to the three directions here.)
+- **It is:** a site board at the entrance of a school renovation: the firm's
+  name, the job, the contact, readable from the street.
+- **It is not:** a glossy interior design studio, a construction franchise,
+  a "Handwerker-Portal".
+- **References:** Bauschild lettering (take: big plain type, facts in a
+  grid; leave: the clutter of logos); a plasterboard sheet (take: off-white
+  surface, printed graphite type; leave: the grey dullness); the chalk line
+  (Schnurschlag) on a raw wall (take: one red line as the only accent).
+- **Principles:** facts in a grid; the reference list is the proof; the
+  page never raises its voice.
 
 ## Visual direction
 
-- **Feeling:** warm, trustworthy, grounded. Sunlight on a northern roof.
-- **Colors:** deep field green (primary, trust) and sun amber (accent, used
-  sparingly for highlights and the closing call to action). Warm off-white
-  background. Dark mode uses a deep green-black.
-- **Type:** Archivo for headings (sturdy, technical, a grotesque with roots
-  in engineering signage), Atkinson Hyperlegible Next for text (built for
-  readability).
-- **Shapes:** soft corners (0.75rem), few shadows, generous spacing.
-- **Imagery:** real photos of the team on real Hamburg roofs (the demo uses
-  AI-generated demo photos; the footer says so via `site.demoNotice`, as the EU AI Act requires). No stock photos of smiling models.
-- **Icons:** Phosphor, duotone in cards, bold in buttons.
-- **The one bold thing:** the deep green closing band with the sun-amber
-  button, once per page. Everywhere else amber stays out of the way (no amber
-  badges, numbers or borders).
+- **Color strategy:** restrained. Plaster off-white, graphite text, the
+  green-teal of moisture-resistant plasterboard (Feuchtraumplatte) for
+  actions and links, chalk-line red as the one accent.
+- **Material sentence:** graphite print on plasterboard white, buttons in
+  the green of a GKBI board, one red chalk line. Not a builder's yellow and
+  black, not an architect's black and white.
+- **Type:** Overpass (headings): derived from the US highway sign lettering,
+  close to the DIN lettering on German site boards. Source Sans 3 (text):
+  open, readable, plain zero for numbers.
+- **Shapes:** small corners (0.25rem), no shadows, hairline rules.
+- **The one bold thing:** the reference list set like a site board, big type
+  with a red chalk line above it.
 
-## Facts to keep consistent
+## Layout
 
-See `src/config/site.ts` for name, address, phone, hours and legal details.
-
-- Care plan: €89 per year plus VAT, shown to homeowners as €105.91 including
-  VAT (consumer prices always include VAT).
-- Installation: four teams, led by Lukas Brandt, all employed.
-- Who answers enquiries: Aylin Demir and the other energy consultants.
+- **Hero posture:** Statement. There is no photo yet, and the difference is
+  a fact (old buildings since 2003, city schools as clients).
+- **Separator language:** thin rules; one graphite band for the close.
+- **Signature section:** the reference index (who, what, where).
+- **Avoided:** text-and-photo hero, three icon cards, a fake stat row,
+  boxed testimonials (there are none).
 
 ## Open questions for the owner
 
-- Real photos (the demo photos are AI-generated): portraits for the team
-  section.
-- Link to the Google Business Profile for `site.maps.url` and the reviews
-  button.
+- Photos: the team on site, finished rooms, before and after of an Altbau.
+- Logo file, if one exists.
+- Legal form, register entry, Meisterbrief/Handwerksrolle (Fliesenleger is
+  zulassungspflichtig again since 2020).
+- Opening or phone hours, service area, story of how it started in 2003.
+- Years and photos for the references; details on venezianische
+  Spachteltechnik.

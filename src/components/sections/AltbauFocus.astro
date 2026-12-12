@@ -1,0 +1,47 @@
+---
+/** The firm's focus told in a few sentences beside one photo (home page). */
+import type { ImageMetadata } from "astro";
+
+import { tidy } from "../../lib/typography.ts";
+import Columns from "../ui/Columns.astro";
+import Media from "../ui/Media.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  title: string;
+  paragraphs: readonly string[];
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const { title, paragraphs, image, imageAlt } = Astro.props;
+---
+
+<Section tone="muted" labelledby="focus-title">
+  <Columns ratio="5/7" align="center" endFirst>
+    <Media slot="start" src={image} alt={imageAlt} ratio="3/4" sizes="(min-width: 64rem) 30rem, 100vw" />
+    <div slot="end" class="text">
+      <h2 id="focus-title">{tidy(title)}</h2>
+      {paragraphs.map((paragraph) => (
+        <p>{tidy(paragraph)}</p>
+      ))}
+    </div>
+  </Columns>
+</Section>
+
+<style>
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  h2 {
+    margin-block-end: var(--space-2);
+    font-size: var(--text-3xl);
+  }
+
+  p {
+    font-size: var(--text-lg);
+  }
+</style>

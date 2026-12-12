@@ -1,0 +1,34 @@
+---
+import spachtelImage from "../assets/images/placeholder-spachteltechnik.jpg";
+import CallBand from "../components/sections/CallBand.astro";
+import PageIntro from "../components/sections/PageIntro.astro";
+import TradeChapters from "../components/sections/TradeChapters.astro";
+import { trades } from "../data/work.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { service } from "../lib/schema.ts";
+---
+
+<BaseLayout path="/leistungen/" schema={trades.map((trade) => service({ name: trade.title, description: trade.text }))}>
+  <PageIntro
+    title="Unsere Leistungen"
+    lede="Trockenbau, Altbausanierung, Fliesen und venezianische Spachteltechnik. Bei einer Sanierung kommt oft vieles davon zusammen, und wir stimmen es aufeinander ab."
+    jumps={trades.map((trade) => ({ label: trade.title, href: `#${trade.id}` as const }))}
+    jumpsLabel="Leistungen auf dieser Seite"
+  />
+
+  <TradeChapters
+    trades={trades}
+    images={{
+      spachteltechnik: {
+        src: spachtelImage,
+        alt: "Platzhalter: Hier kommt ein Foto einer Wand in venezianischer Spachteltechnik hin.",
+      },
+    }}
+  />
+
+  <CallBand
+    title="Sie haben Fragen zu einer Leistung?"
+    text="Rufen Sie an oder schreiben Sie uns. Gern auch mit ein paar Fotos von den Räumen."
+    phoneLabelText="Ivo Harambasic"
+  />
+</BaseLayout>

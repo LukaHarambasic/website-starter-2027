@@ -1,0 +1,123 @@
+---
+/**
+ * Home page opening, Statement posture: there is no photo yet, so the h1,
+ * the lede and three plain facts carry the first screen (BRAND.md, Layout).
+ */
+import type { PagePath } from "../../config/pages.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
+import { tidy } from "../../lib/typography.ts";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+
+interface Props {
+  title: string;
+  lede: string;
+  primary: { label: string; href: PagePath };
+  facts: readonly { term: string; detail: string; phone?: boolean }[];
+}
+
+const { title, lede, primary, facts } = Astro.props;
+---
+
+<section class="hero start-hero" aria-labelledby="hero-title">
+  <Container>
+    <h1 id="hero-title">{tidy(title)}</h1>
+    <div class="body">
+      <div class="copy">
+        <p class="lede">{tidy(lede)}</p>
+        <div class="actions">
+          <Button href={primary.href} size="lg">
+            {primary.label}
+          </Button>
+          <Button href={phoneHref} size="lg" variant="secondary" iconStart="phone">
+            {phoneLabel}
+          </Button>
+        </div>
+      </div>
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div>
+            <dt>{fact.term}</dt>
+            <dd>
+              {tidy(fact.detail)}
+              {fact.phone && (
+                <>
+                  <br />
+                  <a href={phoneHref}>{phoneLabel}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .start-hero {
+    padding-block: var(--space-8) var(--section-space);
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: var(--text-display-sm);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-7);
+    margin-block-start: var(--space-7);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .lede {
+    max-width: var(--measure-lede);
+    font-size: var(--text-xl);
+    hyphens: manual;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .facts {
+    display: grid;
+    margin: 0;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  .facts div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  @container (min-width: 60rem) {
+    .body {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-9);
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+/** Questions people ask before they call, answered from known facts only. */
+import { tidy } from "../../lib/typography.ts";
+import Accordion, { type AccordionItem } from "../ui/Accordion.astro";
+import Columns from "../ui/Columns.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  title: string;
+  items: readonly AccordionItem[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<Section tone="muted" labelledby="questions-title">
+  <Columns ratio="4/8">
+    <h2 slot="start" id="questions-title">
+      {tidy(title)}
+    </h2>
+    <div slot="end">
+      <Accordion items={items} />
+    </div>
+  </Columns>
+</Section>
+
+<style>
+  h2 {
+    font-size: var(--text-3xl);
+  }
+</style>

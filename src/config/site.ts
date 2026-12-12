@@ -11,78 +11,72 @@ export type SocialNetwork = "linkedin" | "instagram" | "facebook" | "x" | "youtu
 
 export const site = {
   /** Public name of the business, as customers know it. */
-  name: "Brightfield Solar",
+  name: "IVO-BAU",
   /** Short line under the name, used in the footer and social images. */
-  tagline: "Solar power for homes and small businesses in Hamburg",
+  tagline: "Trockenbau und Altbausanierung in Ludwigshafen am Rhein",
   /**
    * Shown at the bottom of every page, for demo and example sites only.
    * Delete it for a real business (`npm run check:launch` reminds you).
    */
   demoNotice:
-    "This is a demo website. Brightfield Solar, its people, reviews and figures are invented, and the photos are AI-generated." as
+    "Entwurf für eine neue Website von IVO-BAU, erstellt aus den Inhalten von ivo-bau.de. Die Bilder sind Platzhalter für echte Fotos." as
       string | undefined,
   /** One or two sentences. Default meta description and llms.txt summary. */
   description:
-    "Brightfield Solar plans, installs and maintains rooftop solar systems and home batteries for homeowners and small businesses in Hamburg and Schleswig-Holstein.",
+    "IVO-BAU aus Ludwigshafen am Rhein saniert und baut seit 2003 Altbauten um und übernimmt den Innenausbau im Neubau: Trockenbau, Altbausanierung, Fliesen und venezianische Spachteltechnik.",
   /** Production URL without a trailing slash. Set this before going live. */
-  url: "https://brightfield-solar.netlify.app",
+  url: "https://www.ivo-bau.de",
   /** BCP 47 language tag of the content, e.g. "en", "de", "en-GB". */
-  locale: "en",
+  locale: "de",
   /** Open Graph locale, e.g. "en_US", "de_DE". */
-  ogLocale: "en_GB",
+  ogLocale: "de_DE",
 
   contact: {
-    email: "hello@brightfield-solar.example",
-    phone: "+49 40 1234567",
-    phoneDisplay: "040 123 45 67",
+    email: "info@ivo-bau.de",
+    phone: "+49 621 6579090",
+    phoneDisplay: "0621 657 90 90",
     address: {
-      street: "Hafenstraße 12",
-      postalCode: "20459",
-      city: "Hamburg",
-      region: "Hamburg",
+      street: "Edigheimer Straße 44",
+      postalCode: "67069",
+      city: "Ludwigshafen am Rhein",
+      region: "Rheinland-Pfalz",
       country: "DE",
     },
     /**
      * `days` is the schema.org code (Mo-Fr, Mo-Sa, Sa, Su...), `label` how it is
      * shown to visitors. Shown on the contact page, footer and in structured data.
      */
-    openingHours: [{ days: "Mo-Fr", label: "Mon–Fri", opens: "08:00", closes: "17:00" }],
+    // TODO: Telefonzeiten beim Inhaber erfragen (auf ivo-bau.de stehen keine).
+    openingHours: [] as { days: string; label: string; opens: string; closes: string }[],
   },
 
   /** Legal entity behind the site. Used by the imprint and privacy policy. */
   legal: {
-    companyName: "Brightfield Solar GmbH",
-    representative: "Jana Petersen (Managing Director)",
-    registerCourt: "Amtsgericht Hamburg",
-    registerNumber: "HRB 000000",
-    vatId: "DE000000000",
+    // TODO: Rechtsform beim Inhaber erfragen (auf ivo-bau.de steht keine).
+    companyName: "IVO-BAU, Inhaber Ivo Harambasic",
+    representative: "Ivo Harambasic",
+    /** Only for companies in the commercial register; leave empty otherwise. */
+    registerCourt: undefined as string | undefined,
+    registerNumber: undefined as string | undefined,
+    vatId: "DE227493639",
     /** Person responsible for editorial content (DE: § 18 Abs. 2 MStV). */
-    contentResponsible: "Jana Petersen, Hafenstraße 12, 20459 Hamburg",
+    contentResponsible: "Ivo Harambasic, Edigheimer Straße 44, 67069 Ludwigshafen am Rhein",
     /** Date the legal pages were last reviewed, ISO format. */
-    lastReviewed: "2026-11-29",
+    lastReviewed: "2026-12-12",
     /**
      * Set to true only after the owner (ideally with a lawyer) has checked the
      * legal pages. While false, they show a visible "draft" notice and
      * `npm run check:launch` refuses to call the site ready.
      */
     approved: false as boolean,
-    /**
-     * Regulated professions only (DE: § 5 (1) no. 5 DDG), e.g. trades in the
-     * Handwerksrolle, doctors, lawyers, architects. Remove for other businesses.
-     */
-    profession: {
-      title: "Elektrotechnikermeister (master electrician), awarded in Germany",
-      chamber: "Handwerkskammer Hamburg, Holstenwall 12, 20355 Hamburg",
-      register: "Entered in the Handwerksrolle (register of craftsmen) of the Handwerkskammer Hamburg",
-      rules: "Handwerksordnung (HwO), www.gesetze-im-internet.de/hwo",
-    },
-    /** DE: consumer dispute resolution statement (§ 36 VSBG), required from 11 employees. */
+    // TODO: Handwerksrolle klären. Fliesenleger ist seit 2020 wieder zulassungspflichtig; dann hier Berufsangaben ergänzen.
+    /** DE: consumer dispute resolution statement (§ 36 VSBG). */
     consumerDisputeResolution:
-      "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.",
+      "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
     /** Data protection supervisory authority responsible for you. */
     supervisoryAuthority: {
-      name: "Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit",
-      url: "https://datenschutz-hamburg.de",
+      name: "Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz",
+      url: "https://www.datenschutz.rlp.de",
     },
   },
 
@@ -94,7 +88,7 @@ export const site = {
    * privacy policy adds a Google Maps section automatically.
    */
   maps: {
-    url: "https://www.google.com/maps/search/?api=1&query=Hafenstra%C3%9Fe+12%2C+20459+Hamburg",
+    url: "https://g.page/ivo-bau?share",
     embed: true as boolean,
   },
 
@@ -102,21 +96,19 @@ export const site = {
    * The one main action, shown as the button in the header on every page.
    * Use the same wording for the main button in the hero and closing band.
    */
-  primaryCta: { label: "Get a free quote", href: "/contact/" } satisfies { label: string; href: PagePath },
+  primaryCta: { label: "Bauvorhaben anfragen", href: "/kontakt/" } satisfies { label: string; href: PagePath },
 
   /** Full profile URLs. Remove what you don't use. */
-  social: {
-    linkedin: "https://www.linkedin.com/company/brightfield-solar-example",
-    instagram: "https://www.instagram.com/brightfield.solar.example",
-  } as Partial<Record<SocialNetwork, string>>,
+  social: {} as Partial<Record<SocialNetwork, string>>,
 
   /**
    * schema.org type for structured data. Use "LocalBusiness" (or a subtype
    * like "Electrician", "Restaurant", "Dentist") for businesses with a place
    * customers visit or a service area, "Organization" otherwise.
    */
-  schemaType: "Electrician",
+  schemaType: "GeneralContractor",
   /** Regions you serve. Helps local search and AI answers. */
-  areaServed: ["Hamburg", "Schleswig-Holstein"],
-  foundingYear: 2016,
+  // TODO: Einsatzgebiet beim Inhaber erfragen; bisher nur die Orte der Referenzen.
+  areaServed: ["Ludwigshafen am Rhein", "Mannheim", "Frankenthal", "Lampertheim"],
+  foundingYear: 2003,
 } as const;

@@ -1,0 +1,132 @@
+---
+/**
+ * The contact page body: the request form beside who answers, how to reach
+ * the office and the map that loads on click.
+ */
+import { site } from "../../config/site.ts";
+import { ui } from "../../config/ui-text.ts";
+import { townLine } from "../../lib/address.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
+import { tidy } from "../../lib/typography.ts";
+import Columns from "../ui/Columns.astro";
+import ContactForm from "../ui/ContactForm.astro";
+import Icon from "../ui/Icon.astro";
+import MapEmbed from "../ui/MapEmbed.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  formTitle: string;
+  topics: readonly { value: string; label: string }[];
+  messageHelp: string;
+  submitLabel: string;
+  photos: readonly string[];
+  /** Who answers, e.g. "Ihr Ansprechpartner". */
+  personLabel: string;
+  person: string;
+  /** Label for the office address. */
+  addressLabel: string;
+}
+
+const { formTitle, topics, messageHelp, submitLabel, photos, personLabel, person, addressLabel } = Astro.props;
+const { contact } = site;
+---
+
+<Section labelledby="request-title">
+  <Columns ratio="7/5">
+    <div slot="start">
+      <h2 id="request-title">{tidy(formTitle)}</h2>
+      <ContactForm topics={topics} multipleTopics messageHelp={messageHelp} submitLabel={submitLabel} photos={photos} />
+    </div>
+    <aside slot="end" class="details" aria-labelledby="details-title">
+      <h2 id="details-title">{ui.otherWays}</h2>
+      <dl>
+        <div>
+          <dt>{personLabel}</dt>
+          <dd class="person">{person}</dd>
+        </div>
+        <div>
+          <dt>
+            <Icon name="phone" size="1.25rem" /> {ui.formPhone}
+          </dt>
+          <dd>
+            <a class="big" href={phoneHref}>
+              {phoneLabel}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Icon name="envelope-simple" size="1.25rem" /> {ui.formEmail}
+          </dt>
+          <dd>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Icon name="map-pin" size="1.25rem" /> {addressLabel}
+          </dt>
+          <dd>
+            <address>
+              {contact.address.street}
+              <br />
+              {townLine}
+            </address>
+            <a href={site.maps.url} rel="noopener" target="_blank">
+              {ui.openInMaps} {ui.newTab}
+            </a>
+          </dd>
+        </div>
+      </dl>
+      {site.maps.embed && <MapEmbed details={false} />}
+    </aside>
+  </Columns>
+</Section>
+
+<style>
+  h2 {
+    margin-block-end: var(--space-5);
+    font-size: var(--text-2xl);
+  }
+
+  .details {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  dl {
+    margin: 0;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  dl div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  dt {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .person,
+  .big {
+    font-family: var(--font-family-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  address {
+    font-style: normal;
+  }
+</style>

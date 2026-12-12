@@ -1,180 +1,55 @@
 ---
-// Demo photos (see the demo notice in src/config/site.ts).
-import heroImage from "../assets/images/solar-hero.jpg";
-import installersImage from "../assets/images/solar-why.jpg";
-import CtaBand from "../components/sections/CtaBand.astro";
-import Faq from "../components/sections/Faq.astro";
-import FeatureGrid from "../components/sections/FeatureGrid.astro";
-import Hero from "../components/sections/Hero.astro";
-import Split from "../components/sections/Split.astro";
-import Steps from "../components/sections/Steps.astro";
-import Testimonials from "../components/sections/Testimonials.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import altbauImage from "../assets/images/placeholder-altbau-baustelle.jpg";
+import AltbauFocus from "../components/sections/AltbauFocus.astro";
+import CallBand from "../components/sections/CallBand.astro";
+import ReferenceBoard from "../components/sections/ReferenceBoard.astro";
+import StartHero from "../components/sections/StartHero.astro";
+import TradeOverview from "../components/sections/TradeOverview.astro";
 import { site } from "../config/site.ts";
-import { phoneHref, phoneLabel } from "../lib/phone.ts";
-import { faqPage } from "../lib/schema.ts";
-
-const faq = [
-  {
-    value: "cost",
-    title: "How much does a solar system cost in Hamburg?",
-    content: [
-      "A typical 8 kWp system for a family home costs between €11,000 and €15,000 including installation, scaffolding and grid registration. Since 2023 there is no VAT on residential solar systems in Germany.",
-      "You get a fixed, itemised quote after a free on-site visit. The price on the quote is the price you pay.",
-    ],
-  },
-  {
-    value: "payback",
-    title: "How long until solar pays for itself?",
-    content: [
-      "Most of our customers in Hamburg break even after 9 to 12 years. Systems with a battery and an electric car or heat pump often pay back faster because you use more of your own power.",
-    ],
-  },
-  {
-    value: "roof",
-    title: "Is my roof suitable for solar?",
-    content: [
-      "South, east and west facing roofs all work well in northern Germany. We check the orientation, shading, roof condition and structure during the free on-site visit and tell you honestly if solar is not worth it.",
-    ],
-  },
-  {
-    value: "area",
-    title: "Which areas do you cover?",
-    content: [
-      "All of Hamburg and the surrounding area in Schleswig-Holstein, for example Norderstedt, Pinneberg, Ahrensburg and Reinbek. Our team drives out from our base in Hamburg-Neustadt, so we can be on site quickly for service calls.",
-    ],
-  },
-  {
-    value: "duration",
-    title: "How long does installation take?",
-    content: [
-      "Installation on a family home takes one to two days. From signed quote to a running system it is usually six to ten weeks, including grid registration with Stromnetz Hamburg.",
-    ],
-  },
-] as const;
+import { cityReferences, trades } from "../data/work.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout path="/" schema={[faqPage(faq)]}>
-  <Hero
-    title="Your own solar power, installed by electricians from Hamburg"
-    lede="Brightfield Solar plans, installs and looks after rooftop solar and home batteries for homes and small businesses in Hamburg. One fixed price, our own electricians, running in about eight weeks."
-    primary={{ label: "Get a free quote", href: "/contact/" }}
-    secondary={{ label: "See prices", href: "/pricing/" }}
-    reassurance="Free on-site visit, no obligation. We reply within one working day."
-    proof={[
-      { icon: "star", text: "4.9 / 5 from 310 reviews" },
-      { icon: "solar-panel", text: "1,812 systems since 2016" },
-      { icon: "shield-check", text: "25-year performance guarantee" },
-    ]}
-    image={heroImage}
-    imageAlt="Two installers in harnesses fixing a solar module to a red tiled roof, Hamburg brick houses behind them"
-  />
-
-  <FeatureGrid
-    id="services"
-    title="Solar, batteries and EV charging from one team"
-    lede="No call centres and no subcontractors. The people who plan your system are the people who install it."
-    items={[
-      {
-        icon: "solar-panel",
-        title: "Rooftop solar",
-        text: "Systems from 4 to 30 kWp for family homes, terraced houses and commercial roofs.",
-        price: "From €9,900 including installation",
-        href: "/solutions/#solar",
-      },
-      {
-        icon: "battery-charging",
-        title: "Home batteries",
-        text: "Store your daytime power for the evening and use up to 80% of the electricity you produce yourself.",
-        price: "With solar from €16,900",
-        href: "/solutions/#battery",
-      },
-      {
-        icon: "charging-station",
-        title: "EV charging",
-        text: "Wallboxes that charge your car with your own solar power first, and with grid power only when needed.",
-        price: "With solar and battery from €21,900",
-        href: "/solutions/#charging",
-      },
+<BaseLayout path="/">
+  <StartHero
+    title="Trockenbau und Altbausanierung in Ludwigshafen am Rhein"
+    lede="Wir bauen Altbauten um und sanieren sie bis auf den Rohbau zurück. Im Neubau übernehmen wir den Innenausbau: Decken, Wände, Fliesen und Spachteltechnik."
+    primary={site.primaryCta}
+    facts={[
+      { term: "Am Bau seit", detail: "2003" },
+      { term: "Schwerpunkt", detail: "Kernsanierung und Umbau von Altbauten" },
+      { term: "Ihr Ansprechpartner", detail: "Ivo Harambasic", phone: true },
     ]}
   />
 
-  <Split
-    id="why"
-    title="Fixed prices and electricians you can call by name"
-    text={[
-      "Every quote is itemised and fixed: modules, inverter, scaffolding, permits and grid registration are all included. If we find a surprise on your roof, that's our cost, not yours.",
-      "After installation, your system is monitored around the clock. If output drops, we usually know before you do.",
-    ]}
-    bullets={[
-      "Certified electricians employed by us, not subcontracted",
-      "All paperwork with Stromnetz Hamburg and the Marktstammdatenregister done for you",
-      "Free remote monitoring for the life of the system",
-    ]}
-    image={installersImage}
-    imageAlt="A Brightfield electrician going through a plan with a couple at their kitchen table"
-    cta={{ label: "Meet the team", href: "/about/" }}
-    tone="muted"
+  <TradeOverview
+    title="Was wir für Sie bauen"
+    lede="Vier Gewerke, die bei einer Sanierung oft zusammenkommen. Sie haben einen Ansprechpartner für alle."
+    trades={trades}
   />
 
-  <Steps
-    id="process"
-    title="From first call to your own power in four steps"
-    lede="For a family home this usually takes six to ten weeks, most of it waiting for the grid operator."
-    steps={[
-      {
-        title: "Free consultation",
-        text: "Tell us about your home and your energy use. We answer your questions by phone or video call.",
-      },
-      {
-        title: "On-site visit and quote",
-        text: "We check your roof and fuse box and send a fixed, itemised quote within five working days.",
-      },
-      {
-        title: "Installation",
-        text: "Our team installs your system in one to two days and handles every form with the grid operator.",
-      },
-      { title: "Your own power", text: "Your system goes live, and we monitor it for as long as it runs." },
+  <AltbauFocus
+    title="Altbau ist unser Schwerpunkt"
+    paragraphs={[
+      "Unser Schwerpunkt seit 2003 sind alte Häuser und Wohnungen. Wir sanieren sie bis auf den Rohbau zurück, teilen Räume neu auf, ziehen Decken ein und fliesen Bäder neu.",
+      "Bevor wir anfangen, legen wir mit Ihnen fest, was gemacht wird und bis wann. Auch im Neubau übernehmen wir alle Arbeiten im Innenausbau.",
     ]}
+    image={altbauImage}
+    imageAlt="Platzhalter: Hier kommt ein Foto von Ivo Harambasic auf einer Altbau-Baustelle hin."
   />
 
-  <Testimonials
-    id="reviews"
-    title="Reviews from homes and businesses around Hamburg"
-    lede="4.9 out of 5 from 310 reviews on Google and ProvenExpert (as of November 2026)."
-    reviewsUrl={site.maps.url}
-    tone="muted"
-    items={[
-      {
-        quote:
-          "The quote was clear, the price stayed the same, and the team cleaned up better than we would have. Our bill dropped by two thirds.",
-        name: "Miriam K.",
-        detail: "Family home, Hamburg-Volksdorf",
-        source: "Google review, October 2026",
-      },
-      {
-        quote:
-          "We run our bakery ovens on our own power now. Brightfield planned the system around our early-morning load.",
-        name: "Ole B.",
-        detail: "Bakery, Hamburg-Altona",
-        source: "ProvenExpert, September 2026",
-      },
-      {
-        quote:
-          "When an inverter failed after a storm, they called us before we had even noticed. Fixed the next morning.",
-        name: "Daniel and Sophie R.",
-        detail: "Terraced house, Norderstedt",
-        source: "Google review, August 2026",
-      },
-    ]}
+  <ReferenceBoard
+    id="schulen"
+    title="Vier Schulen der Stadt Ludwigshafen"
+    lede="Im Auftrag der Stadt haben wir an diesen Schulen Decken ausgebaut und Trockenbauarbeiten ausgeführt."
+    groups={[{ title: "Schulen", items: cityReferences }]}
+    labels={{ client: "Schule", work: "Arbeiten", place: "Ort" }}
+    link={{ label: "Alle Referenzen ansehen", href: "/referenzen/" }}
   />
 
-  <Faq items={faq} />
-
-  <CtaBand
-    title="Find out if solar pays off on your roof"
-    text="Book a free consultation. You get an honest assessment and a fixed quote, with no obligation."
-    primary={{ label: "Get a free quote", href: "/contact/" }}
-    secondary={{ label: `Call ${phoneLabel}`, href: phoneHref }}
+  <CallBand
+    title="Erzählen Sie uns von Ihrem Bauvorhaben"
+    text="Ivo Harambasic sieht sich Ihr Vorhaben an und bespricht mit Ihnen, was zu tun ist."
+    phoneLabelText="Direkt anrufen"
   />
 </BaseLayout>

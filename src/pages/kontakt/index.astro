@@ -1,0 +1,66 @@
+---
+import PageIntro from "../../components/sections/PageIntro.astro";
+import CommonQuestions from "../../components/sections/CommonQuestions.astro";
+import ProjectRequest from "../../components/sections/ProjectRequest.astro";
+import { trades } from "../../data/work.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { faqPage } from "../../lib/schema.ts";
+
+// Answers only from facts on ivo-bau.de. TODO: mit Ivo Harambasic durchgehen und ergänzen.
+const questions = [
+  {
+    value: "neubau",
+    title: "Arbeiten Sie nur im Altbau?",
+    content: [
+      "Nein. Altbauten sind unser Schwerpunkt, aber im Neubau übernehmen wir ebenfalls alle Arbeiten im Innenausbau: Decken, Wände, Fliesen und Spachteltechnik.",
+    ],
+  },
+  {
+    value: "ansprechpartner",
+    title: "Wer ist mein Ansprechpartner?",
+    content: ["Ivo Harambasic. Sie erreichen ihn unter 0621 657 90 90 oder per E-Mail an info@ivo-bau.de."],
+  },
+  {
+    value: "planung",
+    title: "Helfen Sie auch bei der Planung?",
+    content: [
+      "Ja. Bei einer Altbausanierung planen und beraten wir mit Ihnen, bevor gebaut wird: was nötig ist und in welcher Reihenfolge.",
+    ],
+  },
+  {
+    value: "wo",
+    title: "Wo arbeiten Sie?",
+    content: [
+      "Wir sitzen in Ludwigshafen am Rhein. Gearbeitet haben wir unter anderem in Ludwigshafen, Mannheim, Frankenthal und Lampertheim.",
+    ],
+  },
+  {
+    value: "fotos",
+    title: "Kann ich Fotos mitschicken?",
+    content: [
+      "Gern. Im Formular oben können Sie zwei Fotos anhängen. Mehr Fotos schicken Sie am besten per E-Mail an info@ivo-bau.de.",
+    ],
+  },
+] as const;
+---
+
+<BaseLayout path="/kontakt/" pageType="ContactPage" schema={[faqPage(questions)]}>
+  <PageIntro
+    title="Ihr Bauvorhaben anfragen"
+    lede="Schreiben Sie uns, worum es geht, oder rufen Sie an. Ivo Harambasic meldet sich bei Ihnen, um Fragen zu klären oder einen Termin zu vereinbaren."
+  />
+  <ProjectRequest
+    formTitle="Ihre Anfrage"
+    topics={[
+      ...trades.map((trade) => ({ value: trade.id, label: trade.title })),
+      { value: "anderes", label: "Etwas anderes" },
+    ]}
+    messageHelp="Zum Beispiel: Altbauwohnung, 80 m², Bad und Decken sollen neu. Ort und gewünschter Zeitraum helfen uns."
+    submitLabel="Anfrage senden"
+    photos={["Foto 1", "Foto 2"]}
+    personLabel="Ihr Ansprechpartner"
+    person="Ivo Harambasic"
+    addressLabel="Anschrift"
+  />
+  <CommonQuestions title="Häufige Fragen" items={questions} />
+</BaseLayout>

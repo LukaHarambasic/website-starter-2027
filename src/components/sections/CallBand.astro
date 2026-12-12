@@ -1,0 +1,101 @@
+---
+/**
+ * The close of a page: who answers, the phone number set large (the site's
+ * one type moment), email and the request button. Graphite band.
+ */
+import { site } from "../../config/site.ts";
+import { phoneHref, phoneLabel } from "../../lib/phone.ts";
+import { tidy } from "../../lib/typography.ts";
+import Button from "../ui/Button.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  /** Label above the phone number. */
+  phoneLabelText: string;
+}
+
+const { title, text, phoneLabelText } = Astro.props;
+const { contact, primaryCta } = site;
+---
+
+<Section tone="inverse" labelledby="call-title">
+  <div class="band">
+    <div class="copy">
+      <h2 id="call-title">{tidy(title)}</h2>
+      <p>{tidy(text)}</p>
+      <Button href={primaryCta.href} variant="inverse" size="lg">
+        {primaryCta.label}
+      </Button>
+    </div>
+    <div class="reach">
+      <p class="label">{phoneLabelText}</p>
+      <a class="phone" href={phoneHref}>
+        {phoneLabel}
+      </a>
+      <a class="mail" href={`mailto:${contact.email}`}>
+        {contact.email}
+      </a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .band {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    max-width: var(--measure-lede);
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  p {
+    font-size: var(--text-lg);
+  }
+
+  .reach {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .phone {
+    color: inherit;
+    font-family: var(--font-family-heading);
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .phone:hover,
+  .phone:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+
+  .mail {
+    color: inherit;
+    font-size: var(--text-lg);
+  }
+
+  @container (min-width: 56rem) {
+    .band {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-9);
+      align-items: end;
+    }
+  }
+</style>

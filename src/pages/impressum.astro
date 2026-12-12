@@ -1,0 +1,54 @@
+---
+/**
+ * Impressum (§ 5 DDG, § 18 MStV). Filled from src/config/site.ts.
+ * TODO: Rechtsform, ggf. Handelsregister und Handwerksrolle mit dem Inhaber klären.
+ */
+import LegalPage from "../components/legal/LegalPage.astro";
+import { site } from "../config/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { phoneHref, phoneLabel } from "../lib/phone.ts";
+
+const { legal, contact } = site;
+---
+
+<BaseLayout path="/impressum/">
+  <LegalPage title="Impressum">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <address>
+      {legal.companyName}
+      <br />
+      {contact.address.street}
+      <br />
+      {`${contact.address.postalCode} ${contact.address.city}`}
+      <br />
+      Deutschland
+    </address>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <a href={phoneHref}>{phoneLabel}</a>
+      <br />
+      E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+
+    {legal.registerCourt && legal.registerNumber && (
+      <>
+        <h2>Handelsregister</h2>
+        <p>
+          Registergericht: {legal.registerCourt}
+          <br />
+          Registernummer: {legal.registerNumber}
+        </p>
+      </>
+    )}
+
+    <h2>Umsatzsteuer-Identifikationsnummer</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {legal.vatId}</p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>{legal.contentResponsible}</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>{legal.consumerDisputeResolution}</p>
+  </LegalPage>
+</BaseLayout>

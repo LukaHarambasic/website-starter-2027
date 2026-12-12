@@ -1,0 +1,126 @@
+---
+/**
+ * The services page body: one chapter per trade, parted by hairlines. Name
+ * on the left, what it means on the right, the items as rows. A trade with
+ * a photo shows it under its text.
+ */
+import type { ImageMetadata } from "astro";
+
+import type { Trade } from "../../data/work.ts";
+import { tidy } from "../../lib/typography.ts";
+import Columns from "../ui/Columns.astro";
+import Icon from "../ui/Icon.astro";
+import Media from "../ui/Media.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  trades: readonly Trade[];
+  /** Photos per trade id. */
+  images?: Record<string, { src: ImageMetadata; alt: string }>;
+}
+
+const { trades, images = {} } = Astro.props;
+---
+
+<Section>
+  <div class="chapters">
+    {trades.map((trade) => {
+      const image = images[trade.id];
+      return (
+        <article id={trade.id} aria-labelledby={`${trade.id}-title`}>
+          <Columns ratio="4/8">
+            <div slot="start" class="name">
+              <Icon name={trade.icon} weight="duotone" size="2.5rem" />
+              <h2 id={`${trade.id}-title`}>{trade.title}</h2>
+            </div>
+            <div slot="end" class="body">
+              <p class="text">{tidy(trade.text)}</p>
+              {trade.items.length > 0 && (
+                <dl>
+                  {trade.items.map((item) => (
+                    <div>
+                      <dt>{item.title}</dt>
+                      <dd>{tidy(item.text)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {image && <Media src={image.src} alt={image.alt} ratio="16/9" sizes="(min-width: 64rem) 48rem, 100vw" />}
+            </div>
+          </Columns>
+        </article>
+      );
+    })}
+  </div>
+</Section>
+
+<style>
+  .chapters {
+    display: grid;
+  }
+
+  article {
+    padding-block: var(--space-8);
+    border-block-start: 1px solid var(--color-border-strong);
+    scroll-margin-block-start: var(--space-8);
+  }
+
+  article:first-child {
+    padding-block-start: var(--space-7);
+  }
+
+  .name {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .name :global(.icon) {
+    color: var(--color-primary);
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .text {
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+  }
+
+  dl {
+    margin: 0;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dl div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  dt {
+    font-family: var(--font-family-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  @container (min-width: 48rem) {
+    dl div {
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+      align-items: baseline;
+    }
+  }
+</style>

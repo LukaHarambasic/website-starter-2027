@@ -1,0 +1,179 @@
+---
+/**
+ * The signature section: the reference list set like a site board, big type
+ * under one red chalk line. Who, what, where, nothing invented.
+ */
+import type { Reference } from "../../data/work.ts";
+import { tidy } from "../../lib/typography.ts";
+import Button from "../ui/Button.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  lede?: string;
+  groups: readonly { title: string; items: readonly Reference[] }[];
+  /** Column headings, in the site's language. */
+  labels: { client: string; work: string; place: string };
+  link?: { label: string; href: string };
+}
+
+const { id, title, lede, groups, labels, link } = Astro.props;
+---
+
+<Section id={id} labelledby={`${id}-title`}>
+  <div class="board">
+    <div class="chalk-line" aria-hidden="true"></div>
+    <h2 id={`${id}-title`} class="title">
+      {tidy(title)}
+    </h2>
+    {lede && <p class="lede">{tidy(lede)}</p>}
+    {groups.map((group, index) => (
+      <div class="group">
+        <h3 class="group-title" id={`${id}-group-${String(index)}`}>
+          {group.title}
+        </h3>
+        <table aria-labelledby={`${id}-group-${String(index)}`}>
+          <thead>
+            <tr>
+              <th scope="col">{labels.client}</th>
+              <th scope="col">{labels.work}</th>
+              <th scope="col">{labels.place}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {group.items.map((item) => (
+              <tr>
+                <th scope="row">{tidy(item.client)}</th>
+                <td>{tidy(item.work)}</td>
+                <td>{tidy(item.place)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    {link && (
+      <div class="more">
+        <Button href={link.href} variant="secondary">
+          {link.label}
+        </Button>
+      </div>
+    )}
+  </div>
+</Section>
+
+<style>
+  .board {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .chalk-line {
+    width: 100%;
+    height: 3px;
+    background: var(--color-accent);
+  }
+
+  .title {
+    max-width: 20ch;
+    font-size: var(--text-4xl);
+  }
+
+  .lede {
+    max-width: var(--measure-lede);
+    font-size: var(--text-xl);
+  }
+
+  .group {
+    margin-block-start: var(--space-6);
+  }
+
+  .group-title {
+    margin-block-end: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-family-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  tr {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  th,
+  td {
+    padding: 0;
+    text-align: start;
+  }
+
+  tbody th {
+    font-family: var(--font-family-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  td:last-child {
+    color: var(--color-text-muted);
+  }
+
+  .more {
+    margin-block-start: var(--space-4);
+  }
+
+  @container (min-width: 56rem) {
+    thead {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+
+    thead tr {
+      padding-block: var(--space-2);
+      border: 0;
+    }
+
+    thead th {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 400;
+    }
+
+    tr {
+      grid-template-columns: 6fr 4fr 3fr;
+      gap: var(--space-6);
+      align-items: baseline;
+    }
+
+    table {
+      border-block-start: 0;
+    }
+
+    tbody tr:first-child {
+      border-block-start: 1px solid var(--color-border-strong);
+    }
+  }
+</style>

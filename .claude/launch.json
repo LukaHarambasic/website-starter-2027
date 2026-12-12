@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "../website-demo-construction", "run", "dev", "--", "--port", "4402"],
       "port": 4402
+    },
+    {
+      "name": "ivo-bau",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4410"],
+      "port": 4410
     }
   ]
 }

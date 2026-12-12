@@ -1,0 +1,74 @@
+---
+/**
+ * Short opening of an inner page (Banner posture): the h1, one or two
+ * sentences, and optional jump links to the parts of the page.
+ */
+import { tidy } from "../../lib/typography.ts";
+import Container from "../ui/Container.astro";
+
+interface Props {
+  title: string;
+  lede: string;
+  /** Jump links to sections of this page, e.g. the trades. */
+  jumps?: readonly { label: string; href: `#${string}` }[];
+  /** Accessible name of the jump links, in the site's language. */
+  jumpsLabel?: string;
+}
+
+const { title, lede, jumps = [], jumpsLabel } = Astro.props;
+---
+
+<section class="hero page-intro" aria-labelledby="intro-title">
+  <Container>
+    <h1 id="intro-title">{tidy(title)}</h1>
+    <p class="lede">{tidy(lede)}</p>
+    {jumps.length > 0 && (
+      <nav aria-label={jumpsLabel}>
+        <ul>
+          {jumps.map((jump) => (
+            <li>
+              <a href={jump.href}>{jump.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </Container>
+</section>
+
+<style>
+  .page-intro {
+    padding-block: var(--space-8) var(--space-8);
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: var(--text-4xl);
+  }
+
+  .lede {
+    max-width: var(--measure-lede);
+    margin-block-start: var(--space-5);
+    font-size: var(--text-xl);
+    hyphens: manual;
+  }
+
+  nav {
+    margin-block-start: var(--space-6);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+</style>
