@@ -41,6 +41,15 @@ advertisement. **Authenticity and personal connection come before selling.**
   weaker eyesight can read them." One sentence, not a lecture.
 - **Show, don't tell.** After visible changes, start the preview (`npm run dev`)
   and point them to it, or send a screenshot if your tools allow.
+- **Let them point instead of describe.** The preview has a **Pick** button
+  at the bottom (shortcut Alt+P). The owner clicks any element and it copies
+  a note with the exact source file and line, the file where the text is
+  written, the CSS rules and the image file; they paste it into the chat with
+  what should change. Every pick is also saved to `.dev-picker/picks.md`.
+  When they paste a pick, say "this" or "look at my picks", use the pick (or
+  read that file), do every pick, then delete the file. Introduce the button
+  with an example the first time you show the preview (brand-onboarding,
+  "Show and iterate").
 - **Short messages.** Lead with what changed or what you need from them. No
   walls of text, no code blocks unless they asked.
 
@@ -141,6 +150,7 @@ src/layouts/BaseLayout.astro  The one layout: SEO tags, fonts, theme, header, fo
 src/pages/                  One file per page; pages only arrange sections
 src/pages/og/[slug].png.ts  Social share images, generated per page
 src/lib/                    Helpers: schema.org data, theme CSS, icons, OG rendering
+src/lib/dev-picker/         The Pick button in the local preview (dev only, never in the built site)
 src/assets/brand/           Logo mark (SVG). Favicons and app icons are generated from it.
 src/assets/images/          Photos (optimized to AVIF/WebP automatically)
 scripts/                    Project checks (contrast, pages, built output, slop, launch) and helpers

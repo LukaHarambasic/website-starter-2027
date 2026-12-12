@@ -173,5 +173,26 @@ vague feedback into concrete changes ("more modern" → ask: "less rounded,
 more contrast, bigger headings: which of these?"). Keep BRAND.md updated with
 every decision.
 
+**The first time you show the preview, introduce the Pick button** (in their
+language, short, with one example). It is the easiest way for them to give
+precise feedback for the rest of the project. Say something like:
+
+> At the bottom of the preview there's a **Pick** button. When you want to
+> change something: click Pick, then click the thing you mean (a heading, a
+> photo, a button). That copies its exact place in the website. Paste it here
+> and write what should change, for example: _[paste] "Make this headline
+> shorter"_ or _[paste] "Use the photo of the workshop here instead."_
+>
+> It's usually better than a screenshot: a screenshot shows me how it looks,
+> but I still have to guess which of the website's files it comes from. A
+> pick tells me exactly where it is written, so I change the right thing on
+> the first try, even when the same text appears in several places. For "the
+> overall look feels off" a screenshot is still fine.
+
+Mention the shortcuts only if they ask (Alt+P starts picking, the arrow keys
+↑ ↓ pick the bigger or smaller part around it, Esc stops). If copying doesn't
+work in their browser, the pick is still saved: they can just say "look at my
+picks".
+
 When they're happy: run `npm run verify`, then offer to put the site online
 (deploy-netlify skill).

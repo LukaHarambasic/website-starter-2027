@@ -48,6 +48,9 @@ for (const file of htmlFiles) {
   if (!html.includes('rel="canonical"')) errors.push(`${page}: missing canonical link.`);
   if (!html.includes('property="og:image"')) errors.push(`${page}: missing og:image.`);
   if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) errors.push(`${page}: an <img> has no alt attribute.`);
+  if (html.includes("dev-picker") || html.includes("data-astro-source-file")) {
+    errors.push(`${page}: contains the dev-only element picker. It must only run in \`npm run dev\`.`);
+  }
   if (/fonts\.(googleapis|gstatic)\.com|use\.typekit|cdn\.jsdelivr|unpkg\.com|ui-sdk\.dev\/web/.test(html)) {
     errors.push(`${page}: loads something from a third-party CDN. Bundle it instead.`);
   }
