@@ -1,7 +1,8 @@
 ---
 /**
- * Home page opening, Statement posture: there is no photo yet, so the h1,
- * the lede and three plain facts carry the first screen (BRAND.md, Layout).
+ * Home page opening, Split posture: the h1, a short lede and the two
+ * actions beside the team photo (the strongest real thing the firm has),
+ * then three plain facts in one row underneath.
  */
 import type { ImageMetadata } from "astro";
 
@@ -16,9 +17,8 @@ interface Props {
   title: string;
   lede: string;
   primary: { label: string; href: PagePath };
-  facts: readonly { term: string; detail: string; phone?: boolean }[];
-  /** The strongest photo, shown across the width under the text. */
-  image?: { src: ImageMetadata; alt: string };
+  facts: readonly { term: string; detail: string }[];
+  image: { src: ImageMetadata; alt: string };
 }
 
 const { title, lede, primary, facts, image } = Astro.props;
@@ -26,9 +26,9 @@ const { title, lede, primary, facts, image } = Astro.props;
 
 <section class="hero start-hero" aria-labelledby="hero-title">
   <Container>
-    <h1 id="hero-title">{tidy(title)}</h1>
-    <div class="body">
+    <div class="top">
       <div class="copy">
+        <h1 id="hero-title">{tidy(title)}</h1>
         <p class="lede">{tidy(lede)}</p>
         <div class="actions">
           <Button href={primary.href} size="lg">
@@ -39,67 +39,53 @@ const { title, lede, primary, facts, image } = Astro.props;
           </Button>
         </div>
       </div>
-      <dl class="facts">
-        {facts.map((fact) => (
-          <div>
-            <dt>{fact.term}</dt>
-            <dd>
-              {tidy(fact.detail)}
-              {fact.phone && (
-                <>
-                  <br />
-                  <a href={phoneHref}>{phoneLabel}</a>
-                </>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-    {image && (
       <Media
         class="photo"
         src={image.src}
         alt={image.alt}
         priority
-        ratio="16/9"
-        sizes="(min-width: 76rem) 76rem, 100vw"
+        ratio="4/3"
+        sizes="(min-width: 76rem) 42rem, (min-width: 60rem) 55vw, 100vw"
       />
-    )}
+    </div>
+    <dl class="facts">
+      {facts.map((fact) => (
+        <div>
+          <dt>{fact.term}</dt>
+          <dd>{tidy(fact.detail)}</dd>
+        </div>
+      ))}
+    </dl>
   </Container>
 </section>
 
 <style>
   .start-hero {
-    padding-block: var(--space-8) var(--section-space);
+    padding-block: var(--space-7) var(--section-space);
   }
 
-  h1 {
-    max-width: 16ch;
-    font-size: var(--text-display-sm);
-    letter-spacing: var(--tracking-display);
-  }
-
-  .start-hero :global(.photo) {
-    margin-block-start: var(--space-8);
-    border-radius: var(--radius);
-  }
-
-  .body {
+  .top {
     display: grid;
     gap: var(--space-7);
-    margin-block-start: var(--space-7);
+    align-items: center;
   }
 
   .copy {
     display: grid;
-    gap: var(--space-6);
-    align-content: start;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--text-4xl);
+    font-weight: 900;
+    letter-spacing: var(--tracking-display);
   }
 
   .lede {
     max-width: var(--measure-lede);
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     hyphens: manual;
   }
 
@@ -107,11 +93,16 @@ const { title, lede, primary, facts, image } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .start-hero :global(.photo) {
+    border-radius: var(--radius);
   }
 
   .facts {
     display: grid;
-    margin: 0;
+    margin: var(--space-8) 0 0;
     border-block-start: 1px solid var(--color-border-strong);
   }
 
@@ -131,13 +122,18 @@ const { title, lede, primary, facts, image } = Astro.props;
     margin: 0;
     font-family: var(--font-family-heading);
     font-size: var(--text-lg);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   @container (min-width: 60rem) {
-    .body {
-      grid-template-columns: 7fr 5fr;
-      gap: var(--space-9);
+    .top {
+      grid-template-columns: 6fr 7fr;
+      gap: var(--space-8);
+    }
+
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
     }
   }
 </style>
