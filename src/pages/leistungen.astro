@@ -1,5 +1,6 @@
 ---
-import spachtelImage from "../assets/images/placeholder-spachteltechnik.jpg";
+// TODO: Klären, ob das Badfoto ein eigenes Projekt ist (wirkt wie ein Herstellerbild).
+import badImage from "../assets/images/ivo-bau_bad.jpg";
 import CallBand from "../components/sections/CallBand.astro";
 import PageIntro from "../components/sections/PageIntro.astro";
 import TradeChapters from "../components/sections/TradeChapters.astro";
@@ -19,9 +20,9 @@ import { service } from "../lib/schema.ts";
   <TradeChapters
     trades={trades}
     images={{
-      spachteltechnik: {
-        src: spachtelImage,
-        alt: "Platzhalter: Hier kommt ein Foto einer Wand in venezianischer Spachteltechnik hin.",
+      fliesen: {
+        src: badImage,
+        alt: "Bad mit hellen Wandfliesen und grauen Bodenfliesen, bodengleicher Dusche, Badewanne und Waschtisch",
       },
     }}
   />

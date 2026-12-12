@@ -1,5 +1,6 @@
 ---
-import altbauImage from "../assets/images/placeholder-altbau-baustelle.jpg";
+import altbauImage from "../assets/images/ivo-bau_galerie_treppe1.jpg";
+import teamImage from "../assets/images/ivo-bau_team.jpg";
 import AltbauFocus from "../components/sections/AltbauFocus.astro";
 import CallBand from "../components/sections/CallBand.astro";
 import ReferenceBoard from "../components/sections/ReferenceBoard.astro";
@@ -20,6 +21,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       { term: "Schwerpunkt", detail: "Kernsanierung und Umbau von Altbauten" },
       { term: "Ihr Ansprechpartner", detail: "Ivo Harambasic", phone: true },
     ]}
+    image={{
+      src: teamImage,
+      alt: "Das Team von IVO-BAU, fünf Männer in Arbeitskleidung, vor dem weißen Firmenwagen mit der roten Aufschrift IVO-BAU",
+    }}
   />
 
   <TradeOverview
@@ -31,11 +36,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <AltbauFocus
     title="Altbau ist unser Schwerpunkt"
     paragraphs={[
-      "Unser Schwerpunkt seit 2003 sind alte Häuser und Wohnungen. Wir sanieren sie bis auf den Rohbau zurück, teilen Räume neu auf, ziehen Decken ein und fliesen Bäder neu.",
+      "Seit 2003 arbeiten wir vor allem an alten Häusern und Wohnungen. Wir sanieren sie bis auf den Rohbau zurück, teilen Räume neu auf, ziehen Decken ein und fliesen Bäder neu.",
       "Bevor wir anfangen, legen wir mit Ihnen fest, was gemacht wird und bis wann. Auch im Neubau übernehmen wir alle Arbeiten im Innenausbau.",
     ]}
     image={altbauImage}
-    imageAlt="Platzhalter: Hier kommt ein Foto von Ivo Harambasic auf einer Altbau-Baustelle hin."
+    imageAlt="Treppenhaus in einem Altbau mit hellen Wänden, alten Sandsteinfenstern und Edelstahlgeländer"
   />
 
   <ReferenceBoard

@@ -3,20 +3,25 @@
  * Home page opening, Statement posture: there is no photo yet, so the h1,
  * the lede and three plain facts carry the first screen (BRAND.md, Layout).
  */
+import type { ImageMetadata } from "astro";
+
 import type { PagePath } from "../../config/pages.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import { tidy } from "../../lib/typography.ts";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
+import Media from "../ui/Media.astro";
 
 interface Props {
   title: string;
   lede: string;
   primary: { label: string; href: PagePath };
   facts: readonly { term: string; detail: string; phone?: boolean }[];
+  /** The strongest photo, shown across the width under the text. */
+  image?: { src: ImageMetadata; alt: string };
 }
 
-const { title, lede, primary, facts } = Astro.props;
+const { title, lede, primary, facts, image } = Astro.props;
 ---
 
 <section class="hero start-hero" aria-labelledby="hero-title">
@@ -51,6 +56,16 @@ const { title, lede, primary, facts } = Astro.props;
         ))}
       </dl>
     </div>
+    {image && (
+      <Media
+        class="photo"
+        src={image.src}
+        alt={image.alt}
+        priority
+        ratio="16/9"
+        sizes="(min-width: 76rem) 76rem, 100vw"
+      />
+    )}
   </Container>
 </section>
 
@@ -63,6 +78,11 @@ const { title, lede, primary, facts } = Astro.props;
     max-width: 16ch;
     font-size: var(--text-display-sm);
     letter-spacing: var(--tracking-display);
+  }
+
+  .start-hero :global(.photo) {
+    margin-block-start: var(--space-8);
+    border-radius: var(--radius);
   }
 
   .body {

@@ -62,8 +62,20 @@ const { title, lede, trades } = Astro.props;
     text-underline-offset: 0.15em;
   }
 
+  /* The red square from the lettering on the van and the office window. */
   h3 {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
     font-size: var(--text-2xl);
+  }
+
+  h3::before {
+    flex: none;
+    width: 0.55em;
+    height: 0.55em;
+    background: var(--color-primary);
+    content: "";
   }
 
   .summary {

@@ -1,5 +1,6 @@
 ---
 import PageIntro from "../../components/sections/PageIntro.astro";
+import officeImage from "../../assets/images/ivo-bau_buero.jpg";
 import CommonQuestions from "../../components/sections/CommonQuestions.astro";
 import ProjectRequest from "../../components/sections/ProjectRequest.astro";
 import { trades } from "../../data/work.ts";
@@ -61,6 +62,10 @@ const questions = [
     personLabel="Ihr Ansprechpartner"
     person="Ivo Harambasic"
     addressLabel="Anschrift"
+    office={{
+      src: officeImage,
+      alt: "Büro von IVO-BAU: Glastür und Schaufenster mit roter Aufschrift IVO-BAU, Renovierungen, Trockenbau, Fassaden, Fliesen",
+    }}
   />
   <CommonQuestions title="Häufige Fragen" items={questions} />
 </BaseLayout>

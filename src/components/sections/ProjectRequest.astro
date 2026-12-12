@@ -3,6 +3,8 @@
  * The contact page body: the request form beside who answers, how to reach
  * the office and the map that loads on click.
  */
+import type { ImageMetadata } from "astro";
+
 import { site } from "../../config/site.ts";
 import { ui } from "../../config/ui-text.ts";
 import { townLine } from "../../lib/address.ts";
@@ -12,6 +14,7 @@ import Columns from "../ui/Columns.astro";
 import ContactForm from "../ui/ContactForm.astro";
 import Icon from "../ui/Icon.astro";
 import MapEmbed from "../ui/MapEmbed.astro";
+import Media from "../ui/Media.astro";
 import Section from "../ui/Section.astro";
 
 interface Props {
@@ -25,9 +28,11 @@ interface Props {
   person: string;
   /** Label for the office address. */
   addressLabel: string;
+  /** A photo of the office, shown above the contact details. */
+  office?: { src: ImageMetadata; alt: string };
 }
 
-const { formTitle, topics, messageHelp, submitLabel, photos, personLabel, person, addressLabel } = Astro.props;
+const { formTitle, topics, messageHelp, submitLabel, photos, personLabel, person, addressLabel, office } = Astro.props;
 const { contact } = site;
 ---
 
@@ -39,6 +44,7 @@ const { contact } = site;
     </div>
     <aside slot="end" class="details" aria-labelledby="details-title">
       <h2 id="details-title">{ui.otherWays}</h2>
+      {office && <Media src={office.src} alt={office.alt} ratio="16/9" sizes="(min-width: 64rem) 28rem, 100vw" />}
       <dl>
         <div>
           <dt>{personLabel}</dt>

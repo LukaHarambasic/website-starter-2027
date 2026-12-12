@@ -41,7 +41,8 @@ story section until the owner tells it.
   Carl-Bosch-Gymnasium (Deckenausbau), Wilhelm-von-Humboldt-Gymnasium
   (Trockenbau), BBS W1 Wirtschaftsgymnasium (Deckenausbau),
   Goethe-Mozart-Grundschule (Deckenausbau).
-- **Absent:** photos of any kind, logo file, team, reviews, opening hours,
+- **Photos:** 7 from ivo-bau.de (see Visual direction).
+- **Absent:** logo file, team, reviews, opening hours,
   legal form, story, prices, service area statement.
 
 ## Audience
@@ -72,44 +73,44 @@ story section until the owner tells it.
 
 ## Vibe
 
-- **It is:** a site board at the entrance of a school renovation: the firm's
-  name, the job, the contact, readable from the street.
+- **It is:** the firm's own van and shop window: red "IVO-BAU" lettering on
+  white, the trades listed beside red squares, the team standing in front.
 - **It is not:** a glossy interior design studio, a construction franchise,
   a "Handwerker-Portal".
-- **References:** Bauschild lettering (take: big plain type, facts in a
-  grid; leave: the clutter of logos); a plasterboard sheet (take: off-white
-  surface, printed graphite type; leave: the grey dullness); the chalk line
-  (Schnurschlag) on a raw wall (take: one red line as the only accent).
-- **Principles:** facts in a grid; the reference list is the proof; the
-  page never raises its voice.
+- **Principles:** keep the existing brand (owner's request, 2026-12-12);
+  facts in a list; the team photo and the reference list are the proof.
 
-## Visual direction
+## Visual direction (kept from ivo-bau.de)
 
-- **Color strategy:** restrained. Plaster off-white, graphite text, the
-  green-teal of moisture-resistant plasterboard (Feuchtraumplatte) for
-  actions and links, chalk-line red as the one accent.
-- **Material sentence:** graphite print on plasterboard white, buttons in
-  the green of a GKBI board, one red chalk line. Not a builder's yellow and
-  black, not an architect's black and white.
-- **Type:** Overpass (headings): derived from the US highway sign lettering,
-  close to the DIN lettering on German site boards. Source Sans 3 (text):
-  open, readable, plain zero for numbers.
-- **Shapes:** small corners (0.25rem), no shadows, hairline rules.
-- **The one bold thing:** the reference list set like a site board, big type
-  with a red chalk line above it.
+- **Colors:** IVO-BAU red #ca111a (buttons, links, the closing band), black
+  text, white and light grey #eeeeee as on the current site. Dark mode: the
+  red lightened to #ff5a5a on near-black, the band a deeper red.
+- **Type:** Roboto, as on the current site; headings in weight 900 like the
+  "IVO-BAU" wordmark. Reflex font kept on purpose: it is the existing brand.
+- **Logo:** no logo file exists (the old favicon is blank). The name is set
+  in Roboto; the mark is a red square with "IB", taken from the red squares
+  on the van and window lettering. TODO: ask for the original van lettering
+  file.
+- **Shapes:** small corners (0.375rem), no shadows, hairline rules.
+- **The one bold thing:** the red band at the end of each page with the
+  phone number set large; red squares as list markers, as on the van.
+- **Photos:** from ivo-bau.de: team in front of the van, the office window,
+  four photos of one reference (upper floor, staircase), and a bathroom.
 
 ## Layout
 
-- **Hero posture:** Statement. There is no photo yet, and the difference is
-  a fact (old buildings since 2003, city schools as clients).
-- **Separator language:** thin rules; one graphite band for the close.
-- **Signature section:** the reference index (who, what, where).
-- **Avoided:** text-and-photo hero, three icon cards, a fake stat row,
-  boxed testimonials (there are none).
+- **Hero posture:** Poster: the h1 and facts, then the team photo across the
+  width (the strongest real thing the firm has).
+- **Separator language:** thin rules, one muted section per page, the red
+  band to close.
+- **Signature section:** the reference list (who, what, where).
+- **Avoided:** text-and-photo split hero, three icon cards, a fake stat row.
 
 ## Open questions for the owner
 
-- Photos: the team on site, finished rooms, before and after of an Altbau.
+- The bathroom photo looks like a manufacturer's render: is it their job?
+- The office window also lists "Fassaden", which the website does not.
+- Name, place and year of the project in the four gallery photos.
 - Logo file, if one exists.
 - Legal form, register entry, Meisterbrief/Handwerksrolle (Fliesenleger is
   zulassungspflichtig again since 2020).

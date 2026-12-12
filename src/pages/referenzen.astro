@@ -1,6 +1,11 @@
 ---
+import obenOne from "../assets/images/ivo-bau_galerie_oben1.jpg";
+import obenTwo from "../assets/images/ivo-bau_galerie_oben2.jpg";
+import treppeOne from "../assets/images/ivo-bau_galerie_treppe1.jpg";
+import treppeTwo from "../assets/images/ivo-bau_galerie_treppe2.jpg";
 import CallBand from "../components/sections/CallBand.astro";
 import PageIntro from "../components/sections/PageIntro.astro";
+import ProjectPhotos from "../components/sections/ProjectPhotos.astro";
 import ReferenceBoard from "../components/sections/ReferenceBoard.astro";
 import { cityReferences, otherReferences } from "../data/work.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -20,6 +25,33 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       { title: "Unternehmen und Einrichtungen", items: otherReferences },
     ]}
     labels={{ client: "Auftraggeber", work: "Arbeiten", place: "Ort" }}
+  />
+
+  {/* TODO: Name, Ort und Jahr dieses Projekts beim Inhaber erfragen. */}
+  <ProjectPhotos
+    title="Fotos aus unseren Arbeiten"
+    lede="Obergeschoss und Treppenhaus aus einer unserer Referenzen, jeweils aus zwei Blickwinkeln."
+    pairs={[
+      {
+        caption: "Obergeschoss",
+        ratio: "4/3",
+        photos: [
+          {
+            src: obenOne,
+            alt: "Offenes Obergeschoss mit Holzbalkendecke, Dachfenstern und einer freigelegten Sandsteinwand",
+          },
+          { src: obenTwo, alt: "Das Obergeschoss aus einem zweiten Blickwinkel" },
+        ],
+      },
+      {
+        caption: "Treppenhaus",
+        ratio: "3/4",
+        photos: [
+          { src: treppeOne, alt: "Treppenhaus mit hellen Wänden, alten Sandsteinfenstern und Edelstahlgeländer" },
+          { src: treppeTwo, alt: "Das Treppenhaus aus einem zweiten Blickwinkel" },
+        ],
+      },
+    ]}
   />
 
   <CallBand

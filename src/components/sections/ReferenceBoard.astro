@@ -1,7 +1,7 @@
 ---
 /**
- * The signature section: the reference list set like a site board, big type
- * under one red chalk line. Who, what, where, nothing invented.
+ * The signature section: the reference list set like the lettering on
+ * the firm's van: big type under one red line. Who, what, where, nothing invented.
  */
 import type { Reference } from "../../data/work.ts";
 import { tidy } from "../../lib/typography.ts";
@@ -23,7 +23,7 @@ const { id, title, lede, groups, labels, link } = Astro.props;
 
 <Section id={id} labelledby={`${id}-title`}>
   <div class="board">
-    <div class="chalk-line" aria-hidden="true"></div>
+    <div class="brand-line" aria-hidden="true"></div>
     <h2 id={`${id}-title`} class="title">
       {tidy(title)}
     </h2>
@@ -69,10 +69,10 @@ const { id, title, lede, groups, labels, link } = Astro.props;
     gap: var(--space-5);
   }
 
-  .chalk-line {
+  .brand-line {
     width: 100%;
     height: 3px;
-    background: var(--color-accent);
+    background: var(--color-primary);
   }
 
   .title {
