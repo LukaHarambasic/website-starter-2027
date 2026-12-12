@@ -2,13 +2,11 @@
 /** Site footer: contact details, all pages, legal links and social profiles. */
 import { footerPages } from "../../config/pages.ts";
 import { site } from "../../config/site.ts";
-import { theme } from "../../config/theme.ts";
 import { ui } from "../../config/ui-text.ts";
 import { townLine } from "../../lib/address.ts";
 import { phoneHref, phoneLabel } from "../../lib/phone.ts";
 import Icon, { type IconName } from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
-import ThemeSwitch from "../ui/ThemeSwitch.astro";
 
 const socialIcons: Record<string, IconName> = {
   linkedin: "linkedin-logo",
@@ -90,7 +88,6 @@ const legalPages = footerPages.filter((page) => page.kind === "legal");
     <p>
       © {year} {site.legal.companyName}
     </p>
-    {theme.darkMode && <ThemeSwitch />}
     <ul>
       {legalPages.map((page) => (
         <li>

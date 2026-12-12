@@ -18,7 +18,7 @@ Always also apply the **no-ai-slop** skill.
 
 **Blocks** (`src/components/ui/`, shared): `Button`, `Icon`, `Container`,
 `Section`, `SectionHeading`, `Grid`, `Card`, `Badge`, `Media`, `Prose`,
-`Logo`, `FormField`, `ContactForm`, `Accordion`, `Tabs`, `ThemeSwitch`,
+`Logo`, `FormField`, `ContactForm`, `Accordion`, `Tabs`,
 `MapEmbed`.
 
 **Sections** (`src/components/sections/`, this site's own): designed per
@@ -63,7 +63,7 @@ how this site works. Use the patterns they know from every good website:
   No hamburger-only icon, no mega menus, no hidden navigation on desktop, no
   experimental navigation.
 - Footer: contact details, opening hours, address, page links, legal links,
-  social links, the theme switch.
+  social links. No light/dark switch: the site follows the system setting.
 - Sections stack vertically in a clear order (which sections, in which
   order: design-pages skill); content in normal reading order; normal
   scrolling and a normal cursor: no horizontal scrolling sections, no

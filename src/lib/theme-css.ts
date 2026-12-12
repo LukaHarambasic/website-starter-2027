@@ -48,7 +48,6 @@ export function themeToCss(): string {
   const darkBlock = `color-scheme:dark;--leading-normal:1.65;${declarations(dark)}`;
   return [
     `:root{color-scheme:light;${base}${declarations(light)}}`,
-    `@media (prefers-color-scheme:dark){:root:not([data-color-scheme=light]){${darkBlock}}}`,
-    `:root[data-color-scheme=dark]{${darkBlock}}`,
+    `@media (prefers-color-scheme:dark){:root{${darkBlock}}}`,
   ].join("");
 }
