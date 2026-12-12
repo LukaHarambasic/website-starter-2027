@@ -2,7 +2,6 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { getPage, navPages, pages } from "../src/config/pages.ts";
-import { theme } from "../src/config/theme.ts";
 import { ui } from "../src/config/ui-text.ts";
 
 const paths = pages.filter((page) => page.path !== "/404/").map((page) => page.path);
@@ -113,17 +112,6 @@ test("contact form explains what is missing", async ({ page }) => {
   await expect(page.getByText(ui.fieldMissing(ui.formName))).toBeVisible();
   await expect(page.getByRole("textbox", { name: ui.formName })).toBeFocused();
   expect(page.url()).toBe(url);
-});
-
-test("theme switch changes and remembers the color scheme", async ({ page }) => {
-  test.skip(!theme.darkMode, "Dark mode is off.");
-  await page.goto("/");
-  await page.locator("footer").scrollIntoViewIfNeeded();
-  const dark = page.getByRole("radio", { name: ui.themeDark });
-  await dark.click();
-  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
 });
 
 test.describe("mobile navigation", () => {

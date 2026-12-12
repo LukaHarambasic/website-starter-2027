@@ -76,7 +76,7 @@ export const theme = {
 
   /**
    * true: dark mode follows the visitor's system setting and the footer shows
-   * a System / Light / Dark switch. false: the site is always light.
+   * false: the site is always light.
    */
   darkMode: true as boolean,
 

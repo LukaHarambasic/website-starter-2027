@@ -96,7 +96,8 @@ Add two lines to the plan:
   is no longer recognisable (design standard C11).
 - The inverse band stays a deep brand color in both modes.
 - `theme.darkMode = false` only if the brand really must be light-only.
-  Visitors get System / Light / Dark via the footer switch.
+- The site always follows the visitor's system setting (light or dark).
+  There is no switch for visitors: never add one.
 
 ### 4. Contrast (mandatory)
 

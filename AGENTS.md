@@ -186,8 +186,8 @@ legal texts.
    (like the demo's `InstagramGallery`), no embed widgets.
 5. **Icons:** only Phosphor via `<Icon name="..." />` (names at
    phosphoricons.com, type-checked). Never emoji as icons.
-6. **Interactive components** (accordion, tabs, menu drawer, form fields,
-   theme switch) come from **ui-sdk** web components (`@ui-sdk/web`, beta,
+6. **Interactive components** (accordion, tabs, menu drawer, form fields)
+   come from **ui-sdk** web components (`@ui-sdk/web`, beta,
    version pinned). Read `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`
    before adding one. Load their JavaScript lazily with
    `loadWhenNear()` from `src/lib/load-when-near.ts`, as the existing
@@ -195,6 +195,7 @@ legal texts.
 7. **Accessibility is not optional:** WCAG 2.2 AA. Real labels on every form
    field, alt text on every meaningful image, visible focus, 44px touch
    targets, contrast checked by `npm run check:contrast`, light and dark mode.
+   Light or dark always follows the visitor's system setting: no switch.
 8. **Layouts use container queries** (`@container (min-width: …)`): `Container`
    is a size container. The stacked mobile layout is the default and must work
    on its own.
