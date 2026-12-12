@@ -24,6 +24,11 @@ interface Rule {
    * (github.com/Leonxlnx/taste-skill, MIT, references/copy-voice.md).
    */
   max?: number;
+  /**
+   * Match letter case exactly (the default ignores case). For rules that
+   * need to tell a capital letter from a small one, e.g. a sentence start.
+   */
+  caseSensitive?: boolean;
   /** Where the rule's idea comes from (credit only, not used by the check). */
   source?: string;
 }
@@ -63,7 +68,7 @@ const scan = (text: string, where: string, list: Rule[] | undefined) => {
   for (const rule of list ?? []) {
     if (!rule.pattern) continue;
     // No "u" flag: the emoji rules use surrogate-pair ranges.
-    const regex = new RegExp(rule.pattern, "gi");
+    const regex = new RegExp(rule.pattern, rule.caseSensitive ? "g" : "gi");
     const matches = [...text.matchAll(regex)];
     if (rule.max !== undefined && matches.length <= rule.max) continue;
     for (const match of matches) {
@@ -93,6 +98,46 @@ scan(
   "src/config/theme.ts",
   (rules.css ?? []).filter((rule) => rule.pattern?.startsWith("#")),
 );
+
+/*
+ * Cream backgrounds: a warm off-white page or surface (beige, ivory, paper)
+ * is one of the most common AI looks. Background tokens in light mode must be
+ * a neutral white or carry a tint from the brand that is not warm yellow or
+ * orange. Measured as hue 20-70 degrees with a visible tint (the spread
+ * between the strongest and weakest channel) on a light color.
+ * Source: Jonah West, "20 Signs a Design Is AI Slop" (2026); impeccable's
+ * detector (pbakaus/impeccable, Apache-2.0) flags cream the same way.
+ */
+const isCream = (hex: string) => {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+  if (!match) return false;
+  const [r, g, b] = match.slice(1).map((part) => Number.parseInt(part, 16)) as [number, number, number];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const spread = max - min;
+  if (min < 200 || spread < 6) return false;
+  // Hue in degrees (HSV), only needed for the warm range.
+  const hue =
+    max === r
+      ? (60 * ((g - b) / spread) + 360) % 360
+      : max === g
+        ? 60 * ((b - r) / spread) + 120
+        : 60 * ((r - g) / spread) + 240;
+  return hue >= 20 && hue <= 70;
+};
+const backgroundTokens = ["bg", "surface", "surfaceMuted"] as const;
+for (const token of backgroundTokens) {
+  const value = theme.colors.light[token];
+  if (isCream(value)) {
+    findings.push({
+      severity: "error",
+      where: "src/config/theme.ts",
+      message:
+        "Cream background (warm off-white, beige, ivory, paper). One of the most common AI looks. Use white or a light neutral, or a light tint of the brand's own color that is not warm yellow or orange.",
+      match: `light.${token}: ${value}`,
+    });
+  }
+}
 
 // CSS: global stylesheets and <style> blocks in components.
 for (const file of walk("src", [".css", ".astro"])) {

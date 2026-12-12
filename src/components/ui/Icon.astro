@@ -11,7 +11,14 @@ import { join } from "node:path";
 
 import type { PhosphorIcon } from "@phosphor-icons/core";
 
-export type IconName = PhosphorIcon["name"];
+/**
+ * Sparkle and magic icons are left out on purpose: they are the "AI magic"
+ * symbol and one of the clearest signs of an AI-made design (no-ai-slop
+ * skill). The type check rejects them; check:slop also catches them in the
+ * built pages through the data-icon attribute.
+ */
+type BannedIcon = "sparkle" | "star-four" | "magic-wand" | "shooting-star";
+export type IconName = Exclude<PhosphorIcon["name"], BannedIcon>;
 type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
 
 interface Props {
@@ -37,6 +44,7 @@ const inner = source.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   width={size}
   height={size}
   class:list={["icon", className]}
+  data-icon={name}
   aria-hidden={label ? undefined : "true"}
   role={label ? "img" : undefined}
   aria-label={label}

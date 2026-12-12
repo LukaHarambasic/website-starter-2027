@@ -4,6 +4,10 @@ import { tidy } from "../../lib/typography.ts";
 
 interface Props {
   title: string;
+  /**
+   * Small label above the heading. At most one per page, and only where it
+   * adds information the heading doesn't (check:slop fails on a second one).
+   */
   eyebrow?: string;
   lede?: string;
   /** Heading level. Each page has exactly one h1 (the hero or page header). */

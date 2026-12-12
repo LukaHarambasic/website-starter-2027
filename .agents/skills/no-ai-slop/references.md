@@ -19,6 +19,16 @@ included because they show what designers currently read as "AI-made".
   of AI, "before AI, all websites looked like Bootstrap".
 - **Coverage of Krebs' study**. Gigazine, 2026-04-23.
   https://www.gigazine.net/gsc_news/en/20260423-design-slop
+- **20 Signs a Design Is AI Slop**. Jonah West (jonahwest.ai), Instagram
+  reel, 2026 (screenshot shared by the template owner 2026-12-12). Arrows on
+  every button, little dots between words, overused eyebrows, cream
+  backgrounds, one italic word in the headline, sparkle icons, everything in
+  a card, the word "quiet", numbered sections, pulsing green dots, blurry
+  glows behind the hero, Instrument Serif, colored left borders, three icon
+  cards in a row, pills above the headline, the word "real", made-up stats,
+  two-word sentences, sections fading in on scroll, dithering. "None of
+  these are bad alone, the pile-up screams AI." The template owner made all
+  twenty forbidden; see the table at the top of SKILL.md.
 - **Improving frontend design through Skills**. Anthropic (Prithvi
   Rajasekaran, Justin Wei, Alexander Bricken), 2025-11-12.
   https://claude.com/blog/improving-frontend-design-through-skills
