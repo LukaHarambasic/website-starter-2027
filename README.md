@@ -59,7 +59,10 @@ GitHub account (a safe online copy of your site) and a free Netlify account
 for the contact form.
 
 After that, changes work like this: you ask for a change, look at it in the
-preview, say "publish", and it's online a minute later. Every version is
+preview, say "publish", and it's online a minute later. To change something
+specific, click **Pick** at the bottom of the preview, click the thing you
+mean, and paste what it copied into the chat with what should change. That
+tells your assistant exactly where it is, which a screenshot can't. Every version is
 kept, so you can always say "undo that" or "go back to last week's version".
 You won't need to open GitHub for everyday changes.
 

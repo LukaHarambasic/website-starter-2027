@@ -11,3 +11,6 @@ logo-preview*.png
 !.env.example
 .DS_Store
 .claude/settings.local.json
+
+# Elements the owner picked in the local preview (see src/lib/dev-picker)
+.dev-picker/

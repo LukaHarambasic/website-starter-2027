@@ -6,6 +6,7 @@ import { browserslistToTargets } from "lightningcss";
 import { pages } from "./src/config/pages.ts";
 import { site } from "./src/config/site.ts";
 import { theme } from "./src/config/theme.ts";
+import devPicker from "./src/lib/dev-picker/integration.ts";
 import { fallbackStack } from "./src/lib/theme-css.ts";
 
 const { heading, body } = theme.fonts;
@@ -43,6 +44,8 @@ export default defineConfig({
   ],
 
   integrations: [
+    /* The "Pick" pill at the bottom of the local preview; never in the built site. */
+    devPicker(),
     sitemap({
       filter: (url) => !noindexPaths.has(new URL(url).pathname),
     }),

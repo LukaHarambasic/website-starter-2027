@@ -15,6 +15,8 @@ export default defineConfig(
       "playwright-report/",
       "test-results/",
       ".lighthouseci/",
+      // Other agent sessions' worktrees: whole copies of the project with their own node_modules.
+      ".claude/worktrees/",
     ],
   },
   js.configs.recommended,
