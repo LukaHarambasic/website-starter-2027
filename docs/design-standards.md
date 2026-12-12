@@ -15,9 +15,14 @@ Score each criterion **pass**, **partial** or **fail** per page, at 390 px and
   primary button sits above the fold on a 390 × 844 phone. Visitors decide
   in the first 10 seconds whether to stay (NN/g 2011; NN/g homepage
   principles 2024).
+- **Good, too:** at 1440 × 900 the first screen reads as one composition:
+  the strongest photo is on it (not below the fold under a headline and a
+  fact list), no quarter of it is left empty, and the h1 is not set so
+  large that it fills half the screen on its own.
 - **Test:** cover everything below the first screen. Can a stranger say
   what the business does, where, and what the button will do? Does the lede
-  wrap to 4 lines or fewer at 1440 px?
+  wrap to 4 lines or fewer at 1440 px? At 1440 × 900, is the page's main
+  photo visible and is any quarter of the screen empty?
 
 ## 2. One primary action, repeated, plus a phone number one tap away
 

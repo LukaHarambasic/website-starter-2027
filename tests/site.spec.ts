@@ -52,6 +52,33 @@ for (const path of paths) {
   });
 }
 
+/*
+ * Design standard 1: on a 1440 x 900 screen the page's main photo (the image
+ * rendered with `priority`) shows on the first screen. A big headline and a
+ * fact list above it push it out of view and leave the first screen empty.
+ * Pages without a priority image (a Statement hero) are fine.
+ */
+test.describe("first screen", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  for (const path of contentPaths) {
+    test(`${path} shows its main photo on the first screen`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop", "Checked once, at desktop size.");
+      await page.goto(path);
+      const photo = page.locator('main img[fetchpriority="high"]').first();
+      test.skip((await photo.count()) === 0, "This page has no main photo.");
+      const box = await photo.boundingBox();
+      expect(box, "main photo is rendered").not.toBeNull();
+      if (!box) return;
+      const visible = Math.min(box.y + box.height, 900) - Math.max(box.y, 0);
+      expect(
+        visible,
+        `main photo starts ${String(Math.round(box.y))} px from the top; at least a third of it must show on the first screen`,
+      ).toBeGreaterThanOrEqual(Math.min(box.height / 3, 200));
+    });
+  }
+});
+
 test("404 page is served for unknown URLs", async ({ page }) => {
   await page.goto("/does-not-exist/");
   await expect(page).toHaveTitle(new RegExp(getPage("/404/").title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
