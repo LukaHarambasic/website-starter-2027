@@ -30,8 +30,8 @@ function declarations(palette: Palette): string {
 
 /**
  * Turns src/config/theme.ts into the CSS custom properties every component
- * uses. Dark colors apply when the visitor's system prefers dark, unless they
- * picked Light in the theme switch; or when they picked Dark.
+ * uses. Dark colors apply when the visitor's system prefers dark: there is
+ * no switch on the page.
  */
 export function themeToCss(): string {
   const { light, dark } = theme.colors;
