@@ -14,3 +14,6 @@ logo-preview*.png
 
 # Elements the owner picked in the local preview (see src/lib/dev-picker)
 .dev-picker/
+
+# Brand one-pagers shown to the owner during onboarding (brand-onboarding skill)
+.brand-directions/

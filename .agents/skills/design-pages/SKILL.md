@@ -15,7 +15,10 @@ Always also apply the **no-ai-slop** skill. Sources:
 
 ## 1. Plan the pages
 
-Propose a structure and let the owner adjust. Typical sets:
+Propose a structure and let the owner adjust. **Recommend one page** for
+most small businesses (everything on one scrolling page, no clicking
+around, less to maintain); suggest a few pages only when the content
+clearly needs the room. Typical sets:
 
 | Business                     | Pages                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------- |
@@ -106,9 +109,13 @@ only for confirmed figures not shown elsewhere on the page.
 - About: the story first, then the people, facts and recent work.
 - Pricing: every price with what's included, one option marked only when
   the owner really recommends it, pricing FAQ, the close.
-- Contact: the shared `ContactForm` (3 to 5 fields), phone, email, address,
-  hours, the reply time and who answers, a map that loads on click. Never
-  a form as the only channel.
+- Contact: a mailto button ("Write us an email", `mailto:` link with the
+  address), phone, address, hours, the reply time and who answers, a map
+  that loads on click. The shared `ContactForm` (3 to 5 fields) only when
+  the owner wants a form **and** its emails are set up and tested
+  (deploy-netlify, "Contact form emails"); most small businesses have no
+  way to receive form messages, and a form nobody reads loses customers.
+  Never a form as the only channel.
 
 **Hierarchy:** one way of separating sections across the site (design-
 sections, "Separator language"); one inverse band at most (usually the

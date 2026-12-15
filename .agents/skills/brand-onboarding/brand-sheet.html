@@ -1,0 +1,737 @@
+<!doctype html>
+<!--
+  Brand one-pager: a very small design system for one direction
+  (brand-onboarding, vibe-brief.md step 3). Copy to .brand-directions/<letter>.html
+  (git-ignored), fill every {{...}} in the owner's language, set the values
+  in the script at the end and delete this comment. Nothing loads from the
+  internet: fonts come from node_modules, so open the copy from inside the
+  project folder. One page, no navigation: a sheet to choose a direction, not
+  a website.
+
+  The token names are the ones in src/config/theme.ts (colors.light/dark,
+  fonts, radius), so the chosen sheet carries over 1:1 to design-theme.
+-->
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{Business name}}: {{A}} {{direction name}}</title>
+    <style>
+      @font-face {
+        font-family: "Heading";
+        src: url("../node_modules/@fontsource-variable/{{heading-package}}/files/{{heading-package}}-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Body";
+        src: url("../node_modules/@fontsource-variable/{{body-package}}/files/{{body-package}}-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light dark;
+        --radius: 0.75rem;
+        --heading-weight: 650;
+        --heading-tracking: -0.01em;
+      }
+      .day {
+        color-scheme: light;
+      }
+      .night {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 1.0625rem/1.55 "Body",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      main {
+        max-width: 62rem;
+        margin: 0 auto;
+        padding: 0 max(1rem, 4vw) 4rem;
+      }
+      h1,
+      h2,
+      .h {
+        font-family: "Heading", Georgia, serif;
+        font-weight: var(--heading-weight);
+        letter-spacing: var(--heading-tracking);
+        line-height: 1.08;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      p {
+        margin: 0;
+        max-width: 64ch;
+      }
+      .muted {
+        color: var(--textMuted);
+        font-size: 0.9375rem;
+      }
+      section {
+        border-top: 1px solid var(--border);
+        padding-block: 2rem;
+      }
+      .cols {
+        display: grid;
+        gap: 1.25rem 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      }
+      dl {
+        margin: 0;
+        display: grid;
+        gap: 1rem;
+      }
+      dt {
+        font-weight: 650;
+      }
+      dd {
+        margin: 0.125rem 0 0;
+      }
+
+      /* Cover: the name as the figure, colour blocks and one pattern beside it. */
+      .cover {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 2rem;
+        padding-block: 3rem 2.5rem;
+      }
+      .cover > div {
+        flex: 1 1 18rem;
+        max-width: 28rem;
+      }
+      .cover h1 {
+        font-size: clamp(3rem, 9vw, 6.5rem);
+        line-height: 0.95;
+      }
+      .cover p {
+        margin-top: 0.75rem;
+      }
+      .cover rect {
+        rx: var(--radius);
+      }
+      .primary {
+        fill: var(--primary);
+      }
+      .accent {
+        fill: var(--accent);
+      }
+      .inverse {
+        fill: var(--surfaceInverse);
+      }
+      .ground {
+        fill: var(--bg);
+      }
+      .cover svg {
+        flex: 1 1 18rem;
+        max-width: 30rem;
+        height: auto;
+      }
+
+      /* Colors */
+      .tokens {
+        display: grid;
+        gap: 0.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tokens li {
+        display: grid;
+        grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .chip {
+        height: 2.75rem;
+        border-radius: calc(var(--radius) * 0.5);
+        border: 1px solid var(--border);
+        font-size: 0.75rem;
+        display: grid;
+        place-items: end start;
+        padding: 0.25rem;
+      }
+      .pairs {
+        display: grid;
+        gap: 0.25rem;
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+        font-size: 0.9375rem;
+      }
+
+      /* Type */
+      .styles {
+        display: grid;
+        gap: 1rem;
+      }
+      .styles .label {
+        display: block;
+        color: var(--textMuted);
+        font:
+          400 0.8125rem/1.4 "Body",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .display {
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+      }
+      .h1 {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+      }
+      .h2 {
+        font-size: 1.75rem;
+      }
+      .small {
+        font-size: 0.875rem;
+      }
+
+      /* Page previews: the first screen on a computer and on a phone, like screenshots. */
+      .shots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        color: var(--textMuted);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+      }
+      .shot {
+        border: 1px solid var(--borderStrong);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: var(--bg);
+        box-shadow: 0 1rem 2rem -1.5rem rgb(0 0 0 / 0.45);
+      }
+      .shots > figure:first-child {
+        flex: 1 1 26rem;
+      }
+      .shots > figure:last-child {
+        flex: 0 0 13.5rem;
+      }
+      .phone {
+        border-radius: 1.5rem;
+        border-width: 0.375rem;
+        border-color: var(--text);
+      }
+      .chrome {
+        display: flex;
+        gap: 0.375rem;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
+        font-size: 0.6875rem;
+      }
+      .chrome i {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--borderStrong);
+      }
+      .chrome span {
+        margin-left: 0.5rem;
+      }
+      .site {
+        container-type: inline-size;
+        overflow: hidden;
+      }
+      .desktop .site {
+        aspect-ratio: 16 / 10;
+      }
+      .phone .site {
+        aspect-ratio: 9 / 18;
+      }
+      .site .bar {
+        display: flex;
+        align-items: center;
+        gap: 3cqi;
+        padding: 2cqi 4cqi;
+        font-size: 1.5cqi;
+        border-bottom: 1px solid var(--border);
+      }
+      .site .bar .h {
+        font-size: 2.2cqi;
+        margin-right: auto;
+      }
+      .site .button {
+        white-space: nowrap;
+        min-height: 0;
+        padding: 0.8cqi 1.6cqi;
+        font-size: 1.5cqi;
+      }
+      .site .hero {
+        display: grid;
+        grid-template-columns: 6fr 5fr;
+        gap: 4cqi;
+        align-items: center;
+        padding: 5cqi 4cqi;
+      }
+      .site .copy {
+        display: grid;
+        gap: 2cqi;
+      }
+      .site .copy .h {
+        font-size: 5cqi;
+      }
+      .site .copy p:not(.h) {
+        font-size: 1.7cqi;
+        line-height: 1.5;
+      }
+      .site .actions {
+        gap: 1.5cqi 2.5cqi;
+      }
+      .site .link {
+        font-size: 1.5cqi;
+      }
+      .site .pic {
+        aspect-ratio: 4 / 5;
+        border-radius: var(--radius);
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 2cqi;
+        font-size: 1.5cqi;
+        overflow: hidden;
+      }
+      .site .pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* Poster: the photo across the width, the headline under it. */
+      .site.poster .hero {
+        grid-template-columns: 1fr;
+        padding-top: 0;
+      }
+      .site.poster .pic {
+        order: -1;
+        aspect-ratio: 16 / 5;
+        margin-inline: -4cqi;
+        border-radius: 0;
+      }
+      /* Statement: no photo on the first screen, the headline carries it. */
+      .site.statement .hero {
+        grid-template-columns: 1fr;
+        padding-block: 9cqi;
+      }
+      .site.statement .pic {
+        display: none;
+      }
+      .site.statement .copy .h {
+        font-size: 7.5cqi;
+      }
+      /* The phone: one column, everything bigger relative to the narrow screen. */
+      .phone {
+        .site .bar {
+          padding: 4cqi 6cqi;
+          font-size: 5cqi;
+        }
+        .site .bar .h {
+          font-size: 6.5cqi;
+        }
+        .site .bar .nav {
+          display: none;
+        }
+        .site .button,
+        .site .link {
+          font-size: 5cqi;
+          padding: 2.5cqi 4cqi;
+        }
+        .site .link {
+          padding: 0;
+        }
+        .site .hero,
+        .site.statement .hero {
+          grid-template-columns: 1fr;
+          padding: 6cqi;
+          gap: 6cqi;
+        }
+        .site .copy {
+          gap: 4cqi;
+        }
+        .site .copy .h,
+        .site.statement .copy .h {
+          font-size: 11cqi;
+        }
+        .site .copy p:not(.h) {
+          font-size: 5cqi;
+        }
+        .site .pic,
+        .site.poster .pic {
+          aspect-ratio: 4 / 3;
+          margin-inline: 0;
+          border-radius: var(--radius);
+          font-size: 4.5cqi;
+          order: 0;
+        }
+        .site.poster .pic {
+          order: -1;
+        }
+      }
+
+      /* Components, shown by day and by night */
+      .ui {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      }
+      .frame {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+      }
+      .frame .h {
+        font-size: 1.75rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        align-items: center;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.625rem 1.125rem;
+        border-radius: var(--radius);
+        background: var(--primary);
+        color: var(--onPrimary);
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .link {
+        color: var(--primary);
+        font-weight: 650;
+        text-underline-offset: 0.2em;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+      }
+      .badge {
+        justify-self: start;
+        background: var(--accent);
+        color: var(--onAccent);
+        border-radius: 999rem;
+        padding: 0.125rem 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 650;
+      }
+      .band {
+        background: var(--surfaceInverse);
+        color: var(--onSurfaceInverse);
+        border-radius: var(--radius);
+        padding: 1rem;
+      }
+      .photo {
+        aspect-ratio: 3 / 2;
+        border-radius: var(--radius);
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        text-align: center;
+      }
+      ul.refs {
+        margin: 0;
+        padding-left: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .bold {
+        font-family: "Heading", Georgia, serif;
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="cover">
+        <div>
+          <p class="muted">{{A}}: {{direction name, two or three words}}</p>
+          <h1>{{Business name}}</h1>
+          <p>{{Identity sentence: what meeting this business is like, as a picture from real life.}}</p>
+        </div>
+        <!--
+          blocks: {{which tokens, and roughly how big}}
+          arrangement: {{flush grid / stack / one slab with satellites / unequal bands}}
+          pattern: {{discs, a dot grid, a few hairlines, stripes, tiles or one motif}}, because {{the principle it comes from}}
+          scale: radius {{var(--radius)}}, gaps {{…}}
+        -->
+        <svg viewBox="0 0 480 300" role="img" aria-label="{{The colours and shapes of this direction}}">
+          <rect x="0" y="0" width="300" height="300" class="primary" />
+          <rect x="312" y="0" width="168" height="186" class="accent" />
+          <rect x="312" y="198" width="168" height="102" class="inverse" />
+          <circle cx="90" cy="90" r="42" class="ground" />
+          <circle cx="210" cy="210" r="42" class="accent" />
+        </svg>
+      </header>
+
+      <section>
+        <h2>{{How the website could look}}</h2>
+        <!--
+          The first screen as two screenshots: a computer and a phone. Pick the
+          hero layout per direction (class on .site): "split" (text beside one
+          photo), "poster" (the photo across the width, text below) or
+          "statement" (no photo, a big headline). Let the three directions use
+          different layouts where it fits (design-sections, "Hero postures").
+          Use a real photo of the owner's if they sent one (<img src="../src/assets/images/...">
+          inside .pic, with alt text); otherwise keep the labelled placeholder.
+          The text is real: the hero headline, lede and button as write-copy
+          would write them. The phone copies the computer's content.
+        -->
+        <div class="shots">
+          <figure>
+            <div class="shot desktop">
+              <div class="chrome"><i></i><i></i><i></i><span>{{www.example.de}}</span></div>
+              <div class="site split" id="site">
+                <div class="bar">
+                  <span class="h">{{Business name}}</span>
+                  <span class="nav">{{Services}}</span>
+                  <span class="nav">{{About us}}</span>
+                  <span class="nav">{{Contact}}</span>
+                  <span class="button">{{Write us an email}}</span>
+                </div>
+                <div class="hero">
+                  <div class="copy">
+                    <p class="h">{{Hero headline: what, for whom, where}}</p>
+                    <p>{{The lede: one or two sentences, real facts.}}</p>
+                    <p class="actions">
+                      <span class="button">{{Write us an email}}</span>
+                      <span class="link">{{Call 040 …}}</span>
+                    </p>
+                  </div>
+                  <div class="pic">{{Photo: the team in the workshop}}</div>
+                </div>
+              </div>
+            </div>
+            <figcaption>{{On a computer}}</figcaption>
+          </figure>
+          <figure>
+            <div class="shot phone"><div class="site" id="phone"></div></div>
+            <figcaption>{{On a phone}}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cols">
+        <dl>
+          <div>
+            <dt>{{It is}}</dt>
+            <dd>{{Two or three lines, in the owner's own words where possible.}}</dd>
+          </div>
+          <div>
+            <dt>{{It is not}}</dt>
+            <dd>{{What a visitor might expect and won't get. Covers every "don't want" of the owner.}}</dd>
+          </div>
+        </dl>
+        <dl>
+          <div>
+            <dt>{{Your words}}</dt>
+            <dd>{{The three to five adjectives of the owner this direction leans on.}}</dd>
+          </div>
+          <div>
+            <dt>{{Remembered for}}</dt>
+            <dd>{{The one bold thing.}}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>{{How it sounds}}</h2>
+        <div class="cols">
+          <dl>
+            <div>
+              <dt>{{Voice}}</dt>
+              <dd>{{e.g. first person, informal "du", short sentences, no exclamation marks}}</dd>
+            </div>
+            <div>
+              <dt>{{Words we use / words we avoid}}</dt>
+              <dd>{{e.g. "repair, honest price" / "solutions, premium, unique"}}</dd>
+            </div>
+          </dl>
+          <p class="bold">{{Sample headline for the home page, in the owner's voice}}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{Colors}}</h2>
+        <p class="muted">{{Day · night · what it is for and the real object it comes from.}}</p>
+        <ul class="tokens" id="tokens"></ul>
+        <ul class="pairs" id="pairs"></ul>
+      </section>
+
+      <section>
+        <h2>{{Type}}</h2>
+        <div class="styles">
+          <p class="h display"><span class="label">{{Heading font}}, display</span>{{Business name or a short line}}</p>
+          <p class="h h1"><span class="label">{{Heading font}}, page title</span>{{A page title in their voice}}</p>
+          <p class="h h2"><span class="label">{{Heading font}}, section heading</span>{{A section heading}}</p>
+          <p>
+            <span class="label">{{Body font}}, text</span>{{Two or three sentences of real body text: what the business
+            does, for whom, where. Real facts only.}}
+          </p>
+          <p class="small"><span class="label">{{Body font}}, small</span>{{Opening hours or a caption}}</p>
+        </div>
+        <p class="muted">{{Why these two fonts, in one line.}}</p>
+      </section>
+
+      <section>
+        <h2>{{Shape, photos, icons}}</h2>
+        <div class="cols">
+          <dl>
+            <div>
+              <dt>{{Corners and edges}}</dt>
+              <dd>{{e.g. softly rounded, hairlines instead of shadows}}</dd>
+            </div>
+            <div>
+              <dt>{{Icons}}</dt>
+              <dd>{{Phosphor, which weight (thin, light, regular, bold, fill, duotone) and how sparingly}}</dd>
+            </div>
+            <div>
+              <dt>{{Photos}}</dt>
+              <dd>{{Light, crop, people or things; which photo goes first}}</dd>
+            </div>
+          </dl>
+          <div class="photo">{{The first photo, described}}</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{In use, by day and by night}}</h2>
+        <div class="ui">
+          <div class="frame day">
+            <span class="badge">{{A short label}}</span>
+            <p class="h">{{A second headline}}</p>
+            <p>{{One sentence under it.}}</p>
+            <p class="actions">
+              <a class="button" href="mailto:{{email}}">{{Write us an email}}</a>
+              <a class="link" href="tel:{{phone}}">{{Call 040 …}}</a>
+            </p>
+            <div class="card">
+              <p>“{{A real customer quote, only if the owner gave one; otherwise delete this card}}”</p>
+              <p class="muted">{{Name, place}}</p>
+            </div>
+            <div class="band">{{Opening hours or the closing line}}</div>
+          </div>
+          <div class="frame night" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{References}}</h2>
+        <ul class="refs">
+          <li><strong>{{Reference 1}}</strong>: {{take one principle}}; {{leave one thing}}.</li>
+          <li><strong>{{Reference 2}}</strong>: {{take}}; {{leave}}.</li>
+          <li><strong>{{Reference 3, from outside the trade}}</strong>: {{take}}; {{leave}}.</li>
+        </ul>
+      </section>
+
+      <p class="muted">{{A sketch to choose a direction, not the finished website.}}</p>
+    </main>
+    <script>
+      {
+        // The palette by role: [name, day, night, what it is for]. Names match src/config/theme.ts.
+        const colors = [
+          ["bg", "#f6f3ee", "#151311", "{{Page background: the object it comes from}}"],
+          ["surface", "#ffffff", "#1e1b18", "{{Cards}}"],
+          ["surfaceMuted", "#ebe6de", "#26221e", "{{Quiet sections, photo placeholders}}"],
+          ["surfaceInverse", "#2f4a3a", "#203328", "{{The one bold band}}"],
+          ["onSurfaceInverse", "#f6f3ee", "#f6f3ee", "{{Text on the band}}"],
+          ["text", "#1d1b18", "#f1ece4", "{{Body text}}"],
+          ["textMuted", "#5c574f", "#b3ab9f", "{{Secondary text}}"],
+          ["border", "#d9d3c9", "#38332d", "{{Hairlines}}"],
+          ["borderStrong", "#8a8378", "#7d766b", "{{Form field edges}}"],
+          ["primary", "#2f4a3a", "#9cc9ad", "{{Buttons and links}}"],
+          ["onPrimary", "#ffffff", "#10201a", "{{Text on buttons}}"],
+          ["accent", "#b3472f", "#e48a72", "{{Sparse highlights}}"],
+          ["onAccent", "#ffffff", "#2a0d06", "{{Text on the accent}}"],
+        ];
+        // Pairs that must be readable: [text, ground, minimum].
+        const pairs = [
+          ["text", "bg", 4.5],
+          ["textMuted", "bg", 4.5],
+          ["textMuted", "surface", 4.5],
+          ["onPrimary", "primary", 4.5],
+          ["primary", "bg", 4.5],
+          ["onAccent", "accent", 4.5],
+          ["onSurfaceInverse", "surfaceInverse", 4.5],
+          ["borderStrong", "bg", 3],
+        ];
+
+        const root = document.documentElement.style;
+        for (const [name, day, night] of colors) root.setProperty(`--${name}`, `light-dark(${day}, ${night})`);
+
+        const lum = (hex) => {
+          const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+          const l = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+        };
+        const ratio = (a, b) => {
+          const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+          return (x + 0.05) / (y + 0.05);
+        };
+        const value = Object.fromEntries(colors.map(([n, d, k]) => [n, [d, k]]));
+
+        document.getElementById("tokens").innerHTML = colors
+          .map(
+            ([name, day, night, usage]) =>
+              `<li><span class="chip day" style="background:${day}"></span><span class="chip night" style="background:${night}"></span><span><strong>${name}</strong> <span class="muted">${day} · ${night}</span><br>${usage}</span></li>`,
+          )
+          .join("");
+
+        document.getElementById("pairs").innerHTML = pairs
+          .map(([fg, bg, min]) => {
+            const r = [0, 1].map((t) => ratio(value[fg][t], value[bg][t]));
+            const ok = r.every((v) => v >= min);
+            return `<li>${ok ? "✓" : "✗ too weak:"} ${fg} on ${bg}: ${r[0].toFixed(1)} by day, ${r[1].toFixed(1)} by night (needs ${min})</li>`;
+          })
+          .join("");
+
+        const site = document.getElementById("site");
+        const phone = document.getElementById("phone");
+        phone.className = site.className;
+        phone.innerHTML = site.innerHTML;
+
+        const day = document.querySelector(".frame.day");
+        document.querySelector(".frame.night").innerHTML = day.innerHTML;
+      }
+    </script>
+  </body>
+</html>

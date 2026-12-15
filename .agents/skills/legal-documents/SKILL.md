@@ -59,8 +59,9 @@ click-to-load Google Maps, self-hosted Instagram images.
    `src/pages`) and list every service that processes visitor data. The
    privacy policy must mention each one, with purpose, legal basis,
    recipient, third-country transfer and storage time:
-   - Hosting and server logs (Netlify), contact form (Netlify Forms),
-     email/phone contact: always present.
+   - Hosting and server logs (Netlify) and email/phone contact: always
+     present. Contact form (Netlify Forms): only when the site has one
+     (most sites use a mailto button instead).
    - Google Maps: present when `site.maps.embed` is true (already
      conditional).
    - Anything added later (analytics, newsletter, booking widget, YouTube,

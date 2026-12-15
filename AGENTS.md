@@ -71,12 +71,21 @@ fact about their business).
   no competitor can copy)
 - their customers' typical questions, worries and words
 - how the website should sound (tone of voice), with examples to choose from
-- colors, logo, the feeling the site should give
+- the look: words for the feeling, inspiration and what they don't want,
+  then three very different brand one-pagers to choose one from
+  (brand-onboarding); colors, logo
 - **their own photos**: ask for them and encourage phone photos of the team,
   place and work instead of stock or AI images (brand-onboarding has a
   friendly photo guide to pass on)
-- facts: prices, opening hours, team, reviews, certifications, legal details
-- which pages they need (suggest a structure; let them adjust)
+- facts: prices, opening hours, team, reviews, certifications
+- one page (recommended for most small businesses) or a few pages
+
+**You don't interview them about the imprint or privacy policy**: they are
+standard and you write them (legal-documents). Ask once, at the end, only
+for legally required details that never came up. **Email is a mailto
+button, not a contact form**, unless the owner wants a form and its emails
+are set up and tested (deploy-netlify); most small businesses can't
+receive form messages.
 
 Ask **one topic at a time**, offer **concrete options** ("A, B or C, or describe
 your own"), and propose a sensible default they can simply accept. Use
