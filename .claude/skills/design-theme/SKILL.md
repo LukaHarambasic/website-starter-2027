@@ -30,7 +30,10 @@ Before touching files, read the **Vibe** section of `BRAND.md` (identity
 sentence, "it is not", references, principles) and make the tokens serve it:
 if a color or font would not fit the identity sentence, it is wrong. If the
 section is missing, run the vibe brief first (brand-onboarding,
-[vibe-brief.md](../brand-onboarding/vibe-brief.md)). Then write 6 to 10
+[vibe-brief.md](../brand-onboarding/vibe-brief.md)). If the owner chose one
+of the brand one-pagers there, its palette, fonts and radius are your
+starting point: refine them into full roles (light and dark), don't
+replace them. Then write 6 to 10
 lines: the audience and the page's main
 job; 3 adjectives; the base colors (4 to 6 hex values) with their roles; the
 two fonts and why; radius and shadow approach; **the one bold thing** the

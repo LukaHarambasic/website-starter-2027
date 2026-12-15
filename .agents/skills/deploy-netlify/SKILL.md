@@ -50,6 +50,11 @@ you can use it instead of the CLI.
 
 ## Contact form emails (do this for every site with a form)
 
+Most sites built from this template have no form: email is a mailto
+button, which needs nothing set up. Add the `ContactForm` only when the
+owner wants one, and only together with the steps below, tested; a form
+whose messages reach nobody is worse than no form.
+
 Netlify Forms collects submissions without any server code, filters spam
 (honeypot field built in), and can email each message to the owner. Free
 plan: 100 submissions per month (tell the owner; upgrade if they need more).

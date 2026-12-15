@@ -16,35 +16,61 @@ appears on a page as text.
 Interview step 7 (look and feel). The facts, the audience, the story and the
 voice are known by then, so the directions below can be grounded in them.
 
-## 1. Collect the owner's own references (plain words, one message)
+## 1. Ask what they want, and what they don't (one message)
 
-Ask for things they already know and feel, not for design opinions:
+Owners rarely talk in design terms, but everyone can name a feeling, point
+at something they like and say what they can't stand. Ask for exactly that,
+in one friendly message, with examples so nobody faces a blank page:
 
-- "Which **shop, café, practice, workshop or place** (any kind of business,
-  anywhere) feels the way you would like yours to feel when someone walks in?"
-- "Show me **two or three websites** you like and **one you dislike**, and in
-  one sentence say what you like or dislike about each." Screenshots work.
-- "Do you have a **shop front, van, flyer, price list, packaging or
-  signage** of your own? Send a photo." The real, physical brand is the best
-  reference there is.
-- If they have nothing: skip to step 2 and let the directions do the work.
+1. **Words:** "Give me three to five words for how your website should
+   feel." Offer a handful to pick from, written for their business (for a
+   joinery: _calm, honest, warm, precise, down-to-earth, crafted, bright,
+   plain-spoken_), and accept their own.
+2. **Direction:** "If your business were a place, what would it be like to
+   walk in?" Or: "Quieter or louder? Traditional or new? Warm or cool?"
+   (three quick either-or pairs; "in between" is a fine answer).
+3. **Inspiration:** "Which **shop, café, practice, workshop or place**
+   (any kind of business, anywhere) feels the way you'd like yours to
+   feel?" and "Any **websites, brands, magazines, packaging**, even a film
+   or a street, you like the look of? Say in one sentence what you like."
+   Screenshots, links and photos all work. Ask for their own **shop front,
+   van, flyer, price list or signage** too: the real, physical brand is the
+   best reference there is.
+4. **What they don't want:** "What should it definitely **not** feel
+   like?" Words (_cheap, corporate, cold, cute, pushy, trendy_), colors
+   they dislike, websites they find off-putting, or the look of a
+   competitor they don't want to be confused with. This is as valuable as
+   everything above: it rules things out early.
 
-Read what they send. Extract **principles**, not layouts: "the price list is
-on the wall, plain and big", "the photos are of the staff, not of products",
-"nothing is shouting". Never copy a competitor's layout, wording or photos.
+Accept rough answers, voice notes and "no idea". Write their words down
+exactly; they go into BRAND.md. Read what they send and extract
+**principles**, not layouts: "the price list is on the wall, plain and big",
+"the photos are of the staff, not of products", "nothing is shouting". Never
+copy a competitor's layout, wording or photos.
 
-## 2. Offer three directions (they pick or mix)
+Play it back in two sentences before you design anything ("So: calm,
+honest and a bit old-fashioned, like the hardware shop on the corner, and
+nothing that looks like a startup or a discount store. Right?").
 
-Write **three directions**, each about 6 lines, in the owner's language and
-in plain words. They must differ in **identity**, not only in color (three
-shades of the same calm look is one direction). Each has:
+## 2. Work out three directions (for you, before you build)
+
+Write **three directions** from their answers. They must be **very
+different from each other** and **each faithful to the input**: all three
+use the owner's words and respect every "don't want", but they read those
+words differently. "Warm and honest" can be the kitchen table, the
+workshop bench or the market stall. Three shades of the same calm look is
+one direction, not three. Vary at least: the identity picture, the color
+strategy (restrained, committed, full palette; see design-theme), the font
+pairing and how loud the page is.
+
+Each direction has:
 
 1. **Identity sentence**: what meeting this business is like, as a picture
    from real life. "A master electrician explaining things at your kitchen
    table." "The back room of a bakery at five in the morning." Not an
    adjective list.
 2. **It is not**: the thing a visitor might expect and will not get. "Not a
-   showroom, not a sales call."
+   showroom, not a sales call." It always covers the owner's "don't want".
 3. **Three references**: real, named, specific, **one from outside the
    trade** (a shop, a place, a printed object, a brand from another field).
    For each: **take** one principle, **leave** one thing. "Stiftung Warentest
@@ -53,17 +79,48 @@ shades of the same calm look is one direction). Each has:
 4. **Material sketch** in words from the trade's own objects (see the
    "material sentence" in design-theme): colors, the feel of the type, how
    photos are treated.
-5. **A sample headline** for their home page, in their voice.
-6. **The one bold thing** this direction would be remembered for.
+5. **A real palette and font pair**: four to six colors by role (background,
+   text, buttons, accent) with the object each comes from, and two
+   Fontsource fonts. Text on background and button text on the button color
+   reach 4.5:1. Run the design-theme rut and mirror tests and the
+   no-ai-slop font and color rules on each.
+6. **A sample headline** and two or three sentences for their home page, in
+   their voice, with real facts only.
+7. **The one bold thing** this direction would be remembered for.
 
-Offer a default ("I'd start with B") and let them pick one, mix two, or
-describe their own. Their reaction ("A, but warmer") is the input; their
-exact words go in BRAND.md.
+## 3. Show each direction as a brand one-pager (they pick one)
 
-If a quick look would help the choice, build the hero of each direction
-later with design-sections; don't build before they've chosen.
+Turn each direction into a **one-page brand sheet**: not a website, not a
+homepage mock-up, just one page that shows the feeling. Start from
+[brand-sheet.html](brand-sheet.html):
 
-## 3. Write it into BRAND.md ("Vibe" section, before "Visual direction")
+1. Install the six candidate fonts
+   (`npm install @fontsource-variable/<package>`); the chosen pair stays,
+   the others are uninstalled after the pick.
+2. Copy the template to `.brand-directions/a.html`, `b.html`, `c.html`
+   (the folder is git-ignored, never part of the site), fill in every
+   `{{...}}` in the owner's language and set the palette, radius and
+   heading weight in `:root`. The sheet shows: name set in the display
+   font, identity sentence, it is / it is not, their words, color swatches
+   with the real objects, type specimen with the sample headline and text,
+   one button and link in use, how photos look, the references and the bold
+   thing. Leave out anything you would have to invent.
+3. Show them: take a full-page screenshot of each sheet with Playwright
+   (deviceScaleFactor 2) and send the three images, or send the HTML files
+   if their app renders them, or open them in the browser on their
+   computer. Present them side by side in one message: one line per
+   direction (its name and what makes it different), your recommendation
+   ("I'd start with B, because…") and the question.
+4. They **pick one**. Mixing is allowed only as an adjustment of the chosen
+   one ("B, but with A's green"): update that sheet and show it again
+   instead of starting over. If none fits, ask what is wrong with the
+   closest one and make one new round of three; their reaction ("too dark",
+   "too fancy") is the most useful input you will get.
+5. Keep the chosen sheet as the starting point for design-theme (palette,
+   fonts, radius) and for the logo; its exact values go into BRAND.md
+   under "Visual direction".
+
+## 4. Write it into BRAND.md ("Vibe" section, before "Visual direction")
 
 ```
 ## Vibe
@@ -73,10 +130,11 @@ later with design-sections; don't build before they've chosen.
 - **References:** <3 to 5, each: name, take, leave; at least one outside the trade>
 - **Principles:** <2 to 4 lines on how it should behave, as a philosophy, not a feature list: "facts before flourish", "photos of people, not of things", "the page never raises its voice">
 - **Tests:** the logo-covered test and the first-screen test (below)
-- **The owner's words:** <how they reacted, quoted>
+- **The owner's words:** <their adjectives, inspiration and "don't want", quoted>
+- **Chosen direction:** <letter and name, and how they reacted to the three, quoted>
 ```
 
-## 4. Two tests every later step uses
+## 5. Two tests every later step uses
 
 - **Logo-covered test:** cover the logo and the name on the first screen.
   Would the owner still recognise the site as theirs, and would a visitor

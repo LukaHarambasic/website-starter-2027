@@ -1,6 +1,6 @@
 ---
 name: brand-onboarding
-description: Start here for a fresh copy of this website template. Interviews the owner (their language, no jargon) about business, audience, positioning, voice, colors, logo and pages, writes BRAND.md and src/config/site.ts, then replaces the demo company with their real site. Use when BRAND.md says "Onboarding: demo", when the user says "let's start", "set up my website", "make this mine", or when brand facts are missing.
+description: Start here for a fresh copy of this website template. Interviews the owner (their language, no jargon) about business, audience, positioning, voice, the look (adjectives, inspiration, what they don't want, then three brand one-pagers to choose from), logo and one page or a few, writes BRAND.md and src/config/site.ts, then replaces the demo company with their real site. Use when BRAND.md says "Onboarding: demo", when the user says "let's start", "set up my website", "make this mine", or when brand facts are missing.
 ---
 
 # Brand onboarding
@@ -18,6 +18,8 @@ Greet them briefly in their language and set expectations in 3 lines:
   takes about 10 to 15 minutes. I'll take care of everything technical."
 - "You can answer roughly; I'll suggest wording and you can correct me."
 - "If you have a logo, photos or an old website, send them along."
+- "Before I build anything, I'll show you three different looks on one page
+  each, and you pick the one that feels like you."
 
 If they already gave a lot of information in their first message, don't ask
 it again: summarize what you understood and only ask what's missing.
@@ -64,14 +66,18 @@ Use a multiple-choice tool when available. Always offer a default.
    formal or informal (for languages with that distinction)? Any words to
    avoid?
 7. **Look and feel (the vibe brief):** follow [vibe-brief.md](vibe-brief.md).
-   Ask for their references (places, websites they like and dislike, their
-   own shop front, van or flyer), then offer **three directions** that differ
-   in identity, each with an identity sentence, what it is not, three real
-   references (one from outside the trade; what to take, what to leave), a
-   material sketch and a sample headline. They pick or mix. Also ask:
-   existing brand colors (hex codes, or "the green of our van", or a photo)?
-   Colors to avoid? Never settle for "clean and modern": ask "what is it like
-   to walk into your place?" and keep their words.
+   First ask, in one message: three to five **words** for the feeling (offer
+   some to pick from), the **direction** (what it is like to walk into their
+   place; quieter or louder, traditional or new, warm or cool),
+   **inspiration** (places, websites, brands, their own shop front, van or
+   flyer) and what they **don't want** (words, colors, looks, a competitor
+   they don't want to resemble). Also ask for existing brand colors (hex
+   codes, "the green of our van", or a photo). Then build **three brand
+   one-pagers**: one page each with the name, colors, fonts, a sample
+   headline and text, a button, the photo style and the identity; very
+   different from each other, but all true to their answers. Show the
+   three together, recommend one, and let them **choose one**. Never settle
+   for "clean and modern": keep their words.
 8. **Logo:** do they have one (ask for SVG, otherwise the best PNG)? If not,
    or if it is low quality, offer the logo-design skill.
 9. **Photos (push for real ones):** ask what photos they already have of
@@ -91,15 +97,43 @@ Use a multiple-choice tool when available. Always offer a default.
    ready. When photos arrive, pick the best, crop to the needed ratio,
    write descriptive alt text from their description, and put the
    originals in `src/assets/images`.
-10. **Pages:** propose a structure (see design-pages skill), for example
-    "Home, Services, About, Contact" or a one-page site, and let them adjust.
-    Max 10 content pages.
-11. **Contact and legal facts:** address, phone, email, opening hours, service
-    area; legal entity, register number, VAT ID, managing director (needed
-    for the imprint in Germany/Austria/Switzerland and the privacy policy).
-    Explain in one sentence why you need them.
+10. **One page or a few pages:** ask it as a choice with a recommendation:
+    - **One page (recommended for most small businesses):** everything on
+      one scrolling page (what you offer, about you, reviews, contact).
+      Visitors find everything without clicking around, and there is less
+      to keep up to date.
+    - **A few pages (3 to 5):** for example Home, Services, About, Contact.
+      Worth it when they have several distinct services with a lot to say
+      about each, a portfolio of projects, or a menu or price list that
+      needs room.
+
+    Default to one page unless their content clearly needs more. Propose
+    the sections (or pages) from design-pages and let them adjust. Imprint
+    and privacy pages come on top either way; don't present them as a
+    choice.
+
+11. **How customers reach them:** address (if customers come to them),
+    phone, email, opening hours, service area. Ask which way they prefer to
+    be contacted (phone, email, WhatsApp, a visit) so the main button uses
+    it. **Email means a mailto button** ("Write us an email" opens the
+    visitor's own mail program with the address filled in), **not a contact
+    form**: a form needs a service that delivers its messages to the
+    owner's inbox, and most small businesses don't have one set up. Don't
+    ask them about this technical point. Only if they ask for a form
+    themselves, explain in one sentence that it needs form emails set up
+    when the site goes online (deploy-netlify, "Contact form emails"), and
+    add the `ContactForm` only once that delivery is set up and tested;
+    until then the mailto button stays.
 12. **Domain:** do they own a web address already? (Only needed at launch;
     see deploy-netlify skill.)
+
+**Don't interview them about the imprint, privacy policy or other legal
+pages.** They are standard and you write them (legal-documents skill) from
+the facts you already have: name, address, email, phone and what the site
+does. Legally required details that never came up (legal form, register
+number, VAT ID, responsible person) go in as `TODO:` and into one short
+list at the end ("For the imprint I still need: …"), asked once, together,
+with half a sentence on why. Never an interview step, never invented.
 
 Throughout the interview, listen for how the owner naturally talks about
 their work and customers, and keep their words: the site should sound like
@@ -115,7 +149,11 @@ voices convince more and keep trust.
    Add a **"Vibe"** section before "Visual direction" (format in
    [vibe-brief.md](vibe-brief.md)): the identity sentence, what it is not,
    references with take and leave, principles and the two tests. Every later
-   design step is measured against it.
+   design step is measured against it. Record the owner's words
+   (adjectives, inspiration, "don't want") and the chosen one-pager there,
+   and the chosen sheet's palette and fonts under "Visual direction". Note
+   "Pages: one page" (or the page list) and "Contact: mailto button" (or
+   "contact form, emails set up and tested on <date>").
    List anything unknown under "Open questions for the owner".
    Add a **"Material on hand"** section with three lines: _real_ (facts,
    numbers, reviews, certificates the owner confirmed), _pictures_ (which
@@ -134,7 +172,8 @@ voices convince more and keep trust.
    foundingYear. `legal.profession` describes the demo's master
    electrician: rewrite it for a regulated trade or delete it.
    Leave legal fields the business doesn't have empty (a sole trader
-   has no register number); type an empty value as `"" as string` so
+   has no register number; a field that is only unknown gets a `TODO:`
+   comment); type an empty value as `"" as string` so
    lint accepts it, and keep `social` empty if they use none (the footer
    then shows no social row).
    For a demo site (no real owner), use phone numbers from the official
@@ -146,15 +185,21 @@ voices convince more and keep trust.
    translated block to `src/config/ui-text.ts`.
 3. Hand over to the skills in this order, without asking the owner for
    technical permission:
-   - **logo-design** if they need a logo, else put their logo mark into
-     `src/assets/brand/logo-mark.svg` (square, simple; see logo-design for
-     how to prepare a supplied logo).
-   - **design-theme** to set colors and fonts from BRAND.md.
+   - **logo-design** if they need a logo (in the chosen direction), else put
+     their logo mark into `src/assets/brand/logo-mark.svg` (square, simple;
+     see logo-design for how to prepare a supplied logo).
+   - **design-theme** to set colors and fonts from BRAND.md, starting from
+     the chosen brand one-pager (its palette, fonts and radius). Uninstall
+     the fonts of the two sheets not chosen.
    - **design-sections** to design this site's own sections (the demo's
      are deleted, never reused).
-   - **design-pages** to replace every demo page, with **write-copy** for
-     every word.
-   - **legal-documents** for imprint and privacy policy.
+   - **design-pages** to replace every demo page (one page unless they chose
+     a few), with **write-copy** for every word. Contact is a mailto button
+     with phone and address, no `ContactForm` unless form emails are set up
+     (step 2.11). Leave the thank-you page registered (it is hidden from
+     search and the shared form points to it), so a form can be added later.
+   - **legal-documents** for imprint and privacy policy, without asking the
+     owner anything new; collect missing details as described in step 2.
    - **quality-check**, then show them the result.
 4. Remove the demo: delete pages they don't need (and their `pages.ts`
    entries), delete every demo section in `src/components/sections` once

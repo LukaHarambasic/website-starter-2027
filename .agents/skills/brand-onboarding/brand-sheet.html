@@ -1,0 +1,310 @@
+<!doctype html>
+<!--
+  Brand one-pager template (brand-onboarding, vibe-brief.md step 3).
+  Copy to .brand-directions/<letter>.html (git-ignored), replace every
+  {{...}} and the values in :root, and delete this comment. One page, no
+  scripts, nothing from the internet: fonts load from node_modules, so open
+  the copy from inside the project folder. This is a sheet for choosing a
+  direction, not a website: no navigation, no fake sections.
+-->
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{Business name}}: direction {{A}}, {{direction name}}</title>
+    <style>
+      /* The fonts of this direction (npm install @fontsource-variable/<package> first). */
+      @font-face {
+        font-family: "Display";
+        src: url("../node_modules/@fontsource-variable/{{display-package}}/files/{{display-package}}-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Body";
+        src: url("../node_modules/@fontsource-variable/{{body-package}}/files/{{body-package}}-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      /* The palette of this direction, by role. Text on background and on primary must reach 4.5:1. */
+      :root {
+        --bg: #f6f3ee;
+        --surface: #ffffff;
+        --text: #1d1b18;
+        --muted: #5c574f;
+        --primary: #2f4a3a;
+        --on-primary: #ffffff;
+        --accent: #c8553d;
+        --line: #d9d3c9;
+        --radius: 6px;
+        --display-weight: 650;
+        --display-tracking: -0.01em;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 1.0625rem/1.55 "Body",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+        display: grid;
+        gap: 3rem;
+      }
+      h1,
+      h2,
+      .display {
+        font-family: "Display", Georgia, serif;
+        font-weight: var(--display-weight);
+        letter-spacing: var(--display-tracking);
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+      }
+      h2 {
+        font-size: 0.8125rem;
+        font-family: "Body", system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      p {
+        margin: 0;
+        max-width: 62ch;
+      }
+      .label {
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      section {
+        border-top: 1px solid var(--line);
+        padding-top: 1.5rem;
+      }
+      .head {
+        display: grid;
+        gap: 1rem;
+      }
+      .identity {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      }
+      .identity h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+      }
+      .identity strong {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        font-size: 1.25rem;
+      }
+      .swatches {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .chip {
+        display: block;
+        height: 5rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        margin-bottom: 0.5rem;
+      }
+      .chip-bg {
+        background: var(--bg);
+      }
+      .chip-text {
+        background: var(--text);
+      }
+      .chip-primary {
+        background: var(--primary);
+      }
+      .chip-accent {
+        background: var(--accent);
+      }
+      .type {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .type .display {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+      }
+      .sample {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2rem;
+        display: grid;
+        gap: 1rem;
+      }
+      .sample .display {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+      .button {
+        display: inline-block;
+        background: var(--primary);
+        color: var(--on-primary);
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .link {
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .photo {
+        aspect-ratio: 3 / 2;
+        max-width: 28rem;
+        border-radius: var(--radius);
+        background: var(--line);
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        text-align: center;
+        color: var(--muted);
+      }
+      .refs {
+        display: grid;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .bold {
+        border-left: 4px solid var(--accent);
+        padding-left: 1rem;
+        font-size: 1.25rem;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <p class="label">Direction {{A}}: {{direction name, two or three words}}</p>
+        <h1>{{Business name}}</h1>
+        <p>{{Identity sentence: what meeting this business is like, as a picture from real life.}}</p>
+      </header>
+
+      <section class="identity">
+        <h2>{{Feeling}}</h2>
+        <div>
+          <strong>{{It is}}</strong>
+          <p>{{Two or three lines, in the owner's words where possible.}}</p>
+        </div>
+        <div>
+          <strong>{{It is not}}</strong>
+          <p>{{What a visitor might expect and will not get; answers the owner's "don't want" list.}}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{Words}}</h2>
+        <p class="words">{{The three to five of the owner's adjectives this direction leans on}}</p>
+      </section>
+
+      <section>
+        <h2>{{Colors}}</h2>
+        <ul class="swatches">
+          <li class="swatch">
+            <span class="chip chip-bg"></span><strong>{{Background}}</strong><br /><span class="label"
+              >#f6f3ee: {{the real object it comes from}}</span
+            >
+          </li>
+          <li class="swatch">
+            <span class="chip chip-text"></span><strong>{{Text}}</strong><br /><span class="label">#1d1b18</span>
+          </li>
+          <li class="swatch">
+            <span class="chip chip-primary"></span><strong>{{Buttons and links}}</strong><br /><span class="label"
+              >#2f4a3a: {{object}}</span
+            >
+          </li>
+          <li class="swatch">
+            <span class="chip chip-accent"></span><strong>{{Accent, used sparingly}}</strong><br /><span class="label"
+              >#c8553d: {{object}}</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section class="type">
+        <h2>{{Type}}</h2>
+        <p class="display">{{Sample headline for the home page, in the owner's voice}}</p>
+        <p>
+          {{Two or three sentences of real body text in the chosen voice: what the business does, for whom, where. Real
+          facts only.}}
+        </p>
+        <p class="label">{{Display font name}} for headings, {{body font name}} for text. {{Why, in one line.}}</p>
+      </section>
+
+      <section>
+        <h2>{{In use}}</h2>
+        <div class="sample">
+          <p class="display">{{A second headline, e.g. for the services or about part}}</p>
+          <p>{{One sentence under it.}}</p>
+          <p class="actions">
+            <a class="button" href="#">{{Primary action, e.g. "Call 040 …" or "Write us an email"}}</a>
+            <a class="link" href="#">{{Secondary link}}</a>
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{Photos}}</h2>
+        <div class="photo">{{Which photo goes first and how it looks: light, crop, people or things}}</div>
+        <p class="label">{{How photos are treated in this direction, one line.}}</p>
+      </section>
+
+      <section>
+        <h2>{{References}}</h2>
+        <ul class="refs">
+          <li><strong>{{Reference 1}}</strong>: take {{one principle}}; leave {{one thing}}.</li>
+          <li><strong>{{Reference 2}}</strong>: take {{…}}; leave {{…}}.</li>
+          <li><strong>{{Reference 3, from outside the trade}}</strong>: take {{…}}; leave {{…}}.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>{{Remembered for}}</h2>
+        <p class="bold">{{The one bold thing this direction would be remembered for.}}</p>
+      </section>
+
+      <footer>{{"A sketch to choose a direction, not the finished website."}}</footer>
+    </main>
+  </body>
+</html>
