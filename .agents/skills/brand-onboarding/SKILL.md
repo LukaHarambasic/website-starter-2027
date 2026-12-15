@@ -74,7 +74,8 @@ Use a multiple-choice tool when available. Always offer a default.
    they don't want to resemble). Also ask for existing brand colors (hex
    codes, "the green of our van", or a photo). Then build **three brand
    one-pagers**: each a very small design system on one page (a cover with
-   the name, colour blocks and one pattern; the feeling and voice; the
+   the name, colour blocks and one pattern; two screenshot-like previews
+   of the website's first screen, on a computer and on a phone; the feeling and voice; the
    colors as named tokens by day and night; the fonts with their styles;
    a button, a card and a band in use), very different from each other
    but all true to their answers. Show the

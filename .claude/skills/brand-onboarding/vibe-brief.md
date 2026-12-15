@@ -108,6 +108,15 @@ From top to bottom it holds:
   the four-line derivation comment (blocks, arrangement, pattern and why,
   scale). Thumb over the name: the blocks alone should still say which
   direction this is.
+- **How the website could look:** right under the cover, the first screen
+  as two screenshots, in a browser frame and in a phone frame, made from
+  this direction's colors and fonts with the real hero headline, lede and
+  mailto button. Pick a hero layout per direction (`split`: text beside one
+  photo; `poster`: the photo across the width, text below; `statement`: no
+  photo, a big headline; see design-sections, "Hero postures") and let the
+  three directions use different ones where it fits. Use the owner's own
+  photo if they sent one, otherwise the labelled placeholder. This is what
+  most owners judge first, so make it believable, not a wireframe.
 - **Feeling:** it is, it is not (covering every "don't want"), the owner's
   words it leans on, the one bold thing.
 - **How it sounds:** voice (I/we, formal or informal "you"), words we use

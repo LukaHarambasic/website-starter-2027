@@ -204,6 +204,197 @@
         font-size: 0.875rem;
       }
 
+      /* Page previews: the first screen on a computer and on a phone, like screenshots. */
+      .shots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        color: var(--textMuted);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+      }
+      .shot {
+        border: 1px solid var(--borderStrong);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: var(--bg);
+        box-shadow: 0 1rem 2rem -1.5rem rgb(0 0 0 / 0.45);
+      }
+      .shots > figure:first-child {
+        flex: 1 1 26rem;
+      }
+      .shots > figure:last-child {
+        flex: 0 0 13.5rem;
+      }
+      .phone {
+        border-radius: 1.5rem;
+        border-width: 0.375rem;
+        border-color: var(--text);
+      }
+      .chrome {
+        display: flex;
+        gap: 0.375rem;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
+        font-size: 0.6875rem;
+      }
+      .chrome i {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--borderStrong);
+      }
+      .chrome span {
+        margin-left: 0.5rem;
+      }
+      .site {
+        container-type: inline-size;
+        overflow: hidden;
+      }
+      .desktop .site {
+        aspect-ratio: 16 / 10;
+      }
+      .phone .site {
+        aspect-ratio: 9 / 18;
+      }
+      .site .bar {
+        display: flex;
+        align-items: center;
+        gap: 3cqi;
+        padding: 2cqi 4cqi;
+        font-size: 1.5cqi;
+        border-bottom: 1px solid var(--border);
+      }
+      .site .bar .h {
+        font-size: 2.2cqi;
+        margin-right: auto;
+      }
+      .site .button {
+        white-space: nowrap;
+        min-height: 0;
+        padding: 0.8cqi 1.6cqi;
+        font-size: 1.5cqi;
+      }
+      .site .hero {
+        display: grid;
+        grid-template-columns: 6fr 5fr;
+        gap: 4cqi;
+        align-items: center;
+        padding: 5cqi 4cqi;
+      }
+      .site .copy {
+        display: grid;
+        gap: 2cqi;
+      }
+      .site .copy .h {
+        font-size: 5cqi;
+      }
+      .site .copy p:not(.h) {
+        font-size: 1.7cqi;
+        line-height: 1.5;
+      }
+      .site .actions {
+        gap: 1.5cqi 2.5cqi;
+      }
+      .site .link {
+        font-size: 1.5cqi;
+      }
+      .site .pic {
+        aspect-ratio: 4 / 5;
+        border-radius: var(--radius);
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 2cqi;
+        font-size: 1.5cqi;
+        overflow: hidden;
+      }
+      .site .pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* Poster: the photo across the width, the headline under it. */
+      .site.poster .hero {
+        grid-template-columns: 1fr;
+        padding-top: 0;
+      }
+      .site.poster .pic {
+        order: -1;
+        aspect-ratio: 16 / 5;
+        margin-inline: -4cqi;
+        border-radius: 0;
+      }
+      /* Statement: no photo on the first screen, the headline carries it. */
+      .site.statement .hero {
+        grid-template-columns: 1fr;
+        padding-block: 9cqi;
+      }
+      .site.statement .pic {
+        display: none;
+      }
+      .site.statement .copy .h {
+        font-size: 7.5cqi;
+      }
+      /* The phone: one column, everything bigger relative to the narrow screen. */
+      .phone {
+        .site .bar {
+          padding: 4cqi 6cqi;
+          font-size: 5cqi;
+        }
+        .site .bar .h {
+          font-size: 6.5cqi;
+        }
+        .site .bar .nav {
+          display: none;
+        }
+        .site .button,
+        .site .link {
+          font-size: 5cqi;
+          padding: 2.5cqi 4cqi;
+        }
+        .site .link {
+          padding: 0;
+        }
+        .site .hero,
+        .site.statement .hero {
+          grid-template-columns: 1fr;
+          padding: 6cqi;
+          gap: 6cqi;
+        }
+        .site .copy {
+          gap: 4cqi;
+        }
+        .site .copy .h,
+        .site.statement .copy .h {
+          font-size: 11cqi;
+        }
+        .site .copy p:not(.h) {
+          font-size: 5cqi;
+        }
+        .site .pic,
+        .site.poster .pic {
+          aspect-ratio: 4 / 3;
+          margin-inline: 0;
+          border-radius: var(--radius);
+          font-size: 4.5cqi;
+          order: 0;
+        }
+        .site.poster .pic {
+          order: -1;
+        }
+      }
+
       /* Components, shown by day and by night */
       .ui {
         display: grid;
@@ -311,6 +502,53 @@
           <circle cx="210" cy="210" r="42" class="accent" />
         </svg>
       </header>
+
+      <section>
+        <h2>{{How the website could look}}</h2>
+        <!--
+          The first screen as two screenshots: a computer and a phone. Pick the
+          hero layout per direction (class on .site): "split" (text beside one
+          photo), "poster" (the photo across the width, text below) or
+          "statement" (no photo, a big headline). Let the three directions use
+          different layouts where it fits (design-sections, "Hero postures").
+          Use a real photo of the owner's if they sent one (<img src="../src/assets/images/...">
+          inside .pic, with alt text); otherwise keep the labelled placeholder.
+          The text is real: the hero headline, lede and button as write-copy
+          would write them. The phone copies the computer's content.
+        -->
+        <div class="shots">
+          <figure>
+            <div class="shot desktop">
+              <div class="chrome"><i></i><i></i><i></i><span>{{www.example.de}}</span></div>
+              <div class="site split" id="site">
+                <div class="bar">
+                  <span class="h">{{Business name}}</span>
+                  <span class="nav">{{Services}}</span>
+                  <span class="nav">{{About us}}</span>
+                  <span class="nav">{{Contact}}</span>
+                  <span class="button">{{Write us an email}}</span>
+                </div>
+                <div class="hero">
+                  <div class="copy">
+                    <p class="h">{{Hero headline: what, for whom, where}}</p>
+                    <p>{{The lede: one or two sentences, real facts.}}</p>
+                    <p class="actions">
+                      <span class="button">{{Write us an email}}</span>
+                      <span class="link">{{Call 040 …}}</span>
+                    </p>
+                  </div>
+                  <div class="pic">{{Photo: the team in the workshop}}</div>
+                </div>
+              </div>
+            </div>
+            <figcaption>{{On a computer}}</figcaption>
+          </figure>
+          <figure>
+            <div class="shot phone"><div class="site" id="phone"></div></div>
+            <figcaption>{{On a phone}}</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section class="cols">
         <dl>
@@ -485,6 +723,11 @@
             return `<li>${ok ? "✓" : "✗ too weak:"} ${fg} on ${bg}: ${r[0].toFixed(1)} by day, ${r[1].toFixed(1)} by night (needs ${min})</li>`;
           })
           .join("");
+
+        const site = document.getElementById("site");
+        const phone = document.getElementById("phone");
+        phone.className = site.className;
+        phone.innerHTML = site.innerHTML;
 
         const day = document.querySelector(".frame.day");
         document.querySelector(".frame.night").innerHTML = day.innerHTML;
