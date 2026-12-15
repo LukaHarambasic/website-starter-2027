@@ -73,9 +73,11 @@ Use a multiple-choice tool when available. Always offer a default.
    flyer) and what they **don't want** (words, colors, looks, a competitor
    they don't want to resemble). Also ask for existing brand colors (hex
    codes, "the green of our van", or a photo). Then build **three brand
-   one-pagers**: one page each with the name, colors, fonts, a sample
-   headline and text, a button, the photo style and the identity; very
-   different from each other, but all true to their answers. Show the
+   one-pagers**: each a very small design system on one page (a cover with
+   the name, colour blocks and one pattern; the feeling and voice; the
+   colors as named tokens by day and night; the fonts with their styles;
+   a button, a card and a band in use), very different from each other
+   but all true to their answers. Show the
    three together, recommend one, and let them **choose one**. Never settle
    for "clean and modern": keep their words.
 8. **Logo:** do they have one (ask for SVG, otherwise the best PNG)? If not,
@@ -189,8 +191,9 @@ voices convince more and keep trust.
      their logo mark into `src/assets/brand/logo-mark.svg` (square, simple;
      see logo-design for how to prepare a supplied logo).
    - **design-theme** to set colors and fonts from BRAND.md, starting from
-     the chosen brand one-pager (its palette, fonts and radius). Uninstall
-     the fonts of the two sheets not chosen.
+     the chosen brand one-pager (its colors carry the same names as
+     `theme.ts`, plus its fonts and radius); install the chosen font pair
+     properly.
    - **design-sections** to design this site's own sections (the demo's
      are deleted, never reused).
    - **design-pages** to replace every demo page (one page unless they chose

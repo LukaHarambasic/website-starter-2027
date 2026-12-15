@@ -90,35 +90,69 @@ Each direction has:
 
 ## 3. Show each direction as a brand one-pager (they pick one)
 
-Turn each direction into a **one-page brand sheet**: not a website, not a
-homepage mock-up, just one page that shows the feeling. Start from
-[brand-sheet.html](brand-sheet.html):
+Turn each direction into a **brand one-pager**: a very small design system
+on one page, not a website and not a homepage mock-up. It is built like a
+real design system (a cover, a short brand book, named tokens with a usage
+note each, type styles, components in use, light and dark), cut down to what
+an owner can judge in a minute. Start from [brand-sheet.html](brand-sheet.html).
+From top to bottom it holds:
 
-1. Install the six candidate fonts
-   (`npm install @fontsource-variable/<package>`); the chosen pair stays,
-   the others are uninstalled after the pick.
+- **Cover:** the business name large in the heading font as the figure, the
+  identity sentence under it, and beside it three to five **colour blocks**
+  at full strength plus **one pattern** from what the direction says about
+  itself: discs or pills for soft and friendly, a dot grid for precise, a
+  few hairlines for quiet and editorial, stripes for loud, tiles for
+  modular, or one motif from the trade (a wave, a leaf, a ticket) built from
+  simple shapes. Shapes, not pictures. Weight the blocks by the colours the
+  business should be known by, not by how often the site uses them. Keep
+  the four-line derivation comment (blocks, arrangement, pattern and why,
+  scale). Thumb over the name: the blocks alone should still say which
+  direction this is.
+- **Feeling:** it is, it is not (covering every "don't want"), the owner's
+  words it leans on, the one bold thing.
+- **How it sounds:** voice (I/we, formal or informal "you"), words we use
+  and avoid, the sample headline in their voice.
+- **Colors:** every token of `src/config/theme.ts` (`bg`, `surface`,
+  `surfaceMuted`, `surfaceInverse`, `text`, `textMuted`, `border`,
+  `borderStrong`, `primary`, `accent` and their `on…` partners), day and
+  night value, and a usage note that names what it is for and the real
+  object it comes from. The sheet checks the readable pairs itself and marks
+  a weak one with ✗: fix every ✗ before you show it.
+- **Type:** heading and body font with the styles the site will use
+  (display, page title, section heading, text, small), set with real text.
+- **Shape, photos, icons:** corners and edges, the Phosphor weight, how
+  photos look and which comes first.
+- **In use, by day and by night:** a label, a headline, a sentence, the
+  mailto button and a phone link, a review card (only with a real quote;
+  otherwise delete it) and the bold band, shown twice: light and dark.
+- **References:** three, take and leave, one from outside the trade.
+
+Steps:
+
+1. Install the six candidate fonts with
+   `npm install --no-save @fontsource-variable/<package>`; after the pick,
+   design-theme installs the chosen pair properly.
 2. Copy the template to `.brand-directions/a.html`, `b.html`, `c.html`
-   (the folder is git-ignored, never part of the site), fill in every
-   `{{...}}` in the owner's language and set the palette, radius and
-   heading weight in `:root`. The sheet shows: name set in the display
-   font, identity sentence, it is / it is not, their words, color swatches
-   with the real objects, type specimen with the sample headline and text,
-   one button and link in use, how photos look, the references and the bold
-   thing. Leave out anything you would have to invent.
+   (git-ignored, never part of the site). Fill every `{{...}}` in the
+   owner's language, set the colors (the array in the script at the end),
+   `--radius` and the heading weight, and draw the cover. Leave out
+   anything you would have to invent. The three sheets share the template,
+   so they differ only where the directions differ: that is the point.
 3. Show them: take a full-page screenshot of each sheet with Playwright
-   (deviceScaleFactor 2) and send the three images, or send the HTML files
-   if their app renders them, or open them in the browser on their
-   computer. Present them side by side in one message: one line per
-   direction (its name and what makes it different), your recommendation
-   ("I'd start with B, because…") and the question.
+   (deviceScaleFactor 2, viewport about 1000px wide) and send the three
+   images, or send the HTML files if their app renders them, or open them
+   in the browser on their computer. Present them together in one
+   message: one line per direction (its name and what makes it different),
+   your recommendation ("I'd start with B, because…") and the question.
 4. They **pick one**. Mixing is allowed only as an adjustment of the chosen
    one ("B, but with A's green"): update that sheet and show it again
    instead of starting over. If none fits, ask what is wrong with the
    closest one and make one new round of three; their reaction ("too dark",
    "too fancy") is the most useful input you will get.
-5. Keep the chosen sheet as the starting point for design-theme (palette,
-   fonts, radius) and for the logo; its exact values go into BRAND.md
-   under "Visual direction".
+5. The chosen sheet is the starting point for design-theme: its colors go
+   into `theme.ts` under the same names, its fonts and radius too, and
+   design-theme refines rather than replaces them. Its values also go into
+   BRAND.md under "Visual direction", and its cover guides the logo.
 
 ## 4. Write it into BRAND.md ("Vibe" section, before "Visual direction")
 

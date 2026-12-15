@@ -1,22 +1,25 @@
 <!doctype html>
 <!--
-  Brand one-pager template (brand-onboarding, vibe-brief.md step 3).
-  Copy to .brand-directions/<letter>.html (git-ignored), replace every
-  {{...}} and the values in :root, and delete this comment. One page, no
-  scripts, nothing from the internet: fonts load from node_modules, so open
-  the copy from inside the project folder. This is a sheet for choosing a
-  direction, not a website: no navigation, no fake sections.
+  Brand one-pager: a very small design system for one direction
+  (brand-onboarding, vibe-brief.md step 3). Copy to .brand-directions/<letter>.html
+  (git-ignored), fill every {{...}} in the owner's language, set the values
+  in the script at the end and delete this comment. Nothing loads from the
+  internet: fonts come from node_modules, so open the copy from inside the
+  project folder. One page, no navigation: a sheet to choose a direction, not
+  a website.
+
+  The token names are the ones in src/config/theme.ts (colors.light/dark,
+  fonts, radius), so the chosen sheet carries over 1:1 to design-theme.
 -->
 <html lang="{{lang}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{Business name}}: direction {{A}}, {{direction name}}</title>
+    <title>{{Business name}}: {{A}} {{direction name}}</title>
     <style>
-      /* The fonts of this direction (npm install @fontsource-variable/<package> first). */
       @font-face {
-        font-family: "Display";
-        src: url("../node_modules/@fontsource-variable/{{display-package}}/files/{{display-package}}-latin-wght-normal.woff2")
+        font-family: "Heading";
+        src: url("../node_modules/@fontsource-variable/{{heading-package}}/files/{{heading-package}}-latin-wght-normal.woff2")
           format("woff2");
         font-weight: 100 900;
         font-display: swap;
@@ -28,24 +31,21 @@
         font-weight: 100 900;
         font-display: swap;
       }
-
-      /* The palette of this direction, by role. Text on background and on primary must reach 4.5:1. */
       :root {
-        --bg: #f6f3ee;
-        --surface: #ffffff;
-        --text: #1d1b18;
-        --muted: #5c574f;
-        --primary: #2f4a3a;
-        --on-primary: #ffffff;
-        --accent: #c8553d;
-        --line: #d9d3c9;
-        --radius: 6px;
-        --display-weight: 650;
-        --display-tracking: -0.01em;
+        color-scheme: light dark;
+        --radius: 0.75rem;
+        --heading-weight: 650;
+        --heading-tracking: -0.01em;
       }
-
+      .day {
+        color-scheme: light;
+      }
+      .night {
+        color-scheme: dark;
+      }
       * {
         box-sizing: border-box;
+        min-width: 0;
       }
       body {
         margin: 0;
@@ -55,256 +55,440 @@
           400 1.0625rem/1.55 "Body",
           system-ui,
           sans-serif;
+        overflow-x: clip;
       }
       main {
-        max-width: 60rem;
+        max-width: 62rem;
         margin: 0 auto;
-        padding: 3rem 1.5rem 4rem;
-        display: grid;
-        gap: 3rem;
+        padding: 0 max(1rem, 4vw) 4rem;
       }
       h1,
       h2,
-      .display {
-        font-family: "Display", Georgia, serif;
-        font-weight: var(--display-weight);
-        letter-spacing: var(--display-tracking);
-        line-height: 1.1;
+      .h {
+        font-family: "Heading", Georgia, serif;
+        font-weight: var(--heading-weight);
+        letter-spacing: var(--heading-tracking);
+        line-height: 1.08;
         margin: 0;
         text-wrap: balance;
       }
-      h1 {
-        font-size: clamp(2.5rem, 7vw, 4.5rem);
-      }
       h2 {
-        font-size: 0.8125rem;
-        font-family: "Body", system-ui, sans-serif;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
+        font-size: 1.5rem;
         margin-bottom: 1rem;
       }
       p {
         margin: 0;
-        max-width: 62ch;
+        max-width: 64ch;
       }
-      .label {
-        color: var(--muted);
+      .muted {
+        color: var(--textMuted);
         font-size: 0.9375rem;
       }
       section {
-        border-top: 1px solid var(--line);
-        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-block: 2rem;
       }
-      .head {
+      .cols {
+        display: grid;
+        gap: 1.25rem 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      }
+      dl {
+        margin: 0;
         display: grid;
         gap: 1rem;
       }
-      .identity {
-        display: grid;
-        gap: 1.25rem;
-        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      dt {
+        font-weight: 650;
       }
-      .identity h2 {
-        grid-column: 1 / -1;
-        margin-bottom: 0;
+      dd {
+        margin: 0.125rem 0 0;
       }
-      .identity strong {
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .words {
+
+      /* Cover: the name as the figure, colour blocks and one pattern beside it. */
+      .cover {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem 1.5rem;
-        font-size: 1.25rem;
+        align-items: end;
+        gap: 2rem;
+        padding-block: 3rem 2.5rem;
       }
-      .swatches {
+      .cover > div {
+        flex: 1 1 18rem;
+        max-width: 28rem;
+      }
+      .cover h1 {
+        font-size: clamp(3rem, 9vw, 6.5rem);
+        line-height: 0.95;
+      }
+      .cover p {
+        margin-top: 0.75rem;
+      }
+      .cover rect {
+        rx: var(--radius);
+      }
+      .primary {
+        fill: var(--primary);
+      }
+      .accent {
+        fill: var(--accent);
+      }
+      .inverse {
+        fill: var(--surfaceInverse);
+      }
+      .ground {
+        fill: var(--bg);
+      }
+      .cover svg {
+        flex: 1 1 18rem;
+        max-width: 30rem;
+        height: auto;
+      }
+
+      /* Colors */
+      .tokens {
         display: grid;
-        gap: 1rem;
-        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 0.75rem;
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      .chip {
-        display: block;
-        height: 5rem;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        margin-bottom: 0.5rem;
-      }
-      .chip-bg {
-        background: var(--bg);
-      }
-      .chip-text {
-        background: var(--text);
-      }
-      .chip-primary {
-        background: var(--primary);
-      }
-      .chip-accent {
-        background: var(--accent);
-      }
-      .type {
+      .tokens li {
         display: grid;
-        gap: 1.5rem;
+        grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        align-items: center;
       }
-      .type .display {
-        font-size: clamp(2rem, 5vw, 3.25rem);
+      .chip {
+        height: 2.75rem;
+        border-radius: calc(var(--radius) * 0.5);
+        border: 1px solid var(--border);
+        font-size: 0.75rem;
+        display: grid;
+        place-items: end start;
+        padding: 0.25rem;
       }
-      .sample {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 2rem;
+      .pairs {
+        display: grid;
+        gap: 0.25rem;
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+        font-size: 0.9375rem;
+      }
+
+      /* Type */
+      .styles {
         display: grid;
         gap: 1rem;
       }
-      .sample .display {
-        font-size: clamp(1.75rem, 4vw, 2.5rem);
+      .styles .label {
+        display: block;
+        color: var(--textMuted);
+        font:
+          400 0.8125rem/1.4 "Body",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .display {
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+      }
+      .h1 {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+      }
+      .h2 {
+        font-size: 1.75rem;
+      }
+      .small {
+        font-size: 0.875rem;
+      }
+
+      /* Components, shown by day and by night */
+      .ui {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      }
+      .frame {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+      }
+      .frame .h {
+        font-size: 1.75rem;
       }
       .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 1rem;
+        gap: 0.75rem 1.25rem;
         align-items: center;
       }
       .button {
-        display: inline-block;
-        background: var(--primary);
-        color: var(--on-primary);
-        padding: 0.75rem 1.25rem;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.625rem 1.125rem;
         border-radius: var(--radius);
-        font-weight: 600;
+        background: var(--primary);
+        color: var(--onPrimary);
+        font-weight: 650;
         text-decoration: none;
       }
       .link {
         color: var(--primary);
-        font-weight: 600;
+        font-weight: 650;
+        text-underline-offset: 0.2em;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+      }
+      .badge {
+        justify-self: start;
+        background: var(--accent);
+        color: var(--onAccent);
+        border-radius: 999rem;
+        padding: 0.125rem 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 650;
+      }
+      .band {
+        background: var(--surfaceInverse);
+        color: var(--onSurfaceInverse);
+        border-radius: var(--radius);
+        padding: 1rem;
       }
       .photo {
         aspect-ratio: 3 / 2;
-        max-width: 28rem;
         border-radius: var(--radius);
-        background: var(--line);
+        background: var(--surfaceMuted);
+        color: var(--textMuted);
         display: grid;
         place-items: center;
         padding: 1rem;
         text-align: center;
-        color: var(--muted);
       }
-      .refs {
-        display: grid;
-        gap: 1rem;
+      ul.refs {
         margin: 0;
-        padding: 0;
-        list-style: none;
+        padding-left: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
       }
       .bold {
-        border-left: 4px solid var(--accent);
-        padding-left: 1rem;
-        font-size: 1.25rem;
-      }
-      footer {
-        color: var(--muted);
-        font-size: 0.875rem;
+        font-family: "Heading", Georgia, serif;
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        line-height: 1.15;
       }
     </style>
   </head>
   <body>
     <main>
-      <header class="head">
-        <p class="label">Direction {{A}}: {{direction name, two or three words}}</p>
-        <h1>{{Business name}}</h1>
-        <p>{{Identity sentence: what meeting this business is like, as a picture from real life.}}</p>
+      <header class="cover">
+        <div>
+          <p class="muted">{{A}}: {{direction name, two or three words}}</p>
+          <h1>{{Business name}}</h1>
+          <p>{{Identity sentence: what meeting this business is like, as a picture from real life.}}</p>
+        </div>
+        <!--
+          blocks: {{which tokens, and roughly how big}}
+          arrangement: {{flush grid / stack / one slab with satellites / unequal bands}}
+          pattern: {{discs, a dot grid, a few hairlines, stripes, tiles or one motif}}, because {{the principle it comes from}}
+          scale: radius {{var(--radius)}}, gaps {{…}}
+        -->
+        <svg viewBox="0 0 480 300" role="img" aria-label="{{The colours and shapes of this direction}}">
+          <rect x="0" y="0" width="300" height="300" class="primary" />
+          <rect x="312" y="0" width="168" height="186" class="accent" />
+          <rect x="312" y="198" width="168" height="102" class="inverse" />
+          <circle cx="90" cy="90" r="42" class="ground" />
+          <circle cx="210" cy="210" r="42" class="accent" />
+        </svg>
       </header>
 
-      <section class="identity">
-        <h2>{{Feeling}}</h2>
-        <div>
-          <strong>{{It is}}</strong>
-          <p>{{Two or three lines, in the owner's words where possible.}}</p>
-        </div>
-        <div>
-          <strong>{{It is not}}</strong>
-          <p>{{What a visitor might expect and will not get; answers the owner's "don't want" list.}}</p>
-        </div>
+      <section class="cols">
+        <dl>
+          <div>
+            <dt>{{It is}}</dt>
+            <dd>{{Two or three lines, in the owner's own words where possible.}}</dd>
+          </div>
+          <div>
+            <dt>{{It is not}}</dt>
+            <dd>{{What a visitor might expect and won't get. Covers every "don't want" of the owner.}}</dd>
+          </div>
+        </dl>
+        <dl>
+          <div>
+            <dt>{{Your words}}</dt>
+            <dd>{{The three to five adjectives of the owner this direction leans on.}}</dd>
+          </div>
+          <div>
+            <dt>{{Remembered for}}</dt>
+            <dd>{{The one bold thing.}}</dd>
+          </div>
+        </dl>
       </section>
 
       <section>
-        <h2>{{Words}}</h2>
-        <p class="words">{{The three to five of the owner's adjectives this direction leans on}}</p>
+        <h2>{{How it sounds}}</h2>
+        <div class="cols">
+          <dl>
+            <div>
+              <dt>{{Voice}}</dt>
+              <dd>{{e.g. first person, informal "du", short sentences, no exclamation marks}}</dd>
+            </div>
+            <div>
+              <dt>{{Words we use / words we avoid}}</dt>
+              <dd>{{e.g. "repair, honest price" / "solutions, premium, unique"}}</dd>
+            </div>
+          </dl>
+          <p class="bold">{{Sample headline for the home page, in the owner's voice}}</p>
+        </div>
       </section>
 
       <section>
         <h2>{{Colors}}</h2>
-        <ul class="swatches">
-          <li class="swatch">
-            <span class="chip chip-bg"></span><strong>{{Background}}</strong><br /><span class="label"
-              >#f6f3ee: {{the real object it comes from}}</span
-            >
-          </li>
-          <li class="swatch">
-            <span class="chip chip-text"></span><strong>{{Text}}</strong><br /><span class="label">#1d1b18</span>
-          </li>
-          <li class="swatch">
-            <span class="chip chip-primary"></span><strong>{{Buttons and links}}</strong><br /><span class="label"
-              >#2f4a3a: {{object}}</span
-            >
-          </li>
-          <li class="swatch">
-            <span class="chip chip-accent"></span><strong>{{Accent, used sparingly}}</strong><br /><span class="label"
-              >#c8553d: {{object}}</span
-            >
-          </li>
-        </ul>
-      </section>
-
-      <section class="type">
-        <h2>{{Type}}</h2>
-        <p class="display">{{Sample headline for the home page, in the owner's voice}}</p>
-        <p>
-          {{Two or three sentences of real body text in the chosen voice: what the business does, for whom, where. Real
-          facts only.}}
-        </p>
-        <p class="label">{{Display font name}} for headings, {{body font name}} for text. {{Why, in one line.}}</p>
+        <p class="muted">{{Day · night · what it is for and the real object it comes from.}}</p>
+        <ul class="tokens" id="tokens"></ul>
+        <ul class="pairs" id="pairs"></ul>
       </section>
 
       <section>
-        <h2>{{In use}}</h2>
-        <div class="sample">
-          <p class="display">{{A second headline, e.g. for the services or about part}}</p>
-          <p>{{One sentence under it.}}</p>
-          <p class="actions">
-            <a class="button" href="#">{{Primary action, e.g. "Call 040 …" or "Write us an email"}}</a>
-            <a class="link" href="#">{{Secondary link}}</a>
+        <h2>{{Type}}</h2>
+        <div class="styles">
+          <p class="h display"><span class="label">{{Heading font}}, display</span>{{Business name or a short line}}</p>
+          <p class="h h1"><span class="label">{{Heading font}}, page title</span>{{A page title in their voice}}</p>
+          <p class="h h2"><span class="label">{{Heading font}}, section heading</span>{{A section heading}}</p>
+          <p>
+            <span class="label">{{Body font}}, text</span>{{Two or three sentences of real body text: what the business
+            does, for whom, where. Real facts only.}}
           </p>
+          <p class="small"><span class="label">{{Body font}}, small</span>{{Opening hours or a caption}}</p>
+        </div>
+        <p class="muted">{{Why these two fonts, in one line.}}</p>
+      </section>
+
+      <section>
+        <h2>{{Shape, photos, icons}}</h2>
+        <div class="cols">
+          <dl>
+            <div>
+              <dt>{{Corners and edges}}</dt>
+              <dd>{{e.g. softly rounded, hairlines instead of shadows}}</dd>
+            </div>
+            <div>
+              <dt>{{Icons}}</dt>
+              <dd>{{Phosphor, which weight (thin, light, regular, bold, fill, duotone) and how sparingly}}</dd>
+            </div>
+            <div>
+              <dt>{{Photos}}</dt>
+              <dd>{{Light, crop, people or things; which photo goes first}}</dd>
+            </div>
+          </dl>
+          <div class="photo">{{The first photo, described}}</div>
         </div>
       </section>
 
       <section>
-        <h2>{{Photos}}</h2>
-        <div class="photo">{{Which photo goes first and how it looks: light, crop, people or things}}</div>
-        <p class="label">{{How photos are treated in this direction, one line.}}</p>
+        <h2>{{In use, by day and by night}}</h2>
+        <div class="ui">
+          <div class="frame day">
+            <span class="badge">{{A short label}}</span>
+            <p class="h">{{A second headline}}</p>
+            <p>{{One sentence under it.}}</p>
+            <p class="actions">
+              <a class="button" href="mailto:{{email}}">{{Write us an email}}</a>
+              <a class="link" href="tel:{{phone}}">{{Call 040 …}}</a>
+            </p>
+            <div class="card">
+              <p>“{{A real customer quote, only if the owner gave one; otherwise delete this card}}”</p>
+              <p class="muted">{{Name, place}}</p>
+            </div>
+            <div class="band">{{Opening hours or the closing line}}</div>
+          </div>
+          <div class="frame night" aria-hidden="true"></div>
+        </div>
       </section>
 
       <section>
         <h2>{{References}}</h2>
         <ul class="refs">
-          <li><strong>{{Reference 1}}</strong>: take {{one principle}}; leave {{one thing}}.</li>
-          <li><strong>{{Reference 2}}</strong>: take {{…}}; leave {{…}}.</li>
-          <li><strong>{{Reference 3, from outside the trade}}</strong>: take {{…}}; leave {{…}}.</li>
+          <li><strong>{{Reference 1}}</strong>: {{take one principle}}; {{leave one thing}}.</li>
+          <li><strong>{{Reference 2}}</strong>: {{take}}; {{leave}}.</li>
+          <li><strong>{{Reference 3, from outside the trade}}</strong>: {{take}}; {{leave}}.</li>
         </ul>
       </section>
 
-      <section>
-        <h2>{{Remembered for}}</h2>
-        <p class="bold">{{The one bold thing this direction would be remembered for.}}</p>
-      </section>
-
-      <footer>{{"A sketch to choose a direction, not the finished website."}}</footer>
+      <p class="muted">{{A sketch to choose a direction, not the finished website.}}</p>
     </main>
+    <script>
+      {
+        // The palette by role: [name, day, night, what it is for]. Names match src/config/theme.ts.
+        const colors = [
+          ["bg", "#f6f3ee", "#151311", "{{Page background: the object it comes from}}"],
+          ["surface", "#ffffff", "#1e1b18", "{{Cards}}"],
+          ["surfaceMuted", "#ebe6de", "#26221e", "{{Quiet sections, photo placeholders}}"],
+          ["surfaceInverse", "#2f4a3a", "#203328", "{{The one bold band}}"],
+          ["onSurfaceInverse", "#f6f3ee", "#f6f3ee", "{{Text on the band}}"],
+          ["text", "#1d1b18", "#f1ece4", "{{Body text}}"],
+          ["textMuted", "#5c574f", "#b3ab9f", "{{Secondary text}}"],
+          ["border", "#d9d3c9", "#38332d", "{{Hairlines}}"],
+          ["borderStrong", "#8a8378", "#7d766b", "{{Form field edges}}"],
+          ["primary", "#2f4a3a", "#9cc9ad", "{{Buttons and links}}"],
+          ["onPrimary", "#ffffff", "#10201a", "{{Text on buttons}}"],
+          ["accent", "#b3472f", "#e48a72", "{{Sparse highlights}}"],
+          ["onAccent", "#ffffff", "#2a0d06", "{{Text on the accent}}"],
+        ];
+        // Pairs that must be readable: [text, ground, minimum].
+        const pairs = [
+          ["text", "bg", 4.5],
+          ["textMuted", "bg", 4.5],
+          ["textMuted", "surface", 4.5],
+          ["onPrimary", "primary", 4.5],
+          ["primary", "bg", 4.5],
+          ["onAccent", "accent", 4.5],
+          ["onSurfaceInverse", "surfaceInverse", 4.5],
+          ["borderStrong", "bg", 3],
+        ];
+
+        const root = document.documentElement.style;
+        for (const [name, day, night] of colors) root.setProperty(`--${name}`, `light-dark(${day}, ${night})`);
+
+        const lum = (hex) => {
+          const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+          const l = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+        };
+        const ratio = (a, b) => {
+          const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+          return (x + 0.05) / (y + 0.05);
+        };
+        const value = Object.fromEntries(colors.map(([n, d, k]) => [n, [d, k]]));
+
+        document.getElementById("tokens").innerHTML = colors
+          .map(
+            ([name, day, night, usage]) =>
+              `<li><span class="chip day" style="background:${day}"></span><span class="chip night" style="background:${night}"></span><span><strong>${name}</strong> <span class="muted">${day} · ${night}</span><br>${usage}</span></li>`,
+          )
+          .join("");
+
+        document.getElementById("pairs").innerHTML = pairs
+          .map(([fg, bg, min]) => {
+            const r = [0, 1].map((t) => ratio(value[fg][t], value[bg][t]));
+            const ok = r.every((v) => v >= min);
+            return `<li>${ok ? "✓" : "✗ too weak:"} ${fg} on ${bg}: ${r[0].toFixed(1)} by day, ${r[1].toFixed(1)} by night (needs ${min})</li>`;
+          })
+          .join("");
+
+        const day = document.querySelector(".frame.day");
+        document.querySelector(".frame.night").innerHTML = day.innerHTML;
+      }
+    </script>
   </body>
 </html>
