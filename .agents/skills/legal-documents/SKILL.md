@@ -71,7 +71,12 @@ click-to-load Google Maps, self-hosted Instagram images.
      cookie-free alternative (e.g. privacy-friendly analytics without
      cookies).
 4. **Terms (AGB/T&Cs)** only if they sell or book online; draft a clear
-   structure and strongly recommend professional review.
+   structure and strongly recommend professional review. Selling or booking
+   online to consumers in the EU also brings the European Accessibility Act
+   (in force since June 2025; micro-enterprises under 10 people and €2 million
+   turnover are exempt for services): the site already meets WCAG 2.2 AA,
+   but a shop or booking flow added later must too, and the business may
+   need an accessibility statement. Tell the owner in one sentence.
 5. **Never invent** register numbers, VAT IDs or names. Use `TODO:` and ask.
 6. Set `site.legal.lastReviewed` to today. Keep `site.legal.approved`
    `false` until the owner confirms a professional review; then set `true`

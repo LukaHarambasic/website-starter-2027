@@ -204,6 +204,8 @@ voices convince more and keep trust.
      search and the shared form points to it), so a form can be added later.
    - **legal-documents** for imprint and privacy policy, without asking the
      owner anything new; collect missing details as described in step 2.
+   - **design-critique**: one review of the finished site with fresh eyes,
+     and the fixes it leads to.
    - **quality-check**, then show them the result.
 4. Remove the demo: delete pages they don't need (and their `pages.ts`
    entries), delete every demo section in `src/components/sections` once

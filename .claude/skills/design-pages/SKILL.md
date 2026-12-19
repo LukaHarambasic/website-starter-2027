@@ -60,7 +60,7 @@ streets), never a generic band of numbers.
 
 | Job                                           | The action                                                                  | The trade's own sections                                                               | Ends with                              |
 | --------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
-| **Visit** (café, shop, bakery, gallery)       | Today's hours and address, high on the home page                            | What's on the counter or shelves, with prices; the place; getting there                | Hours, address, map, phone             |
+| **Visit** (café, shop, bakery, gallery)       | Opening hours and address, high on the home page                            | What's on the counter or shelves, with prices; the place; getting there                | Hours, address, map, phone             |
 | **Book** (restaurant, salon, practice, class) | "Book a table/appointment" in header, hero and beside the menu or timetable | Menu or treatments with prices; timetable; the room; the people                        | The booking again, hours, address      |
 | **Hire** (trade, builder, studio, consultant) | "Get a quote", "Call", a named person who answers                           | Services with a price signal; recent work (place, year, what was done); how a job runs | The quote request and the phone number |
 | **Buy** (maker, small shop with web orders)   | The product with its price                                                  | The range with prices; how it's made; delivery and returns as plain facts              | The offer again, or delivery facts     |
@@ -80,8 +80,9 @@ The **home page** must have:
 
 - **A first screen** that says what, for whom and where (h1 plus a lede of
   at most about 30 words), one primary action and at most one lighter
-  secondary, a risk reducer by the button ("Free visit, no obligation. Reply
-  within one working day."), tap-to-call on phones, and the strongest real
+  secondary, a risk reducer by the button when one is true for this
+  business (a free first visit, a reply time the owner keeps; write-copy,
+  "the plain zone"), tap-to-call on phones, and the strongest real
   thing the business can show (design-sections, "Hero postures").
 - **The offer in the trade's own form**: services with a price signal, the
   menu, the range, the timetable. Each linking to its detail page if there
@@ -150,7 +151,7 @@ like you?"
 ## 4. Finish
 
 1. `npm run check:pages`, `npm run build`, look at every changed page in
-   light and dark mode on a phone width (375 px) and desktop.
+   light and dark mode at 390 px and 1440 px.
 2. Read the page out loud in your head as a customer: is the main action
    obvious within 5 seconds? Is anything vague, repeated or invented?
    Run the write-copy review tests.

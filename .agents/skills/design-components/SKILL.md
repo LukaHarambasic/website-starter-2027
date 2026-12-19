@@ -17,8 +17,8 @@ Always also apply the **no-ai-slop** skill.
 ## The inventory
 
 **Blocks** (`src/components/ui/`, shared): `Button`, `Icon`, `Container`,
-`Section`, `SectionHeading`, `Grid`, `Card`, `Badge`, `Media`, `Prose`,
-`Logo`, `FormField`, `ContactForm`, `Accordion`, `Tabs`,
+`Section`, `SectionHeading`, `Grid`, `Columns`, `Card`, `Badge`, `Media`,
+`Prose`, `Logo`, `FormField`, `ContactForm`, `Accordion`, `Tabs`,
 `MapEmbed`.
 
 **Sections** (`src/components/sections/`, this site's own): designed per
@@ -56,7 +56,8 @@ This is the one list of standard UX patterns for the whole project
 (`AGENTS.md` hard rule 0 points here). Visitors should never have to learn
 how this site works. Use the patterns they know from every good website:
 
-- Header: logo left (links home), up to 6 navigation items on the right, one
+- Header: logo left (links home), up to 6 navigation items on the right (on
+  a one-page site they jump to its sections, `/#prices`), one
   primary button ("Get a quote", "Book a table"). On small screens only: a
   "Menu" button with text, opening a side drawer, plus a phone button
   (`tel:` link) next to it, because local customers call from their phones.
@@ -100,6 +101,9 @@ how this site works. Use the patterns they know from every good website:
   `Section` drops its top padding after the hero or a same-tone neighbour.
   Don't add margins around sections to "make room", because a double gap
   reads as the end of the page.
+- A section in `tone="inverse"` swaps `primary` for `accent`, so a default
+  `Button` inside it already reads; check any new color pair you put there
+  with `npm run check:contrast` (add the pair to `scripts/check-contrast.ts`).
 - Boxes only for things that are clickable or compared side by side (a
   linked service, a price plan, a quote). Everything else is a plain item
   (`Card plain`), not a grid of identical tiles (design standard C8).
@@ -161,8 +165,9 @@ because it's beta). They bring keyboard support, focus handling and ARIA.
 5. Never hand-write `role="dialog|tablist|menu|listbox|switch|..."`.
 6. Add a Playwright test in `tests/site.spec.ts` for the interaction.
 
-Plain links, buttons that navigate and simple disclosure don't need ui-sdk;
-the existing `Button` is a native `<a>`/`<button>`.
+Plain links and buttons that navigate don't need ui-sdk; the existing
+`Button` is a native `<a>`/`<button>`. Anything that opens and closes
+(an FAQ, a "show more") uses `Accordion`, which is ui-sdk.
 
 ## Third-party content
 
@@ -176,5 +181,6 @@ self-hosted images that link out to the profile (the demo's
 ## Finish
 
 `npm run check` and `npm run build`, look at the component in light and dark
-mode, at 375 px and 1280 px wide, and with the keyboard only. Then run the
+mode, at 390 px and 1440 px wide (and 320 px for overflow), and with the
+keyboard only. Then run the
 quality-check skill.
