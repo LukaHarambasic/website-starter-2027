@@ -66,6 +66,24 @@ template look. A colored band at the end is fine when it does the job (the
 request, the phone, the opening hours) and is the site's one bold thing. **Mirror test:** would the same trade in the next town get
 this exact plan from you? If yes, change one decision and say which.
 
+### The second rut: what agents build once they avoid the first
+
+Two eval sites built from these skills in one day (a bakery and a physio
+practice, `evals/`) skipped the first rut and still matched each other:
+
+- Hero: h1 and button on the left, a **boxed card of facts on the right**
+  (the hours, the prices). Fine once; on every site it is a new skeleton.
+- **Every section the same split**: heading and a short paragraph on the
+  left, the list or table on the right, a hairline between sections. Five
+  of six sections alike reads as one long form.
+- **A small `h2` above a big statement** ("Why the practice exists", then
+  the story set large). That is an eyebrow in heading markup; no-ai-slop
+  counts it as one.
+
+Use the split for at most half the sections of a page; give the others a
+full-width heading over their content, a showcase, a statement or a table
+across the width.
+
 ## 3. Hero postures
 
 Pick by the job and by the strongest material, not by habit. Text beside a
