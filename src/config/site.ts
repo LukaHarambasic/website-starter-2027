@@ -43,7 +43,7 @@ export const site = {
       country: "DE",
     },
     /**
-     * `days` is the schema.org code (Mo-Fr, Mo-Sa, Sa, Su...), `label` how it is
+     * `days` is the schema.org code (Mo-Fr, Tu-Sa, Mo,We,Fr, Sa...), `label` how it is
      * shown to visitors. Shown on the contact page, footer and in structured data.
      */
     openingHours: [{ days: "Mo-Fr", label: "Mon–Fri", opens: "08:00", closes: "17:00" }],

@@ -46,7 +46,10 @@ const readBody = (req: IncomingMessage) =>
     let body = "";
     req.on("data", (chunk: Buffer) => {
       body += chunk.toString("utf8");
-      if (body.length > MAX_BODY) reject(new Error("Pick too large"));
+      if (body.length > MAX_BODY) {
+        reject(new Error("Pick too large"));
+        req.destroy();
+      }
     });
     req.on("end", () => {
       resolve(body);

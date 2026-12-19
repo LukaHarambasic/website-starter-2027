@@ -9,6 +9,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
+import { site } from "../src/config/site.ts";
+
 const dist = "dist";
 const INITIAL_JS_BUDGET = 10 * 1024;
 const CSS_BUDGET = 25 * 1024;
@@ -47,12 +49,23 @@ for (const file of htmlFiles) {
     errors.push(`${page}: missing or short meta description.`);
   if (!html.includes('rel="canonical"')) errors.push(`${page}: missing canonical link.`);
   if (!html.includes('property="og:image"')) errors.push(`${page}: missing og:image.`);
-  if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) errors.push(`${page}: an <img> has no alt attribute.`);
+  if (/<img(?![^>]*\salt=)[^>]*>/.test(html)) errors.push(`${page}: an <img> has no alt attribute.`);
   if (html.includes("dev-picker") || html.includes("data-astro-source-file")) {
     errors.push(`${page}: contains the dev-only element picker. It must only run in \`npm run dev\`.`);
   }
-  if (/fonts\.(googleapis|gstatic)\.com|use\.typekit|cdn\.jsdelivr|unpkg\.com|ui-sdk\.dev\/web/.test(html)) {
-    errors.push(`${page}: loads something from a third-party CDN. Bundle it instead.`);
+  // Anything the page itself loads must come from this site: scripts, styles,
+  // fonts, images and media. Plain links (<a href>) and the map's click-to-load
+  // iframe (no src until the visitor clicks) are fine.
+  const loaded = [
+    ...html.matchAll(/<(?:script|img|source|video|audio|iframe|embed)\b[^>]*\s(?:src|srcset|poster)="([^"]+)"/g),
+    ...html.matchAll(
+      /<link\b(?=[^>]*\srel="(?:stylesheet|preload|modulepreload|icon|apple-touch-icon)")[^>]*\shref="([^"]+)"/g,
+    ),
+    ...html.matchAll(/url\(\s*['"]?([^'")]+)/g),
+  ].map((match) => match[1] ?? "");
+  const external = loaded.filter((url) => /^(?:https?:)?\/\//.test(url) && !url.startsWith(site.url));
+  if (external.length) {
+    errors.push(`${page}: loads from another server (${external[0] ?? ""}). Bundle it or self-host it.`);
   }
 
   // The same photo twice on one page reads as filler and tells visitors there is little real work to show.

@@ -11,13 +11,24 @@ export type SchemaNode = Record<string, unknown>;
 const orgId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
 
-const dayMap: Record<string, string[]> = {
-  "Mo-Fr": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-  "Mo-Sa": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  "Mo-Su": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-  Sa: ["Saturday"],
-  Su: ["Sunday"],
-};
+const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const dayCodes = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
+/**
+ * Turns a schema.org day code ("Mo-Fr", "Tu-Sa", "Mo,We,Fr", "Sa") into day
+ * names. Fails the build on a code it can't read, instead of publishing
+ * opening hours without days.
+ */
+function daysOfWeek(code: string): string[] {
+  return code.split(",").flatMap((part) => {
+    const [from = "", to = from] = part.trim().split("-");
+    const start = dayCodes.indexOf(from);
+    const end = dayCodes.indexOf(to);
+    if (start < 0 || end < start)
+      throw new Error(`Unknown opening days "${code}" in site.ts (use e.g. "Mo-Fr", "Tu-Sa", "Mo,We,Fr").`);
+    return weekdays.slice(start, end + 1);
+  });
+}
 
 export function organization(): SchemaNode {
   const { contact } = site;
@@ -44,7 +55,7 @@ export function organization(): SchemaNode {
     areaServed: site.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
     openingHoursSpecification: contact.openingHours.map((hours) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: dayMap[hours.days] ?? [],
+      dayOfWeek: daysOfWeek(hours.days),
       opens: hours.opens,
       closes: hours.closes,
     })),
