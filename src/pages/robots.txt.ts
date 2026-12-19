@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 
-import { pages } from "../config/pages.ts";
 import { absoluteUrl } from "../lib/urls.ts";
 
 /*
@@ -14,16 +13,6 @@ import { absoluteUrl } from "../lib/urls.ts";
  *   Disallow: /
  */
 export const GET: APIRoute = () =>
-  new Response(
-    [
-      "User-agent: *",
-      "Allow: /",
-      ...pages.filter((page) => "noindex" in page && page.path !== "/404/").map((page) => `Disallow: ${page.path}`),
-      "",
-      `Sitemap: ${absoluteUrl("/sitemap-index.xml")}`,
-      "",
-    ].join("\n"),
-    {
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    },
-  );
+  new Response(["User-agent: *", "Allow: /", "", `Sitemap: ${absoluteUrl("/sitemap-index.xml")}`, ""].join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });

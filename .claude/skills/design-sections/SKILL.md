@@ -63,8 +63,26 @@ on most lines, change at least three decisions before building:
 
 Each item alone can be right. All of them, in this order, is the
 template look. A colored band at the end is fine when it does the job (the
-request, the phone, today's hours) and is the site's one bold thing. **Mirror test:** would the same trade in the next town get
+request, the phone, the opening hours) and is the site's one bold thing. **Mirror test:** would the same trade in the next town get
 this exact plan from you? If yes, change one decision and say which.
+
+### The second rut: what agents build once they avoid the first
+
+Two eval sites built from these skills in one day (a bakery and a physio
+practice, `evals/`) skipped the first rut and still matched each other:
+
+- Hero: h1 and button on the left, a **boxed card of facts on the right**
+  (the hours, the prices). Fine once; on every site it is a new skeleton.
+- **Every section the same split**: heading and a short paragraph on the
+  left, the list or table on the right, a hairline between sections. Five
+  of six sections alike reads as one long form.
+- **A small `h2` above a big statement** ("Why the practice exists", then
+  the story set large). That is an eyebrow in heading markup; no-ai-slop
+  counts it as one.
+
+Use the split for at most half the sections of a page; give the others a
+full-width heading over their content, a showcase, a statement or a table
+across the width.
 
 ## 3. Hero postures
 
@@ -77,7 +95,7 @@ the strongest thing the business has.
 | **Split**     | Text and one photo side by side (vary the ratio: 5/7, 7/5, 6/6; photo left or right)                                                             | A strong photo of the work or the people                    |
 | **Poster**    | One full-width photo, the h1 and action below it (or on a calm part over a solid scrim)                                                          | A place, a shop front, a striking finished job              |
 | **Statement** | A large h1 and one sentence across the width, no photo on the first screen; a fact set big (keep the main action above the fold at 390 px)       | No strong photo yet; a service whose difference is a fact   |
-| **Counter**   | The action is the visual: today's hours and address, the next free times, a short quote form                                                     | Visit and book jobs; trades that get called                 |
+| **Counter**   | The action is the visual: the opening hours and address, how to book, a short quote form                                                         | Visit and book jobs; trades that get called                 |
 | **Index**     | The list is the hero: the menu, the price list, the services with prices, set as the lead (on phones: h1 and action first, the list right after) | Cafés, bakeries, salons, practices with a public price list |
 | **Banner**    | A short hero (about half a screen) so the first real section shows above the fold; keep the main action or tap-to-call in it on phones           | Inner pages; sites whose content is the point               |
 
@@ -125,20 +143,23 @@ content, then the composition that shows it best.
 | **Rows**      | Full-width rows parted by hairlines: title on the left, line, price or figure on the right                                                                       | Price lists, FAQ, services, a timeline                                     |
 | **Table**     | A real table, tabular numbers, the naming column a step heavier                                                                                                  | Prices with options, opening hours, specs                                  |
 | **Index**     | A dense list of the business's own items with facts in columns (year, place, size)                                                                               | Projects, menus, a reference list                                          |
-| **Schedule**  | Times against days, today marked                                                                                                                                 | Hours, classes, market days                                                |
+| **Schedule**  | Times against days, as a table                                                                                                                                   | Hours, classes, market days                                                |
 | **Steps**     | A real ordered list, three to five stages, a visual where there is one                                                                                           | Only a process the customer really goes through                            |
 | **Figures**   | Two to four real numbers set large, labels under them                                                                                                            | Only confirmed figures not shown elsewhere on the page                     |
 | **Statement** | One sentence set large across most of the width, with its attribution or one action                                                                              | The owner's line, one review that says it all                              |
 | **Quote**     | One review large, or several as a plain list with name, place, date (no boxes)                                                                                   | Proof                                                                      |
 | **People**    | Portraits with name, role and one line; or names and roles in type until photos arrive                                                                           | Team, "who answers"                                                        |
-| **Visit**     | Address, today's hours, phone, how to get there, a map that loads on click                                                                                       | Anything people come to                                                    |
+| **Visit**     | Address, opening hours, phone, how to get there, a map that loads on click                                                                                       | Anything people come to                                                    |
 | **Form**      | `ContactForm` beside the head and two to four facts (who answers, when); it can ask for photos (`photos`), the address (`address`) or a postcode (`askPostcode`) | Only when form emails are set up; otherwise a mailto button with the facts |
 | **Offer**     | The product or package with its options, price and the action                                                                                                    | A shop item, a fixed-price package                                         |
 | **Tabs**      | One area with two to four real states (`Tabs` block)                                                                                                             | Prices for homes / businesses, lunch / dinner                              |
 | **Band**      | A change of background edge to edge, holding what the job needs at the end                                                                                       | The close: the action, hours, phone                                        |
 
 Not available here (they break the standard patterns): carousels, sideways
-rails, sticky scroll scenes, bento grids, auto-playing anything.
+rails, sticky scroll scenes, bento grids, auto-playing anything. The pages
+are built once and served as they are, so nothing on them can know today's
+date or what is open right now: show the week's hours, never "open now" or
+"today" (and no script to fake it).
 
 ## 5. Variety, mass and pace
 

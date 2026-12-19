@@ -54,7 +54,8 @@ function flatten(content: string): Pick<SourceFile, "flat" | "lines"> {
       gap = false;
     }
     flat += char;
-    lines.push(line);
+    // One entry per UTF-16 unit, so indexes into `flat` stay aligned after an emoji.
+    lines.push(...Array.from({ length: char.length }, () => line));
   }
   return { flat, lines };
 }

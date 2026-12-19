@@ -17,3 +17,6 @@ logo-preview*.png
 
 # Brand one-pagers shown to the owner during onboarding (brand-onboarding skill)
 .brand-directions/
+
+# Eval runs (scripts/eval-skills.ts)
+evals/results/

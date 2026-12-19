@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { getPage, navPages, pages } from "../src/config/pages.ts";
 import { ui } from "../src/config/ui-text.ts";
 
-const paths = pages.filter((page) => page.path !== "/404/").map((page) => page.path);
+const paths = pages.map((page) => page.path);
 const contentPaths = pages.filter((page) => page.kind === "content").map((page) => page.path);
 
 function collectErrors(page: Page): string[] {

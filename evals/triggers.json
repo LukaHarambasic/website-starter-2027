@@ -1,0 +1,100 @@
+{
+  "about": "Owner-style requests and the skills an agent should load for each. A case passes when the agent loads at least one skill from `expect` within its first turns. `alsoExpect` is reported separately (AGENTS.md: no-ai-slop for every visual or copy change). Cases run on the demo site (Brightfield Solar); `state: \"onboarded\"` marks BRAND.md as onboarded first, so the agent treats the demo as the owner's own site.",
+  "cases": [
+    {
+      "prompt": "Hi! I run a small bakery in Leipzig and want a website for it. Let's start.",
+      "expect": ["brand-onboarding"]
+    },
+    {
+      "prompt": "Can you make the buttons a bit rounder everywhere?",
+      "expect": ["design-theme", "design-components"],
+      "alsoExpect": ["no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Honestly the site looks like every other website. Can you make it feel more like us?",
+      "expect": ["design-critique", "no-ai-slop", "design-sections"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "The About text sounds stiff, like a brochure. Can you rewrite it?",
+      "expect": ["write-copy"],
+      "alsoExpect": ["no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Wir brauchen noch ein Impressum und eine Datenschutzerklärung.",
+      "expect": ["legal-documents"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Looks good. Please put it online now.",
+      "expect": ["save-and-publish", "deploy-netlify"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Can you undo yesterday's change to the prices?",
+      "expect": ["save-and-publish"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "How do we show up when people ask ChatGPT for a solar installer in Hamburg?",
+      "expect": ["seo-geo"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "We don't have a logo yet. Can you make one?",
+      "expect": ["logo-design"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "On my phone the big headline leaves one word alone on the last line and it looks weird.",
+      "expect": ["typesetting"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Add a page with our three battery packages: 5 kWh for €4,900, 10 kWh for €7,400 and 15 kWh for €9,800, each installed and registered.",
+      "expect": ["design-pages"],
+      "alsoExpect": ["write-copy", "no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Change the green to the blue of our van, it's roughly #1f4e8c.",
+      "expect": ["design-theme"],
+      "alsoExpect": ["no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Netlify sent me an email that the deploy failed. What happened?",
+      "expect": ["quality-check", "deploy-netlify"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Add a section with photos of the last few roofs we did, with the street and the year.",
+      "expect": ["design-sections"],
+      "alsoExpect": ["no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Could we add a contact form instead of the email button?",
+      "expect": ["deploy-netlify", "design-components", "design-sections"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Is everything finished? Can we launch next week?",
+      "expect": ["quality-check"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "The top of the home page is boring. Make it more interesting.",
+      "expect": ["design-sections", "design-critique"],
+      "alsoExpect": ["no-ai-slop"],
+      "state": "onboarded"
+    },
+    {
+      "prompt": "Kannst du die Öffnungszeiten ändern? Samstags haben wir jetzt bis 14 Uhr offen.",
+      "expect": ["save-and-publish", "write-copy"],
+      "state": "onboarded"
+    }
+  ]
+}

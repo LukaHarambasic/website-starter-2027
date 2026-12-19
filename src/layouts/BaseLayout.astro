@@ -30,7 +30,6 @@ const page = getPage(path);
 const themeCss = themeToCss();
 const sha256 = (source: string) => `sha256-${createHash("sha256").update(source).digest("base64")}` as const;
 Astro.csp?.insertStyleHash(sha256(themeCss));
-// Applies a saved Light/Dark choice before first paint, so there is no flash.
 ---
 
 <!doctype html>

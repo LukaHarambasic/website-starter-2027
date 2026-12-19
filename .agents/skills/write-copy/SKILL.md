@@ -194,7 +194,7 @@ Where a voice is most welcome, and most often left as a stock default.
   next and when: "Your request is in. Sanne calls you back before noon
   tomorrow."
 - The 404 page points to the two pages people want: "This page moved. Our
-  prices and the contact form are one click away."
+  prices and our phone number are one click away."
 - Alt text describes what the photo shows, specifically (the action, not
   just the object).
 - Interface texts live in `src/config/ui-text.ts`; never hard-code them.

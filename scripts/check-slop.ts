@@ -148,6 +148,18 @@ for (const file of walk("src", [".css", ".astro"])) {
   scan(css, file, rules.css);
 }
 
+/**
+ * Astro escapes ' and " in every expression (&#39;, &quot;), so copy rules
+ * with an apostrophe ("we're excited") only match after decoding.
+ */
+const namedEntities: Record<string, string> = { nbsp: " ", amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" };
+const decodeEntities = (value: string) =>
+  value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
+    if (code.startsWith("#x") || code.startsWith("#X")) return String.fromCodePoint(parseInt(code.slice(2), 16));
+    if (code.startsWith("#")) return String.fromCodePoint(Number(code.slice(1)));
+    return namedEntities[code.toLowerCase()] ?? entity;
+  });
+
 // Built HTML: markup rules on the raw HTML, copy rules on the visible text.
 if (!existsSync("dist")) {
   console.error("dist/ is missing. Run `npm run build` first.");
@@ -161,7 +173,7 @@ for (const file of walk("dist", [".html"])) {
   // usually repeats the h1 by design, and visitors don't read it on the page.
   const title = /<title[^>]*>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? "";
   scan(
-    title,
+    decodeEntities(title),
     where,
     rules.copy?.filter((rule) => rule.max === undefined),
   );
@@ -169,7 +181,7 @@ for (const file of walk("dist", [".html"])) {
   // it gets the same copy rules (again without the per-page budgets).
   const description = /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i.exec(html)?.[1] ?? "";
   scan(
-    description,
+    decodeEntities(description),
     where,
     rules.copy?.filter((rule) => rule.max === undefined),
   );
@@ -177,10 +189,8 @@ for (const file of walk("dist", [".html"])) {
     .replace(/<head[\s\S]*?<\/head>/, " ")
     .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]+>/g, "\n")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/[ \t]+/g, " ");
-  scan(text, where, rules.copy);
+  scan(decodeEntities(text), where, rules.copy);
 }
 
 /*

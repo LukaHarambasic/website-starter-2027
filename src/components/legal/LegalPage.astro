@@ -17,7 +17,10 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.locale, { dateStyle: "long" });
+const reviewed = new Date(site.legal.lastReviewed).toLocaleDateString(site.locale, {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
 <header class="legal-header">

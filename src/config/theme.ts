@@ -75,8 +75,9 @@ export const theme = {
   } satisfies Record<"light" | "dark", Palette>,
 
   /**
-   * true: dark mode follows the visitor's system setting and the footer shows
-   * false: the site is always light.
+   * true: dark mode follows the visitor's system setting (there is no switch
+   * on the page). false: the site is always light; only when BRAND.md records
+   * why the brand must be light-only.
    */
   darkMode: true as boolean,
 

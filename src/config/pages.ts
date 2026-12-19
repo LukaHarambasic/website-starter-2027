@@ -47,7 +47,7 @@ export const pages = [
     path: "/pricing/",
     title: "Solar prices in Hamburg with fixed quotes",
     description:
-      "Transparent prices for solar systems, batteries and maintenance. Every quote is fixed, itemised and includes installation, permits and grid registration.",
+      "Prices for solar systems, batteries and maintenance in Hamburg. Every quote is fixed, itemised and includes installation, permits and grid registration.",
     nav: "Pricing",
     footer: "Pricing",
     kind: "content",

@@ -17,7 +17,9 @@ advertisement. **Authenticity and personal connection come before selling.**
 
 - Never oversell. No exaggeration, no superlatives ("best", "leading",
   "No. 1", "world-class"), no invented urgency or scarcity, no pressure
-  tactics, no claims the owner can't back up with a fact.
+  tactics, no claims the owner can't back up with a fact. The one exception
+  is a narrow superlative the owner can prove ("the only bakery in Plagwitz
+  open on Sundays").
 - Modest and specific beats big and vague: "We've fixed bikes in Ottensen
   since 2011" beats "Hamburg's premier cycling experts".
 - Write as the owner would speak to a customer face to face: warm, honest,
@@ -108,8 +110,12 @@ design-pages with write-copy (every page and every word), legal-documents,
 design-critique (one review with fresh eyes), quality-check. Then show the
 owner and publish with save-and-publish once they say yes.
 
-**Always apply the no-ai-slop skill** to any change that touches design,
-layout, components, colors, fonts, images, icons or text, and run its final
+**Load the skill before your first edit**, even for a one-line change: a
+new color is design-theme, a new section is design-sections, a changed
+opening time is save-and-publish (sync first). The details that keep a site
+from looking generated live in the skills, not in this file. **Load
+no-ai-slop as well** for any change that touches design, layout,
+components, colors, fonts, images, icons or text, and run its final
 checklist before you show work to the owner. The yardstick for a design
 review is `docs/design-standards.md` (12 criteria, each with a test).
 
@@ -135,7 +141,8 @@ Skills live in `.agents/skills/<name>/SKILL.md`. Agents that load skills
 find them there (Codex) or in the copy in `.claude/skills` (Claude Code; run
 `npm run skills:sync` after editing a skill, and edit only
 `.agents/skills`). **If your tool doesn't load skills by itself, open the
-`SKILL.md` the table names and follow it before you start that task.** Read
+`SKILL.md` the table names and follow it before you start that task.**
+Several skills can apply to one request; load each. Read
 `BRAND.md` before any design or copy work: it is the brand's memory between
 sessions. Keep it up to date whenever the owner tells you something new.
 
@@ -213,8 +220,9 @@ legal texts.
    components do. Never hand-roll `role="dialog|tablist|menu|..."`.
 7. **Accessibility is not optional:** WCAG 2.2 AA. Real labels on every form
    field, alt text on every meaningful image, visible focus, 44px touch
-   targets, contrast checked by `npm run check:contrast`, light and dark mode.
-   Light or dark always follows the visitor's system setting: no switch.
+   targets, contrast checked by `npm run check:contrast`, light and dark mode
+   (light-only only when `BRAND.md` records why). Light or dark always
+   follows the visitor's system setting: no switch.
 8. **Layouts use container queries** (`@container (min-width: …)`): `Container`
    is a size container. The stacked mobile layout is the default and must work
    on its own.
@@ -238,17 +246,30 @@ legal texts.
 
 ### Commands
 
-| Command                | What it does                                                                                                                                                          |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run setup`        | Install everything (first time only)                                                                                                                                  |
-| `npm run dev`          | Live preview at http://localhost:4321                                                                                                                                 |
-| `npm run check`        | Fast checks: skills sync, pages, contrast, types, lint, unused code                                                                                                   |
-| `npm run check:slop`   | AI-slop check of fonts, colors, CSS and the built pages (after `npm run build`; also part of `verify`)                                                                |
-| `npm run build`        | Build the static site into `dist/`                                                                                                                                    |
-| `npm run verify`       | Everything: checks, build, built-output checks, HTML validation, end-to-end + accessibility tests, Lighthouse (95+ performance, 100 accessibility/best practices/SEO) |
-| `npm run check:launch` | Pre-launch checklist (placeholders gone, legal approved)                                                                                                              |
-| `npm run format`       | Auto-format all files                                                                                                                                                 |
+| Command                            | What it does                                                                                                                                                          |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                    | Install everything (first time only)                                                                                                                                  |
+| `npm run dev`                      | Live preview at http://localhost:4321                                                                                                                                 |
+| `npm run check`                    | Fast checks: skills sync, pages, contrast, types, lint, unused code                                                                                                   |
+| `npm run check:slop`               | AI-slop check of fonts, colors, CSS and the built pages (after `npm run build`; also part of `verify`)                                                                |
+| `npm run build`                    | Build the static site into `dist/`                                                                                                                                    |
+| `npm run verify`                   | Everything: checks, build, built-output checks, HTML validation, end-to-end + accessibility tests, Lighthouse (95+ performance, 100 accessibility/best practices/SEO) |
+| `npm run check:launch`             | Pre-launch checklist (placeholders gone, legal approved)                                                                                                              |
+| `npm run format`                   | Auto-format all files                                                                                                                                                 |
+| `npm run eval:triggers`            | Template maintainers: checks that a fresh agent loads the right skill for owner-style requests (`evals/`, costs API credits)                                          |
+| `npm run eval:build -- <scenario>` | Template maintainers: a fresh agent builds a whole site from a brief in `evals/scenarios/`, graded by the checks (slow, costs API credits)                            |
 
 **Definition of done:** `npm run verify` passes. Run it before you tell the
 owner something is finished. If it fails, fix the cause (quality-check skill);
 never weaken a check, threshold or lint rule to get green.
+
+## 5. Changing the template itself
+
+This section is for the template's maintainers, not for an owner's site.
+Work on a branch and open a pull request; `main` is what new sites start
+from. After changing `AGENTS.md` or a skill, run `npm run skills:sync`,
+`npm run verify`, and `npm run eval:triggers`, and compare the routing
+score with the last run. After a bigger change to the design or copy skills,
+also run one `npm run eval:build` scenario and look at the site it built:
+the checks can pass on a site that still looks generated. Keep the rules in
+one place: a rule lives in one skill, and other files point to it.

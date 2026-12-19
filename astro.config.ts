@@ -51,9 +51,23 @@ export default defineConfig({
     }),
   ],
 
-  /* Hashes every inline script and style into a Content-Security-Policy meta tag. */
+  /*
+   * Hashes every inline script and style into a Content-Security-Policy meta
+   * tag. Everything else may only come from this site, so a hotlinked image,
+   * font or script from another server fails in the browser and in the tests.
+   * A third-party frame (the click-to-load map) is allowed only by name.
+   */
   security: {
-    csp: site.maps.embed ? { directives: ["frame-src https://www.google.com https://maps.google.com"] } : true,
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        ...(site.maps.embed ? (["frame-src https://www.google.com https://maps.google.com"] as const) : []),
+      ],
+    },
   },
 
   /* Shiki's inline styles conflict with the CSP; this site has no code blocks. */

@@ -83,6 +83,8 @@
     "verify": "npm run check && npm run build && npm run check:dist && npm run check:slop && npm run check:html && npm run test:e2e && npm run lighthouse",
     "ci:netlify": "npm run check:pages && npm run check:contrast && npm run typecheck && npm run build && npm run check:dist && npm run check:slop && npm run check:html",
     "setup": "npm install && playwright install chromium",
-    "check:slop": "node scripts/check-slop.ts"
+    "check:slop": "node scripts/check-slop.ts",
+    "eval:triggers": "node scripts/eval-skills.ts triggers",
+    "eval:build": "node scripts/eval-skills.ts build"
   }
 }
