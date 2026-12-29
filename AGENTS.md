@@ -250,7 +250,7 @@ legal texts.
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run setup`                    | Install everything (first time only)                                                                                                                                  |
 | `npm run dev`                      | Live preview at http://localhost:4321                                                                                                                                 |
-| `npm run check`                    | Fast checks: skills sync, pages, contrast, types, lint, unused code                                                                                                   |
+| `npm run check`                    | Fast checks: skills sync, pages, contrast, passwords and keys, copied code, types, lint, unused code                                                                  |
 | `npm run check:slop`               | AI-slop check of fonts, colors, CSS and the built pages (after `npm run build`; also part of `verify`)                                                                |
 | `npm run build`                    | Build the static site into `dist/`                                                                                                                                    |
 | `npm run verify`                   | Everything: checks, build, built-output checks, HTML validation, end-to-end + accessibility tests, Lighthouse (95+ performance, 100 accessibility/best practices/SEO) |

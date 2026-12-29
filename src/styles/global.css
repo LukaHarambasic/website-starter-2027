@@ -188,7 +188,7 @@ a:hover {
   *::after {
     /* stylelint-disable-next-line declaration-no-important -- must beat every component's own motion */
     animation-duration: 0.01ms !important;
-    /* stylelint-disable-next-line declaration-no-important */
+    /* stylelint-disable-next-line declaration-no-important -- same reason as above */
     transition-duration: 0.01ms !important;
   }
 }
