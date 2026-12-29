@@ -3,7 +3,6 @@
   "entry": [
     "src/pages/**/*.{astro,ts}",
     "src/components/ui/*.astro",
-    "src/components/sections/ProjectGrid.astro",
     "scripts/*.ts",
     "tests/**/*.ts",
     "src/lib/dev-picker/client.ts"
