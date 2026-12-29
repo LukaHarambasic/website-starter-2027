@@ -2,11 +2,12 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "src/pages/**/*.{astro,ts}",
-    "src/components/**/*.astro",
+    "src/components/ui/*.astro",
+    "src/components/sections/ProjectGrid.astro",
     "scripts/*.ts",
     "tests/**/*.ts",
     "src/lib/dev-picker/client.ts"
   ],
   "project": ["src/**/*.{astro,ts}", "scripts/**/*.ts", "tests/**/*.ts"],
-  "ignoreDependencies": ["@fontsource(-variable)?/.+"]
+  "ignoreDependencies": ["@secretlint/secretlint-rule-preset-recommend", "@fontsource(-variable)?/.+"]
 }
